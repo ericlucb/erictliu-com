@@ -633,7 +633,7 @@ class Component extends DCLogic {
       const reader = res.body.getReader(), parts = []; let chunks = [], held = 0, got = 0;
       for (;;) {
         const { done, value } = await reader.read(); if (done) break;
-        chunks.push(value); held += value.length; got += value.length; alive(); if (total) setBar(0.02 + 0.43 * got / total);
+        chunks.push(value); held += value.length; got += value.length; alive(); if (total) setBar(0.02 + 0.43 * Math.min(1, got / total));
         if (held >= 8 << 20) { parts.push(new Blob(chunks)); chunks = []; held = 0; }
       }
       if (chunks.length) parts.push(new Blob(chunks));
@@ -655,8 +655,8 @@ class Component extends DCLogic {
     this.abortWorld = () => { abort.abort(); creep = null; clearInterval(sweep); clearInterval(words); };   // (and the ring's creep: it would go on counting into the closed door's live region)
     const d = document.createElement('div'); d.id = 'kDoor';
     d.innerHTML = '<iframe id="kWorld" title="Isola Quieta" allow="fullscreen"></iframe>';
-    document.body.appendChild(d);
     this.door = d;
+    cancelAnimationFrame(this.raf);   // the portrait rests as soon as the visitor enters
     const frame = d.querySelector('#kWorld');
     let opened = false, heard = false, isOpen = false, isReady = false;
     const post = (m) => { try { frame.contentWindow.postMessage(m, location.origin); } catch (e) {} };
@@ -677,7 +677,7 @@ class Component extends DCLogic {
         if (!early) this.doorUntitle();   // (early, the count stays in the tab's title until the world is ready)
         d.classList.add('open');
         if (this.dance) this.toggleDance();
-        setTimeout(() => { if (this.door !== d) return; isOpen = true; post({ isola: 'open' }); cancelAnimationFrame(this.raf); try { frame.contentWindow.focus(); } catch (e) {} }, still ? 0 : 900);   // the portrait rests behind the open door
+        setTimeout(() => { if (this.door !== d) return; isOpen = true; post({ isola: 'open' }); try { frame.contentWindow.focus(); } catch (e) {} }, still ? 0 : 900);   // the portrait rests behind the open door
       };
       setTimeout(() => {
         if (this.door !== d || failed) return;
@@ -723,7 +723,7 @@ class Component extends DCLogic {
         if (!opened) open(true); else if (isOpen) post({ isola: 'open' });
       } else if (opened) {
         if (m.type === 'ready' && !isReady) { isReady = true; creep = null; clearInterval(sweep); clearInterval(words); target = 1; paint(1); this.doorUntitle(); }
-        else if (m.type === 'progress') { if (m.total) setBar(0.02 + 0.43 * m.loaded / m.total); }
+        else if (m.type === 'progress') { if (m.total) setBar(0.02 + 0.43 * Math.min(1, m.loaded / m.total)); }
         else if (m.type === 'stage' && !isReady) {
           const band = { decoding: [0.45, 0.60, 2], building: [0.60, 0.76, 2], expanding: [0.60, 0.76, 2], warming: [0.76, 0.99, 3] }[m.stage];
           if (band && typeof m.frac === 'number') { creep = null; setBar(band[0] + (band[1] - band[0]) * Math.min(1, m.frac)); }   // the viewer's own count
@@ -731,7 +731,7 @@ class Component extends DCLogic {
         }
         else if (m.type === 'error') { if (!isReady) this.doorUntitle(); console.warn('door: the viewer reports:', m.message || 'an error', '(its own panel handles it)'); }
       }   // the ring is done; later stages (the meadow's) leave it at 100. An error once the world is shown (a lost WebGL context) is the viewer's to restore or reload - closing the door on it would throw the visitor out of the world
-      else if (m.type === 'progress') { if (m.total) setBar(0.02 + 0.43 * m.loaded / m.total); }
+      else if (m.type === 'progress') { if (m.total) setBar(0.02 + 0.43 * Math.min(1, m.loaded / m.total)); }
       else if (m.type === 'stage') {
         const band = { decoding: [0.45, 0.60, 2], building: [0.60, 0.76, 2], expanding: [0.60, 0.76, 2], warming: [0.76, 0.99, 3] }[m.stage];
         if (band && typeof m.frac === 'number') { creep = null; setBar(band[0] + (band[1] - band[0]) * Math.min(1, m.frac)); }   // the viewer's own count
@@ -747,7 +747,9 @@ class Component extends DCLogic {
     this.onDoorPop = (e) => { if (e.state && e.state.isola === 'door') return; this.closeDoor(true); };   // (a popstate that lands on the door's own entry is not a way out)
     addEventListener('popstate', this.onDoorPop);
     const pass = ['stats', 'dev', 'tier', 'dpr', 'fish'].filter(k => new URLSearchParams(location.search).has(k)).map(k => '&' + k + '=' + encodeURIComponent(new URLSearchParams(location.search).get(k) || '1')).join('');
-    frame.src = './isola/?embed=1&v=v368' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
+    frame.src = './isola/?embed=1&v=v368a' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
+    // Set src before attaching the frame so Back closes the island in one step.
+    document.body.appendChild(d);
     // 'no answer' only after 20 s with neither a hello nor a byte of the world: a slow link that
     // is still downloading is not a dead viewer
     const watch = setInterval(() => {
@@ -779,6 +781,7 @@ class Component extends DCLogic {
     const en = document.getElementById('kEnter');
     if (en) { en.classList.remove('kLoading', 'kOpen'); en.removeAttribute('aria-busy'); en.style.color = ''; en.querySelector('.kWord').textContent = 'ENTER'; en.querySelector('.kPct').textContent = ''; }
     this._t = performance.now() - 16.7;
+    cancelAnimationFrame(this.raf);
     this.raf = requestAnimationFrame(this.loop);
   }
 
@@ -905,9 +908,9 @@ class Component extends DCLogic {
     this.detach();
 
     const setP = (cx, cy) => {
-      const r = this.e.kStage.getBoundingClientRect();
-      this.px = ((cx - r.left) / r.width) * 2 - 1;
-      this.py = ((cy - r.top) / r.height) * 2 - 1;
+      // The stage fills the viewport. Avoid a layout read on every pointer sample.
+      this.px = (cx / innerWidth) * 2 - 1;
+      this.py = (cy / innerHeight) * 2 - 1;
       this.everMoved = true; this.tIn = performance.now() / 1000;
     };
     this.onMove = (ev) => {
@@ -1061,7 +1064,15 @@ class Component extends DCLogic {
     this.applyTheme();
     this.syncPanel();
     this._t = performance.now();
-    this.loop = (n) => { this.tick(n); this.raf = requestAnimationFrame(this.loop); };
+    // Idle head turns and breathing need fewer path updates. Keep the
+    // interactive rig responsive, including on high refresh rate displays.
+    this.loop = (n) => {
+      if (this.dead || this.door) return;
+      const active = this.dance || this.stats || n / 1000 - Math.max(this.tIn, this.browT) < 1.25;
+      const step = active ? 1000 / 60 : 1000 / 20;
+      if (n - this._t >= step - 1) this.tick(n);
+      this.raf = requestAnimationFrame(this.loop);
+    };
     this._t = performance.now() - 16.7;
     this.tick(performance.now());
     this.raf = requestAnimationFrame(this.loop);
