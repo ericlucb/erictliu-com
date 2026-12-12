@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Isola Quieta — live world</title>
-<link rel="modulepreload" href="./dist/main.js?v=v367">
+<link rel="modulepreload" href="./dist/main.js?v=v368">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #5d5f7e; }
   #app { position: fixed; inset: 0; }
@@ -121,6 +121,36 @@
     justify-content: center; color: #efe9dc; background: #5d5f7e;
     font: 14px ui-monospace, Menlo, monospace; transition: opacity .6s; z-index: 41;
   }
+  /* The float is inline so it can move while the viewer is still arriving.
+     Only transform and opacity change during the scene build. */
+  #loading:not(.failed) {
+    flex-direction: column; gap: 12px;
+    color: #fff5df; letter-spacing: .055em;
+    background: radial-gradient(ellipse at 50% 47%, #9e869041, transparent 58%),
+                linear-gradient(#454e70 0%, #706f89 37%, #92818c 48%, #776f83 51%, #515e77 68%, #34435c 100%);
+  }
+  #loading .pond { width: min(238px, 68vw); height: auto; overflow: visible; }
+  #loading .bob { transform-origin: 120px 68px; animation: bob 4.4s ease-in-out infinite; }
+  #loading .wake { transform-origin: 120px 69px; animation: wake 4.4s ease-out infinite; }
+  #loading .late { animation-delay: -2.2s; }
+  #loading .glints { animation: glint 5.8s ease-in-out infinite alternate; }
+  @keyframes bob {
+    0%,100% { transform: translate(-1px,1px) rotate(-6deg); }
+    32% { transform: translate(1px,-2px) rotate(3deg); }
+    57% { transform: translate(2px,2px) rotate(7deg); }
+    76% { transform: translate(0,-1px) rotate(-2deg); }
+  }
+  @keyframes wake {
+    0% { transform: scale(.38,.42); opacity: 0; }
+    14% { opacity: .85; }
+    100% { transform: scale(1.64,1.48); opacity: 0; }
+  }
+  @keyframes glint { from { opacity:.45; transform:translateX(-4px); } to { opacity:.92; transform:translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    #loading { transition: none; }
+    #loading .bob, #loading .wake, #loading .glints { animation: none; }
+    #loading .late { display: none; }
+  }
   #loading .ring { display: none; }
   #loading .ring circle { fill: none; stroke: currentColor; stroke-width: 1.6; }
   #loading .ring .track { opacity: .3; }
@@ -158,7 +188,26 @@
 <div id="fps"></div>
 <div id="stick" aria-label="Move stick"><div class="base"></div><div class="knob"></div><div class="lbl">move</div></div>
 <!-- the LOOK panel (?dev=1) is built by src/dev-panel.js; its styles are .hud-panel above -->
-<div id="loading" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="track" cx="12" cy="12" r="11"/><circle class="fill" cx="12" cy="12" r="11"/></svg><span class="pct"></span><span class="txt">stirring<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span></div>
+<div id="loading" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100">
+  <svg class="pond" viewBox="0 0 240 104" aria-hidden="true">
+    <g fill="none" stroke="#ffdfb9" stroke-linecap="round">
+      <path class="glints" d="M18 63h26m6 0h4m10-7h18m-50 20h20m13 5h9m92-25h19m6 0h4m-12 15h33m-40 7h15"/>
+      <path opacity=".58" d="M65 66h26m56-4h26m-23 22h12m-81 3h18m11 2h16"/>
+      <ellipse class="wake" cx="120" cy="69" rx="48" ry="8"/>
+      <ellipse class="wake late" cx="120" cy="69" rx="48" ry="8"/>
+    </g>
+    <ellipse cx="120" cy="70" rx="19" ry="3" fill="#4b4e69" opacity=".54"/>
+    <g class="bob">
+      <path d="M118.5 49l.5-22q1-2 2 0l.5 22" fill="#593d3b"/>
+      <path d="M118.6 38l.3-11q1.1-3 2.2 0l.3 11" fill="#ffc66b"/>
+      <path d="M109 60C109 41 131 41 131 60L127 68Q120 71 113 68Z" fill="#fff1ca"/>
+      <path d="M109 60C109 41 131 41 131 60Q120 63 109 60" fill="#e76c4a"/>
+      <path d="M123 47Q134 54 127 68L122 69Q128 58 123 47" fill="#804344" opacity=".38"/>
+      <path d="M113 55q1-4 4-5" stroke="#ffd39d" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </g>
+    <path d="M100 69q14-2 20 0t19 0m-28 6h15m-9 4h6" fill="none" stroke="#fff2d3" stroke-linecap="round"/>
+  </svg>
+  <svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="track" cx="12" cy="12" r="11"/><circle class="fill" cx="12" cy="12" r="11"/></svg><span class="pct"></span><span class="txt">stirring<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span></div>
 <script type="module">
 // the program is dist/main.js (one bundle: scripts/build.mjs); ?src=1 loads the unbundled
 // sources for development; the build tag is the cache key (tests/build-tag.test.mjs keeps this
@@ -169,8 +218,8 @@ const q = new URLSearchParams(location.search);
 // thread this load shares, and stood still through every long step of it; the panel's dots dance on the compositor
 if (q.has('embed') && window.parent !== window) window.parent.postMessage({ isola: 'v1', type: 'painting' }, location.origin);
 // the height grids leave with the program, not after it (a <link preload> did this in Chrome; WebKit fetched them twice)
-window.GRIDS_FETCH = fetch('./world-grids.bin?v=v367');
-import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v367' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
+window.GRIDS_FETCH = fetch('./world-grids.bin?v=v368');
+import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v368' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
   .catch((err) => {   // the program did not arrive, or stopped before its first frame: the panel and the door's error, once
     console.error(err);
     const el = document.getElementById('loading');

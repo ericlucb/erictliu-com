@@ -179,7 +179,7 @@
   #kEnter .kGlow, #kEnter .kLeaf { position:absolute; left:34.375%; top:25%; width:31.25%; height:50%; }
   #kEnter .kGlow { background:linear-gradient(100deg, #f8dfb4, #f2c98a); opacity:0; transition:opacity 1s ease; }
   #kEnter.kOpen .kGlow { opacity:1; }
-  #kEnter .kLeaf { background:currentColor; transform-origin:0% 50%; transform-style:preserve-3d; backface-visibility:hidden; transition:transform 1.35s cubic-bezier(.55,0,.15,1); }
+  #kEnter .kLeaf { background:currentColor; transform-origin:0% 50%; transform-style:preserve-3d; backface-visibility:hidden; transition:transform .85s cubic-bezier(.55,0,.15,1); }
   #kEnter .kLeaf::after { content:''; position:absolute; right:19%; top:50%; width:15%; aspect-ratio:1; border-radius:50%; background:var(--kbg, #fbfbfa); transform:translateY(-50%); }   /* the knob */
   @media (hover:hover) { #kEnter:hover .kLeaf { transform:rotateY(16deg); } }
   #kEnter.kOpen .kLeaf, #kEnter.kOpen:hover .kLeaf { transform:rotateY(104deg); }
@@ -195,8 +195,9 @@
   #kEnter .kDots i:nth-child(3) { animation-delay:.36s; }
   @keyframes kDot { 0%, 60%, 100% { transform:translateY(0); opacity:.35; } 30% { transform:translateY(-.32em); opacity:1; } }
   @media (prefers-reduced-motion: reduce) { #kEnter .kDots i { animation:none; opacity:.7; } }
-  #kDoor { position:fixed; inset:0; z-index:40; background:#5d5f7e; opacity:0; transition:opacity 1.6s cubic-bezier(.4,0,.2,1); }
+  #kDoor { position:fixed; inset:0; z-index:40; background:#5d5f7e; opacity:0; transition:opacity .85s cubic-bezier(.4,0,.2,1); }
   #kDoor.open { opacity:1; }
+  @media (prefers-reduced-motion: reduce) { #kDoor, #kEnter .kLeaf, #kEnter .kPct, #kEnter .kWord { transition:none; } }
   #kDoor iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#5d5f7e; }
   @media (prefers-reduced-motion: reduce) { #kEnter .kLeaf, #kEnter .kGlow, #kDoor { transition-duration:.3s; } }
 </style>
@@ -594,7 +595,7 @@ class Component extends DCLogic {
     // handed over as a Blob; on a gzip host (GitHub Pages) content-length is
     // the compressed size, so the file's own raw size is the denominator
     const K = this.constructor;
-    const phone = K.WORLD_BYTES_PHONE > 0 && matchMedia('(hover: none) and (pointer: coarse)').matches;   // (the viewer decides the same way; a mismatch restarts from its URL)
+    const phone = typeof WebAssembly === 'object' && K.WORLD_BYTES_PHONE > 0 && matchMedia('(hover: none) and (pointer: coarse)').matches;   // (the viewer decides the same way; a mismatch restarts from its URL)
     let worldUrl = K.WORLD || new URL(phone ? './isola/island_world_phone.glb?v=' + K.WORLD_TAG_PHONE : './isola/island_world.glb?v=' + K.WORLD_TAG, location.href).href;
     const stampedUrl = worldUrl;
     // the viewer names its meadow the same way (isola/src/world-file.js): beside the core, under its own tag - the
@@ -619,7 +620,7 @@ class Component extends DCLogic {
     const fetchWorld = async (url, rawBytes, signal) => {
       try {   // V248: the copy this page parked last time, under this exact URL (a new world has a new URL)
         const hit = window.caches && await caches.match(url);
-        if (hit) { const blob = await hit.blob(); if (blob.size > 1024) { setBar(0.45); creepTo(0.60, 4); return blob; } }
+        if (hit) { const blob = await hit.blob(); if (rawBytes ? blob.size === rawBytes : blob.size > 1024) { setBar(0.45); creepTo(0.60, 4); return blob; } }
       } catch (e) { console.warn('door: cache lookup failed', e); }
       // low priority: on a slow link the world's bytes would otherwise crowd out the viewer's
       // own script, and the viewer's hello is what the watchdog waits for (ignored where unsupported)
@@ -640,11 +641,13 @@ class Component extends DCLogic {
       setBar(0.45); creepTo(0.60, 4);   // (V318, Eric: 'progressively load, otherwise it looks like it's stuck'): the bytes are in - the ring moves on while the file is parked and the viewer wakes
       const blob = new Blob(parts, { type: 'model/gltf-binary' });
       parts.length = 0;
-      try {   // for the next visit; a phone's quota or private mode may refuse, and the hand-off does not depend on it
-        const c = await caches.open('isola-world');
-        await c.put(url, new Response(blob, { headers: { 'Content-Type': 'model/gltf-binary', 'Content-Length': String(blob.size) } }));
-        for (const k of await c.keys()) if (k.url !== url && /island_world/.test(k.url)) await c.delete(k);   // one core in the cache, not one per version (the viewer parks the meadow beside it; pruneCache keeps that to one too)
-      } catch (e) { console.warn('door: could not cache the world', e); }
+      // Hand the Blob to the viewer immediately. Keep the copy for the next
+      // visit off the critical path, including on a slow or full phone.
+      if (window.caches && !signal.aborted && (!rawBytes || blob.size === rawBytes)) {
+        caches.open('isola-world').then(c => c.put(url, new Response(blob, {
+          headers: { 'Content-Type': 'model/gltf-binary', 'Content-Length': String(blob.size) }
+        }))).catch(e => console.warn('door: could not cache the world', e));
+      }
       return blob;
     };
     const startWorld = (url, bytes) => fetchWorld(url, bytes, abort.signal).catch((e) => { if (e.name !== 'AbortError') console.warn('door: the viewer will download the world itself', e); return null; });
@@ -663,21 +666,24 @@ class Component extends DCLogic {
     // later. On 'ready' (a viewer with no painting): the ring reaches 100 and holds for a
     // moment, the door turns, and as the turn ends the world fades in. Either way, when the
     // fade is done the viewer is told 'open' and the portrait rests behind it.
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const open = (early) => {
       if (opened || failed) return; opened = true;
       if (early) tell = post;
       else { creep = null; clearInterval(sweep); clearInterval(words); target = 1; paint(1); }   // (the meadow's stages arrive after ready; nothing moves the ring back)
       let faded = false;
       const fadeIn = () => {
-        if (faded) return; faded = true;
+        if (faded || this.door !== d || failed) return; faded = true;
         if (!early) this.doorUntitle();   // (early, the count stays in the tab's title until the world is ready)
         d.classList.add('open');
         if (this.dance) this.toggleDance();
-        setTimeout(() => { isOpen = true; post({ isola: 'open' }); cancelAnimationFrame(this.raf); try { frame.contentWindow.focus(); } catch (e) {} }, 1700);   // the portrait rests behind the open door
+        setTimeout(() => { if (this.door !== d) return; isOpen = true; post({ isola: 'open' }); cancelAnimationFrame(this.raf); try { frame.contentWindow.focus(); } catch (e) {} }, still ? 0 : 900);   // the portrait rests behind the open door
       };
       setTimeout(() => {
+        if (this.door !== d || failed) return;
         en.classList.add('kOpen');
-        if (early) setTimeout(fadeIn, 700);   // the painting comes in as the door turns
+        if (still) { fadeIn(); return; }
+        if (early) setTimeout(fadeIn, 360);   // the painting comes in as the door turns
         else leaf.addEventListener('transitionend', () => setTimeout(fadeIn, 60), { once: true });   // the turn's end starts the fade
         setTimeout(fadeIn, 1500);                                                                    // (or a timer, if the turn never reports)
       }, early ? 0 : 650);
@@ -741,7 +747,7 @@ class Component extends DCLogic {
     this.onDoorPop = (e) => { if (e.state && e.state.isola === 'door') return; this.closeDoor(true); };   // (a popstate that lands on the door's own entry is not a way out)
     addEventListener('popstate', this.onDoorPop);
     const pass = ['stats', 'dev', 'tier', 'dpr', 'fish'].filter(k => new URLSearchParams(location.search).has(k)).map(k => '&' + k + '=' + encodeURIComponent(new URLSearchParams(location.search).get(k) || '1')).join('');
-    frame.src = './isola/?embed=1' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
+    frame.src = './isola/?embed=1&v=v368' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
     // 'no answer' only after 20 s with neither a hello nor a byte of the world: a slow link that
     // is still downloading is not a dead viewer
     const watch = setInterval(() => {
