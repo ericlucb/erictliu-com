@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Isola Quieta — live world</title>
-<link rel="modulepreload" href="./dist/main.js?v=v368k">
+<link rel="modulepreload" href="./dist/main.js?v=v368l">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #5d5f7e; }
   #app { position: fixed; inset: 0; }
@@ -123,6 +123,24 @@
   }
   /* The float is inline so it can move while the viewer is still arriving.
      Only transform and opacity change during the scene build. */
+  #door.entering {
+    width:116px; text-align:center; font-variant-numeric:tabular-nums;
+    padding-bottom:10px; background:linear-gradient(#fff4 0 0) bottom / 100% 2px no-repeat;
+  }
+  #door.entering::before, #door.entering::after {
+    content:""; position:absolute; bottom:0; left:0; height:2px; width:100%;
+    transform-origin:left; background:#fff4ce; transform:scaleX(var(--loaded));
+    box-shadow:0 1px 2px #4326;
+  }
+  #door.entering::after { display:none; }
+  @media (prefers-reduced-motion:no-preference) {
+    #door.entering::before { transition: transform .25s ease-out; }
+    #door.entering::after { display:block; width:19%; background:linear-gradient(90deg,transparent,#fff,transparent); animation:door-glint 1.8s ease-in-out infinite; }
+    @keyframes door-glint {
+      0%,100% { transform:translateX(0); opacity:.12; }
+      50% { transform:translateX(425%); opacity:.92; }
+    }
+  }
   #loading:not(.failed) {
     flex-direction: column; gap: 12px;
     color: #fff5df; letter-spacing: .055em;
@@ -325,13 +343,13 @@ const q = new URLSearchParams(location.search);
 // thread this load shares, and stood still through every long step of it; the float now has its own clock
 if (q.has('embed') && window.parent !== window) window.parent.postMessage({ isola: 'v1', type: 'painting' }, location.origin);
 // the height grids leave with the program, not after it (a <link preload> did this in Chrome; WebKit fetched them twice)
-window.GRIDS_FETCH = fetch('./world-grids.bin?v=v368k');
+window.GRIDS_FETCH = fetch('./world-grids.bin?v=v368l');
 // Give the independent animation layers a paint before starting WebGL.
 await new Promise(resolve => {
   const fallback = setTimeout(resolve, 90);
   requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(fallback); resolve(); }));
 });
-import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v368k' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
+import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v368l' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
   .catch((err) => {   // the program did not arrive, or stopped before its first frame: the panel and the door's error, once
     console.error(err);
     const el = document.getElementById('loading');
