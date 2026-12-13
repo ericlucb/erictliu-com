@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Isola Quieta — live world</title>
-<link rel="modulepreload" href="./dist/main.js?v=v368i">
+<link rel="modulepreload" href="./dist/main.js?v=v368j">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #5d5f7e; }
   #app { position: fixed; inset: 0; }
@@ -233,9 +233,17 @@
 // A tiny canvas has its own clock while the main thread parses geometry.
 // Keep the inline illustration until a first frame is actually available.
 function pondClock() {
-  let value=0, goal=0, paused=false;
+  let value=0, goal=0, timer, paint, announced=false;
+  const run=hidden=>{
+    clearInterval(timer);
+    if (!hidden && paint) {
+      paint();
+      if (!announced) { self.postMessage('drawn'); announced=true; }
+      timer=setInterval(paint,1000/30);
+    }
+  };
   self.onmessage=({data})=>{
-    if (data.hidden!==undefined) { paused=data.hidden; return; }
+    if (data.hidden!==undefined && !data.canvas) { run(data.hidden); return; }
     if (data.percent!==undefined) { goal=Math.max(goal,data.percent); return; }
     const {canvas,ratio}=data, c=canvas.getContext('2d');
     c.scale(ratio,ratio);
@@ -243,8 +251,7 @@ function pondClock() {
     const line=(x,y,w,col,size=1)=>{
       c.strokeStyle=col;c.lineWidth=size;c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.stroke();
     };
-    const frame=()=>{
-      if(paused)return;
+    paint=()=>{
       const t=performance.now()/1000, phase=t*2.25;
       const dip=Math.pow(Math.max(0,Math.cos(t*1.65)),18);
       const x=120+3*Math.sin(phase), y=57+3*Math.sin(phase*2)+10*dip;
@@ -277,7 +284,7 @@ function pondClock() {
       line(30+127*shine,123,15,'#fff8da',2);c.globalAlpha=1;
       c.fillStyle='#fff1d0';c.font='12px monospace';c.textAlign='right';c.fillText(Math.round(value)+'%',210,127);
     };
-    frame();self.postMessage('drawn');setInterval(frame,1000/30);
+    run(data.hidden);
   };
 }
 const panel=document.getElementById('loading');
@@ -303,7 +310,7 @@ if (window.Worker && HTMLCanvasElement.prototype.transferControlToOffscreen && !
       if(!panel.isConnected||panel.classList.contains('failed'))return stop();
       panel.querySelector('.pond').append(canvas);panel.classList.add('independent');
     };
-    worker.postMessage({canvas:buffer,ratio},[buffer]);
+    worker.postMessage({canvas:buffer,ratio,hidden:document.hidden},[buffer]);
     panel.report=percent=>worker.postMessage({percent});
     document.addEventListener('visibilitychange',visibility);
     panel.stopClock=stop;
@@ -318,13 +325,13 @@ const q = new URLSearchParams(location.search);
 // thread this load shares, and stood still through every long step of it; the float now has its own clock
 if (q.has('embed') && window.parent !== window) window.parent.postMessage({ isola: 'v1', type: 'painting' }, location.origin);
 // the height grids leave with the program, not after it (a <link preload> did this in Chrome; WebKit fetched them twice)
-window.GRIDS_FETCH = fetch('./world-grids.bin?v=v368i');
+window.GRIDS_FETCH = fetch('./world-grids.bin?v=v368j');
 // Give the independent animation layers a paint before starting WebGL.
 await new Promise(resolve => {
   const fallback = setTimeout(resolve, 90);
   requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(fallback); resolve(); }));
 });
-import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v368i' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
+import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v368j' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
   .catch((err) => {   // the program did not arrive, or stopped before its first frame: the panel and the door's error, once
     console.error(err);
     const el = document.getElementById('loading');

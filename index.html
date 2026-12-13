@@ -618,14 +618,17 @@ class Component extends DCLogic {
       const total = (encoded && rawBytes) ? rawBytes : (+res.headers.get('content-length') || rawBytes || 0);
       // the chunks fold into Blob parts every 8 MB as they arrive, so the file is never held twice
       // over (a chunk list and a Blob copied from it); a Blob of Blobs copies nothing
-      const reader = res.body.getReader(), parts = []; let chunks = [], held = 0, got = 0;
+      const reader = res.body.getReader(), parts = []; let chunks = [], held = 0, got = 0, sliceStart = performance.now();
       for (;;) {
         const { done, value } = await reader.read(); if (done) break;
         chunks.push(value); held += value.length; got += value.length; alive(); if (total) setBar(0.02 + 0.43 * Math.min(1, got / total));
-        if (held >= 4 << 20) {
+        // A warm network response can drain through many microtasks before
+        // the next input event. Bound both retained bytes and work per turn.
+        if (held >= (4 << 20) || (held >= (256 << 10) && performance.now() - sliceStart >= 6)) {
           parts.push(new Blob(chunks)); chunks = []; held = 0;
           if (globalThis.scheduler?.yield) await globalThis.scheduler.yield();
           else await new Promise(resolve => setTimeout(resolve, 0));
+          sliceStart = performance.now();
         }
       }
       if (chunks.length) parts.push(new Blob(chunks));
@@ -739,7 +742,7 @@ class Component extends DCLogic {
     this.onDoorPop = (e) => { if (e.state && e.state.isola === 'door') return; this.closeDoor(true); };   // (a popstate that lands on the door's own entry is not a way out)
     addEventListener('popstate', this.onDoorPop);
     const pass = ['stats', 'dev', 'tier', 'dpr', 'fish'].filter(k => new URLSearchParams(location.search).has(k)).map(k => '&' + k + '=' + encodeURIComponent(new URLSearchParams(location.search).get(k) || '1')).join('');
-    frame.src = './isola/?embed=1&v=v368i' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
+    frame.src = './isola/?embed=1&v=v368j' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
     // Set src before attaching the frame so Back closes the island in one step.
     document.body.appendChild(d);
     // 'no answer' only after 20 s with neither a hello nor a byte of the world: a slow link that
