@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Isola Quieta — live world</title>
-<link rel="modulepreload" href="./dist/main.js?v=v368h">
+<link rel="modulepreload" href="./dist/main.js?v=v368i">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #5d5f7e; }
   #app { position: fixed; inset: 0; }
@@ -134,7 +134,7 @@
   #loading .pond { position: relative; width: 240px; height: 104px; }
   #loading .pond > * { position: absolute; inset: 0; }
   #loading .pond svg { display:block; width:100%; height:100%; }
-  #loading :is(.bob,.wake,.glints,.gleam,.shine,.words) { will-change:transform,opacity; }
+  #loading :is(.bob,.wake,.glints,.gleam,.shine) { will-change:transform,opacity; }
   #loading .surface { overflow: hidden; height: 69px; }
   #loading .bob { width: 240px; height: 104px; transform-origin: 120px 69px; animation: bob 3.6s ease-in-out infinite; }
   #loading .wake { transform-origin: 120px 69px; animation: wake 2.4s ease-out infinite; }
@@ -163,15 +163,11 @@
   #loading .fill { height:100%; background:#ffdfac; transform-origin:left; transform:scaleX(0); transition:transform .18s linear; }
   #loading .shine { position:absolute; inset:0; background:linear-gradient(95deg, transparent 30%, #fff8da 50%, transparent 70%); animation:shine 1.65s linear infinite; }
   @keyframes shine { from { transform:translate3d(-75%,0,0); } to { transform:translate3d(75%,0,0); } }
-  #loading .txt { height:20px; line-height:20px; overflow:hidden; text-align:center; }
-  #loading .words { display:block; animation:words 13.2s steps(6,end) infinite; }
-  #loading .words span { display:block; height:20px; }
-  @keyframes words { to { transform:translate3d(0,-100%,0); } }
   #loading[aria-valuenow="100"] .shine { display:none; }
   #loading .pct { font-variant-numeric:tabular-nums; width:4ch; text-align:right; }
   @media (prefers-reduced-motion: reduce) {
     #loading, #loading .fill { transition:none; }
-    #loading .pond *, #loading .words { animation:none; }
+    #loading .pond * { animation:none; }
     #loading .shine { display:none; }
     #loading .late { display:none; }
   }
@@ -225,10 +221,6 @@
       <path d="M100 69q14-2 20 0t19 0m-28 7h15m-9 5h6" stroke="#fff2d3" stroke-width="1.3"/>
     </svg></div>
   </div>
-  <div class="txt" aria-hidden="true"><span class="words">
-    <span>gathering…</span><span>unfolding…</span><span>taking shape…</span>
-    <span>settling…</span><span>drifting…</span><span>warming…</span>
-  </span></div>
   <div class="meter" aria-hidden="true">
     <div class="line"><div class="fill"></div><div class="shine"></div></div>
     <span class="pct">0%</span>
@@ -256,7 +248,7 @@ function pondClock() {
       const t=performance.now()/1000, phase=t*2.25;
       const dip=Math.pow(Math.max(0,Math.cos(t*1.65)),18);
       const x=120+3*Math.sin(phase), y=57+3*Math.sin(phase*2)+10*dip;
-      c.clearRect(0,0,240,164);
+      c.clearRect(0,0,240,134);
       for(let i=0;i<17;i++){
         const a=2.4*i, w=4+14*(.5+.5*Math.cos(a+t));
         line(113+89*Math.cos(a)+6*Math.sin(a+t),67+16*Math.sin(2*a),w,'#ffdfb889');
@@ -278,12 +270,12 @@ function pondClock() {
       line(x-17,69,34,'#fff5d9',1.6);
       for(let i=0;i<4;i++)line(x-8+i*2+3*Math.sin(phase+i),73+i*4,16-4*i,'#ffb989a6',1.8);
       value=goal===100?100:value+(goal-value)*.29;
-      line(30,155,142,'#fff1d038',3);
-      if(value>0)line(30,155,1.42*value,'#ffdfac',3);
+      line(30,123,142,'#fff1d038',3);
+      if(value>0)line(30,123,1.42*value,'#ffdfac',3);
       const shine=(t*.56)%1;
       c.globalAlpha=Math.sin(Math.PI*shine);
-      line(30+127*shine,155,15,'#fff8da',2);c.globalAlpha=1;
-      c.fillStyle='#fff1d0';c.font='12px monospace';c.textAlign='right';c.fillText(Math.round(value)+'%',210,159);
+      line(30+127*shine,123,15,'#fff8da',2);c.globalAlpha=1;
+      c.fillStyle='#fff1d0';c.font='12px monospace';c.textAlign='right';c.fillText(Math.round(value)+'%',210,127);
     };
     frame();self.postMessage('drawn');setInterval(frame,1000/30);
   };
@@ -301,8 +293,8 @@ if (window.Worker && HTMLCanvasElement.prototype.transferControlToOffscreen && !
   };
   try {
     const ratio=Math.min(devicePixelRatio||1,2);
-    canvas.width=Math.round(240*ratio);canvas.height=Math.round(164*ratio);
-    canvas.style.cssText='position:absolute;top:0;left:0;width:240px;height:164px;pointer-events:none';
+    canvas.width=Math.round(240*ratio);canvas.height=Math.round(134*ratio);
+    canvas.style.cssText='position:absolute;top:0;left:0;width:240px;height:134px;pointer-events:none';
     const buffer=canvas.transferControlToOffscreen();
     url=URL.createObjectURL(new Blob(['('+pondClock.toString()+')()'],{type:'text/javascript'}));
     worker=new Worker(url);
@@ -323,16 +315,16 @@ if (window.Worker && HTMLCanvasElement.prototype.transferControlToOffscreen && !
 const q = new URLSearchParams(location.search);
 // V350 (Eric: 'when it's loading here, my face freezes'): behind the door, this panel is up now - the door opens onto
 // it (its 'painting' message, unused since V293), not at 'ready': the page's portrait is drawn by script on the
-// thread this load shares, and stood still through every long step of it; the panel's dots dance on the compositor
+// thread this load shares, and stood still through every long step of it; the float now has its own clock
 if (q.has('embed') && window.parent !== window) window.parent.postMessage({ isola: 'v1', type: 'painting' }, location.origin);
 // the height grids leave with the program, not after it (a <link preload> did this in Chrome; WebKit fetched them twice)
-window.GRIDS_FETCH = fetch('./world-grids.bin?v=v368h');
+window.GRIDS_FETCH = fetch('./world-grids.bin?v=v368i');
 // Give the independent animation layers a paint before starting WebGL.
 await new Promise(resolve => {
   const fallback = setTimeout(resolve, 90);
   requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(fallback); resolve(); }));
 });
-import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v368h' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
+import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v368i' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
   .catch((err) => {   // the program did not arrive, or stopped before its first frame: the panel and the door's error, once
     console.error(err);
     const el = document.getElementById('loading');
