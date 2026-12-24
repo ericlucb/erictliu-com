@@ -1,5 +1,5 @@
 {
- "lightmap": "lightmap.webp?v=bd4bda28",
+ "lightmap": "lightmap.webp?v=d53fb369",
  "lm_scale": 1.6,
  "vl_scale": 6.0,
  "objects": {
@@ -2058,5 +2058,5 @@
   ]
  ],
  "curtain_scale": 14.0,
- "lightmap_phone": "lightmap.phone.webp?v=8cd6992d"
+ "lightmap_phone": "lightmap.phone.webp?v=f0a5fb52"
 }
