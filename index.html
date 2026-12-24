@@ -526,8 +526,8 @@ class Component extends DCLogic {
   static WORLD = '';
   static WORLD_TAG = 'b1c5d0c9';
   static WORLD_BYTES = 10346768;
-  static WORLD_TAG_PHONE = '2df6e291';   // the phone's core (KTX2 textures), chosen at the click on a touch device
-  static WORLD_BYTES_PHONE = 6292724;
+  static WORLD_TAG_PHONE = 'e3666b38';   // the phone's core (KTX2 textures), chosen at the click on a touch device
+  static WORLD_BYTES_PHONE = 5792700;
   static MEADOW_TAG = 'e734f469';   // the meadow's tag: the viewer fetches it after the door opens and parks it in the door's cache; the door only uses this to evict older meadows
   openDoor() {
     if (this.door) return;
@@ -742,7 +742,7 @@ class Component extends DCLogic {
     this.onDoorPop = (e) => { if (e.state && e.state.isola === 'door') return; this.closeDoor(true); };   // (a popstate that lands on the door's own entry is not a way out)
     addEventListener('popstate', this.onDoorPop);
     const pass = ['stats', 'dev', 'tier', 'dpr', 'fish'].filter(k => new URLSearchParams(location.search).has(k)).map(k => '&' + k + '=' + encodeURIComponent(new URLSearchParams(location.search).get(k) || '1')).join('');
-    frame.src = './isola/?embed=1&v=v627' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
+    frame.src = './isola/?embed=1&v=v628' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
     // Set src before attaching the frame so Back closes the island in one step.
     document.body.appendChild(d);
     // 'no answer' only after 20 s with neither a hello nor a byte of the world: a slow link that
