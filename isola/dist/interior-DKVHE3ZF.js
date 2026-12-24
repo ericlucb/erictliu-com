@@ -2063,7 +2063,7 @@ vec3 stoolElm(vec3 p, vec3 n, float foot) {
   col *= mix(.72, 1., smoothstep(.102, .150, p.y)) * mix(1., .62, smoothstep(.640, .704, p.y));
   return col;
 }
-`;function gu(t,e,o=!1){t.userData.finish=o?"banister-turned":"banister-v466",t.customProgramCacheKey=()=>t.userData.finish,t.onBeforeCompile=n=>{n.uniforms.roomInv=e,n.vertexShader=`uniform mat4 roomInv; varying vec3 bounce, stoolAt; varying float oaked, facing;
+`;function gu(t,e,o=!1){t.userData.finish=o?"banister-turned":"banister-v466",t.customProgramCacheKey=()=>t.userData.finish,t.onBeforeCompile=n=>{n.uniforms.roomInv=e,n.vertexShader=`uniform mat4 roomInv; varying vec3 bounce, stoolAt; varying float oaked, facing, spindle;
 `+n.vertexShader.replace("#include <begin_vertex>",`
       #include <begin_vertex>
       mat4 local = roomInv * modelMatrix;
@@ -2079,9 +2079,10 @@ vec3 stoolElm(vec3 p, vec3 n, float foot) {
 
       oaked = (1.-smoothstep(.60,.66,abs(p.x+4.10)))*(1.-smoothstep(1.40,1.46,abs(p.z+1.88)));
       float lit = max(0.,dot(n,vec3(.50,.74,.45)));
+      spindle = max(oaked, step(abs(p.x+.11),.03)*step(2.88,p.y)*step(p.y,3.70));
       facing = .5+.5*dot(n,normalize(vec3(.72,.50,-.48)));
       bounce = k*(vec3(.008,.004,.002)+lit*vec3(.026,.019,.013));
-    `),n.fragmentShader=`varying vec3 bounce, stoolAt; varying float oaked, facing;
+    `),n.fragmentShader=`varying vec3 bounce, stoolAt; varying float oaked, facing, spindle;
 `+(o?m5:`float line2(float d, float r, float w) { return 1. - smoothstep(r - w, r + w, abs(d)); }
 `+m5+t_)+n.fragmentShader.replace("#include <opaque_fragment>",`
       ${o?"":"if (atStool(stoolAt)) { vec3 u = dFdx(stoolAt), v = dFdy(stoolAt); outgoingLight = stoolElm(stoolAt, abs(normalize(cross(u, v))), max(length(u), length(v))) * dot(vColor.rgb, vec3(.33)) * diffuse * 1.75; }"}
@@ -2089,10 +2090,10 @@ vec3 stoolElm(vec3 p, vec3 n, float foot) {
       outgoingLight *= oil;
       outgoingLight += oil*bounce*(.45+min(diffuseColor.r*12.,1.));
       ${o?`
-      if (oaked > .01) {
+      if (spindle > .01) {
         float round_ = stoolAt.x * 1.3 + stoolAt.z, broad = 1. - smoothstep(.002, .007, fwidth(round_) + .5 * fwidth(stoolAt.y) * .1), light = dot(vColor.rgb, vec3(.333)) * diffuse.r;
         vec3 oak = vec3(.680, .232, .050) * (1. + broad * (.26 * jNoise(vec2(stoolAt.y * 5., round_ * 150.)) - .13));
-        outgoingLight = mix(outgoingLight, oak * (light * .80 + mix(.0050, .0165, facing)), oaked);
+        outgoingLight = mix(outgoingLight, oak * (light * 1.1 / (1. + light * 30.) + mix(.0050, .0165, facing)), spindle);
       }`:""}
       #include <opaque_fragment>`)}}var G2=[.1695,.2421,.9553],o_=Kl.filter(([t])=>t==="front").map(([,t,e,o,n])=>[t+.07,e-.07,o+.06,n-.06]),No=t=>t.toFixed(4),wu=[.98,2.7];var c3={time:{value:7}},P4=1.9,n_=typeof matchMedia=="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches,I4=t=>{n_||(t.onBeforeRender=()=>{c3.time.value=performance.now()/1e3%4096})},C4=`
 uniform float uLakeTime;
@@ -2617,6 +2618,9 @@ float cloth(vec3 p, vec3 eye, float pitch, float depth) {
           ${a?`if(boarded){
             vec3 look=normalize(roomPoint-roomEye); if(dot(facing,look)>0.) facing=-facing; float face=clamp(-dot(facing,look),0.,1.);
             outgoingLight+=glazeLight(roomPoint+facing*.004,reflect(look,facing),.30)*${wf}*(.007+.20*pow(1.-face,4.))*(.20+1.5*close.r)*(.7+.3*plank.r)*smoothstep(.002,.05,dot(lightMapTexel.rgb,vec3(.3,.6,.1))); }`:""}
+          ${e==="wood_dark"?`
+          if(roomPoint.x>-.105&&roomPoint.x<-.085&&roomPoint.y>2.48&&roomPoint.y<2.76)
+            outgoingLight=mix(vec3(dot(outgoingLight,vec3(.2126,.7152,.0722))),outgoingLight,.12)*vec3(1.95,.80,.24);`:""}
           ${e==="wood"?`
           if(roomPoint.x>5.20&&roomPoint.x<5.72&&roomPoint.z>-5.69&&roomPoint.z<-4.89&&roomPoint.y>.19&&roomPoint.y<.935)
             outgoingLight=mix(vec3(dot(outgoingLight,vec3(.2126,.7152,.0722))),outgoingLight,.10)*vec3(1.44,1.32,.74);`:""}
