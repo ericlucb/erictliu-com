@@ -19,7 +19,6 @@
     "pier": "WEB_HM_shore_paint_1",
     "boat": "WEB_HM_shore_paint_0",
     "rope": "WEB_HM_shore_paint_2",
-    "path0": "WEB_path_0",
     "roofPaint1": "WEB_HM_home_paint_1",
     "roofPaint2": "WEB_HM_home_paint_2"
   },
@@ -30,7 +29,6 @@
     "houseGarden": "WEB_HM_home_garden_",
     "houseFlashing": "WEB_HM_home_flashing_",
     "houseChimney": "WEB_HM_home_chimney_",
-    "path": "WEB_path_",
     "treeTable": "WEB_tree_table_"
   },
   "substrings": {
