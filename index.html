@@ -587,9 +587,9 @@ class Component extends DCLogic {
     let worldUrl = K.WORLD || new URL(phone ? './isola/island_world_phone.glb?v=' + K.WORLD_TAG_PHONE : './isola/island_world.glb?v=' + K.WORLD_TAG, location.href).href;
     const stampedUrl = worldUrl;
     // the viewer names its meadow the same way (isola/src/world-file.js): beside the core, under its own tag - the
-    // packed pair (island_meadow_packed.glb, and island_meadow_rest.bin for a full meadow), one tag for both
+    // packed file (island_meadow_packed.glb; the viewer grows the other half of the blades itself)
     const meadowAt = (name) => K.WORLD ? K.WORLD.replace(/island_world\.glb(\?.*)?$/, name) : new URL('./isola/' + name + '?v=' + K.MEADOW_TAG, location.href).href;
-    const meadowUrls = [meadowAt('island_meadow_packed.glb'), meadowAt('island_meadow_rest.bin')];
+    const meadowUrls = [meadowAt('island_meadow_packed.glb')];
     // one core and one meadow in the cache, the current ones: the viewer parks each version's meadow (7-11 MB) under
     // its own URL and never removes the old ones, and a download served from the cache never reaches the core's own
     // eviction below. Run only once the hello has confirmed this page's stamps (a page behind the viewer would take
@@ -742,7 +742,7 @@ class Component extends DCLogic {
     this.onDoorPop = (e) => { if (e.state && e.state.isola === 'door') return; this.closeDoor(true); };   // (a popstate that lands on the door's own entry is not a way out)
     addEventListener('popstate', this.onDoorPop);
     const pass = ['stats', 'dev', 'tier', 'dpr', 'fish'].filter(k => new URLSearchParams(location.search).has(k)).map(k => '&' + k + '=' + encodeURIComponent(new URLSearchParams(location.search).get(k) || '1')).join('');
-    frame.src = './isola/?embed=1&v=v572' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
+    frame.src = './isola/?embed=1&v=v573' + pass + (this.constructor.WORLD ? '&world=' + encodeURIComponent(this.constructor.WORLD) : '');   // (?stats=1 on this page shows the viewer's numbers on screen)
     // Set src before attaching the frame so Back closes the island in one step.
     document.body.appendChild(d);
     // 'no answer' only after 20 s with neither a hello nor a byte of the world: a slow link that
