@@ -473,7 +473,10 @@ vec3 topOak(vec3 p, vec3 n, bool island, float foot, out float gloss) {
   float down = (island ? ${xo(xp.y[1])} : ${xo(J5.y[1])}) - p.y, u = q.x + id * 13.; vec2 g = vec2(u, v + id * 5. + down * .9);
   vec3 c = mix(vec3(.385, .208, .080), vec3(.470, .270, .110), smoothstep(.05, .95, id)); c = mix(c, vec3(.315, .152, .055), .40 * step(.88, id));
   if (abs(along) > .75) {
-    float turn = length(vec2(v - w * (id * 3. - 1.), down + .06 + .05 * id)) / .0034; c *= (.62 + .22 * sin(6.2832 * turn) * (1. - smoothstep(.3, .9, foot / .0034))) * (.85 + .3 * bnNoise(vec2(v, down) * 900.));
+
+
+    float year = .0052 + .0040 * fract(id * 5.3), turn = (length(vec2(v - w * (id * 3. - 1.), down + .06 + .05 * id)) + .0030 * bnNoise(vec2(v, down) * 60. + id * 9.)) / year, dark = fract(turn); dark = smoothstep(.10, .86, dark) * (1. - smoothstep(.88, 1., dark));
+    c *= (.70 - .20 * (dark - .4) * (1. - smoothstep(.16, .48, foot / year))) * (1. + .22 * (bnNoise(vec2(v, down) * 700.) - .5) * near) * (.90 + .22 * id);
   } else {
     c = mix(c, timberFinish(c, g * vec2(.9, 1.), 0.), .45);
     float pore = bnNoise(vec2(u * 26., g.y * 1400.)), streak = bnNoise(vec2(u * 5., g.y * 260.)); c *= 1. + near * .12 * (streak - .5); c *= 1. - near * .12 * smoothstep(.66, .84, pore);
@@ -484,7 +487,7 @@ vec3 topOak(vec3 p, vec3 n, bool island, float foot, out float gloss) {
   gloss = 1.;
   if (n.y > .8) {
 
-    float worn = bnNoise(p.xz * vec2(3.1, 4.7) + 3.) * .6 + bnNoise(p.xz * 11.) * .4; c = mix(c, vec3(dot(c, vec3(.3, .55, .15))) * vec3(1.28, 1.02, .74), .34 * smoothstep(.42, .72, worn)); gloss = .72 + .5 * worn;
+    float worn = bnNoise(p.xz * vec2(3.1, 4.7) + 3.) * .6 + bnNoise(p.xz * 11.) * .4; c = mix(c, vec3(dot(c, vec3(.3, .55, .15))) * vec3(1.28, 1.02, .74), .34 * smoothstep(.42, .72, worn)); gloss = (.72 + .5 * worn) * (.80 + .34 * fract(id * 3.1));
     if (!island) { float wet = topBox(p.xz - vec2(4.7667, -7.044), vec2(.270, .281), .01); wet = (1. - smoothstep(.0, .085, wet + .05 * (bnNoise(p.xz * 26.) - .5))); c *= mix(vec3(1.), vec3(.70, .72, .76), .62 * wet); gloss *= 1. - .4 * wet; }
     vec2 cut = island ? p.xz - vec2(4.42, -5.02) : p.xz - vec2(3.90, -6.86); float t = 0.; for (int i = 0; i < 3; i++) { float a = .35 + float(i) * .62; vec2 k = vec2(cos(a) * cut.x - sin(a) * cut.y, sin(a) * cut.x + cos(a) * cut.y); vec2 e = vec2(floor(k.x / .11), floor(k.y / .013)); float r = bnHash(e + float(i) * 17.), y = (fract(k.y / .013) - .2 - .6 * r) * .013 + .012 * (r - .5) * (fract(k.x / .11) - .5); t = max(t, step(.64, r) * (1. - smoothstep(.0002, .0002 + px, abs(y))) * smoothstep(.0, .25, fract(k.x / .11)) * smoothstep(1., .6, fract(k.x / .11))); }
     c *= 1. - .30 * t * near * exp(-dot(cut, cut) * 26.);
@@ -529,7 +532,8 @@ vec3 topPaint(vec3 p, vec3 eye, vec3 n, vec4 own) {
   c *= lit * own.y * vec3(1.08, .985, .86);
 
   vec3 m = normalize(n + near * .030 * vec3(bnNoise(p.xz * 300.) - .5, 0., bnNoise(p.xz * 300. + 9.) - .5)), r = reflect(look, m); float fr = (island ? 1. : .62) * .020 + (island ? 1. : .62) * .34 * pow(1. - clamp(-dot(m, look), 0., 1.), 4.);
-  return c * (1. - fr) + glazeLight(p + n * .004, r, .42) * fr * gloss * (n.y > .5 ? topShade(p.xz, island) : .6);
+  vec3 day = glazeLight(p + n * .004, r, .42); day *= mix(vec3(1.), vec3(1.06, 1., .90), .7) / (1. + .55 * max(day.r, max(day.g, day.b)) * fr * 2.);
+  return c * (1. - fr) + day * fr * gloss * (n.y > .5 ? topShade(p.xz, island) : .6);
 }
 `;function Qd(t){let e=new Pe;e.name="worktop",e.userData.noTone=!0,e.customProgramCacheKey=()=>"worktop-v483",e.onBeforeCompile=n=>{n.uniforms.topInv=t,n.uniforms.uTimber=A5(),n.vertexShader=`uniform mat4 topInv; attribute vec4 own; varying vec4 vOwn; varying vec3 vTopAt, vTopN, vTopEye;
 `+n.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
