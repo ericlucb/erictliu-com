@@ -19,6 +19,7 @@
     "pier": "WEB_HM_shore_paint_1",
     "boat": "WEB_HM_shore_paint_0",
     "rope": "WEB_HM_shore_paint_2",
+    "ground": "WEB_island_mat",
     "roofPaint1": "WEB_HM_home_paint_1",
     "roofPaint2": "WEB_HM_home_paint_2"
   },
