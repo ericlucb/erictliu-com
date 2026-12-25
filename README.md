@@ -2,7 +2,9 @@
 
 Static personal site. No build step — `index.html` and `support.js` are served
 as-is. (`draw.js`/`draw.css` are a prebuilt vendored bundle; see Draw mode.)
-`isola/` is the island world behind the ENTER door; see The door.
+`isola/` is the island world behind the ENTER door; see The door. `vendor/` is React
+18.3.1 (MIT), the same files unpkg.com serves, which `support.js` loads: the page is
+blank until it runs, so it comes from here.
 
 ## Draw mode
 
