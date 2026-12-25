@@ -239,7 +239,7 @@ vec3 roomSeen(vec3 r) {
 vec3 iceMetal(vec3 p, vec3 eye, vec3 n, vec2 s, float kind) {
   vec3 look = normalize(p - eye); if (dot(n, look) > 0.) n = -n;
   float foot = length(fwidth(p)), rough = .16; vec3 tint = vec3(.93, .88, .80);
-  float open = .60 + .40 * smoothstep(.05, 1.3, p.y), bent = min(1., length(fwidth(n)) / max(foot, .00005) * .030);
+  float open = .60 + .40 * smoothstep(.05, 1.3, p.y), bent = min(1., length(fwidth(n)) / max(foot, .00005) * .030), corner = smoothstep(.012, .085, bent);
   if (kind < .5 || kind > 4.5) {
     vec3 c = kind > 8.5 ? vec3(.480, .165, .175) : kind > 7.5 ? vec3(.085, .235, .060) : kind > 6.5 ? vec3(.560, .310, .045) : kind > 5.5 ? vec3(.055, .150, .330) : kind > 4.5 ? vec3(.330, .030, .018) : vec3(.315, .385, .312); vec2 q = abs(n.z) > .7 ? p.xy : p.zy;
     c *= .97 + .06 * iceNoise(q * 3.1);
@@ -249,13 +249,13 @@ vec3 iceMetal(vec3 p, vec3 eye, vec3 n, vec2 s, float kind) {
     return c + (glazeLight(p + n * .004, r, .15) * 1.5 + roomSeen(r)) * turned;
   }
   if (kind > 3.5) return vec3(.016, .012, .010);
-  if (kind > 2.5) { tint = vec3(.200, .165, .135); rough = .42; n = normalize(n + (vec3(iceNoise(p.xy * 160.), iceNoise(p.yz * 160.), iceNoise(p.zx * 160.)) - .5) * .07 * (1. - smoothstep(.002, .006, foot))); }
+  if (kind > 2.5) { tint = vec3(.200, .165, .135); rough = .42 + .5 * corner; n = normalize(n + (vec3(iceNoise(p.xy * 160.), iceNoise(p.yz * 160.), iceNoise(p.zx * 160.)) - .5) * .07 * (1. - corner) * (1. - smoothstep(.002, .006, foot))); }
   float dark = 1.;
   if (kind < 1.5) {
     const float pitch = .027; vec2 q = s / pitch, i = floor(q), near = vec2(9.); float best = 9., next = 9.; vec2 who = i;
     for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 c = i + vec2(float(x), float(y)), o = c + .5 + .62 * (vec2(iceHash(c), iceHash(c + 31.7)) - .5) - q; float d = dot(o, o); if (d < best) { next = best; best = d; near = o; who = c; } else next = min(next, d); }
     float far = s.x < -5. ? 1. : smoothstep(.0045, .016, foot), own = iceHash(who + 7.), rim = sqrt(next) - sqrt(best), bowl = smoothstep(-.02, .62 + 14. * foot, rim); vec3 along = normalize(cross(vec3(0., 1., 0.), n)), up = cross(n, along);
-    n = normalize(n + (along * near.x + up * near.y) * (.15 + .07 * own) * (1. - .75 * bent) * bowl * (1. - far) * smoothstep(.10, .80, -dot(n, look))); rough = mix(.40, .46, smoothstep(.0010, .0080, foot)) + .62 * bent;
+    n = normalize(n + (along * near.x + up * near.y) * (.15 + .07 * own) * (1. - corner) * bowl * (1. - far) * smoothstep(.10, .80, -dot(n, look))); rough = mix(.40, .46, smoothstep(.0010, .0080, foot)) + .62 * max(bent, .55 * corner);
     float over = dot(n, look) + .16; if (over > 0.) n = normalize(n - look * over);
     float stain = iceNoise(s * vec2(3.2, 1.4)) * .6 + iceNoise(s * 11.) * .4, heat = smoothstep(2.05, 1.70, p.y) * smoothstep(-7.42, -7.0, p.z);
     tint = mix(vec3(.900, .420, .200), vec3(.560, .200, .085), smoothstep(.42, .78, stain) * .75 + heat * .35); tint *= .93 + .14 * own;
