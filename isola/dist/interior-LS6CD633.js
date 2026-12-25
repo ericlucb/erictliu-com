@@ -2179,7 +2179,8 @@ uniform float uLakeTime;
 float lakeNet(vec2 p, float t, float near) {
   vec2 w = p + .16 * vec2(sin(p.y * 4.3 + t * .83), sin(p.x * 3.7 - t * .71)) + .07 * vec2(sin(p.y * 9.7 - t * 1.31), sin(p.x * 8.9 + t * 1.13));
   float a = abs(sin(w.x * 6.1 + 1.25 * sin(w.y * 3.3 + t * .47))), b = abs(sin(w.y * 7.3 + 1.35 * sin(w.x * 4.1 - t * .53) + 1.1)), c = abs(sin((w.x + w.y) * 5.2 + 1.1 * sin(w.x * 5.7 - w.y * 2.9 + t * .61)));
-  float seam = pow(1. - min(a, min(b, c)), 3.4), soft = pow(1. - .5 * (a + b), 2.); return mix(.20 + .34 * soft + .80 * seam * seam, .52, smoothstep(.03, .12, near));
+
+  float d = a * b + c * c * .35, pool = 1. - smoothstep(.02, .72, d), edge = 1. - smoothstep(0., .42, min(a, min(b, c))); return mix(.26 + .44 * pool + .20 * edge * edge, .52, smoothstep(.03, .12, near));
 }
 
 vec3 lakeLight(vec3 p, vec3 n, float foot) {
