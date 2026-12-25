@@ -2701,7 +2701,7 @@ float cloth(vec3 p, vec3 eye, float pitch, float depth) {
           if(roomPoint.x>5.20&&roomPoint.x<5.72&&roomPoint.z>-5.69&&roomPoint.z<-4.89&&roomPoint.y>.19&&roomPoint.y<.935)
             outgoingLight=mix(vec3(dot(outgoingLight,vec3(.2126,.7152,.0722))),outgoingLight,.10)*vec3(1.44,1.32,.74);`:""}
           ${a?"":`{ vec3 lakeFace=normalize(cross(dFdx(roomPoint),dFdy(roomPoint))); float lakeFoot=length(fwidth(roomPoint));
-            if(roomPoint.y>2.2) outgoingLight*=1.+${F4.toFixed(2)}*lakeLight(roomPoint,lakeFace,lakeFoot);
+            if(roomPoint.y>2.2) outgoingLight*=1.+${F4.toFixed(2)}*lakeLight(roomPoint,lakeFace,max(lakeFoot,.2*step(roomPoint.y,2.72)));
 
             if(abs(roomPoint.x+2.712)<.004&&roomPoint.z<-7.10&&roomPoint.y>.56&&roomPoint.y<1.49) { float k=min(1.,.115/max(lightMapTexel.g,.001)); outgoingLight*=mix(vec3(1.),vec3(1.24,.84,.70),1.-k)*k; } }`}
 
