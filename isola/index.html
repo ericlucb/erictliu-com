@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Isola Quieta — live world</title>
-<link rel="modulepreload" href="./dist/main.js?v=v680">
+<link rel="modulepreload" href="./dist/main.js?v=v681">
 <!--chunks--><link rel="modulepreload" href="./dist/chunk-HOPYS33Z.js"><link rel="modulepreload" href="./dist/chunk-URGGDP5H.js"><link rel="modulepreload" href="./dist/chunk-WOT6VMZA.js"><link rel="modulepreload" href="./dist/chunk-WXGY3G7Z.js"><meta name="rooms" content="./dist/interior-UJXCDKIM.js"><!--/chunks-->
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #5d5f7e; }
   #app { position: fixed; inset: 0; }
   #hud {
-    position: fixed; left: 29%; top: 61%;
+    position: fixed; left: 29%; top: 79%;   /* on the quiet water, off the bright clouds and the line where they meet it */
     transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
     color: #f4efe3; font: 12px/1.4 -apple-system, "SF Pro Text", sans-serif;
-    letter-spacing: .04em; pointer-events: none; opacity: .78;
-    text-shadow: 0 1px 5px rgba(20,20,40,.35);
+    letter-spacing: .04em; pointer-events: none; opacity: .88;
+    text-shadow: 0 1px 5px rgba(20,20,40,.45);
     transition: opacity 1.4s ease, transform 1.4s ease;
   }
   #hud.used { opacity: 0; transform: translate(-50%, -50%) translateX(-5px); }
   .hint-row { display: flex; align-items: center; gap: 12px; }
+  .row-move { align-items: flex-end; line-height: 24px; }   /* the word beside A S D, not between the rows */
   .look-gesture { width: 81px; display: flex; justify-content: center; }
   .look-gesture svg { width: 64px; height: 32px; overflow: visible; }
   #hud kbd { display: grid; place-items: center; height: 24px;
     font: 11px/1 -apple-system, "SF Pro Text", sans-serif;
     border: 1px solid rgba(244,239,227,.48); border-radius: 5px;
-    background: rgba(35,43,51,.19); box-shadow: 0 1px 0 rgba(244,239,227,.16);
+    background: rgba(35,43,51,.30); box-shadow: 0 1px 0 rgba(244,239,227,.16);
   }
   .move-keys { display: grid; grid-template-columns: repeat(3, 25px); gap: 3px; }
   .move-keys kbd:first-child { grid-column: 2; }
@@ -346,13 +347,13 @@ const q = new URLSearchParams(location.search);
 // thread this load shares, and stood still through every long step of it; the float now has its own clock
 if (q.has('embed') && window.parent !== window) window.parent.postMessage({ isola: 'v1', type: 'painting' }, location.origin);
 // the height grids leave with the program, not after it (a <link preload> did this in Chrome; WebKit fetched them twice)
-window.GRIDS_FETCH = fetch('./world-grids.bin?v=v680');
+window.GRIDS_FETCH = fetch('./world-grids.bin?v=v681');
 // Give the independent animation layers a paint before starting WebGL.
 await new Promise(resolve => {
   const fallback = setTimeout(resolve, 90);
   requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(fallback); resolve(); }));
 });
-import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v680' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
+import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v681' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
   .catch((err) => {   // the program did not arrive, or stopped before its first frame: the panel and the door's error, once
     console.error(err);
     const el = document.getElementById('loading');
