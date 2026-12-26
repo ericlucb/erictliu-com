@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Isola Quieta — live world</title>
-<link rel="modulepreload" href="./dist/main.js?v=v795">
-<!--chunks--><link rel="modulepreload" href="./dist/chunk-2Q4SOL5D.js"><link rel="modulepreload" href="./dist/chunk-3QNOF7OI.js"><link rel="modulepreload" href="./dist/chunk-4DLCSN63.js"><link rel="modulepreload" href="./dist/chunk-KFGW4PWZ.js"><link rel="modulepreload" href="./dist/chunk-QPTNKHJF.js"><link rel="modulepreload" href="./dist/chunk-WOT6VMZA.js"><meta name="rooms" content="./dist/interior-3GCI6JP7.js"><!--/chunks-->
+<link rel="modulepreload" href="./dist/main.js?v=v796">
+<!--chunks--><link rel="modulepreload" href="./dist/chunk-2Q4SOL5D.js"><link rel="modulepreload" href="./dist/chunk-3QNOF7OI.js"><link rel="modulepreload" href="./dist/chunk-4DLCSN63.js"><link rel="modulepreload" href="./dist/chunk-KFGW4PWZ.js"><link rel="modulepreload" href="./dist/chunk-QPTNKHJF.js"><link rel="modulepreload" href="./dist/chunk-WOT6VMZA.js"><meta name="rooms" content="./dist/interior-SLNRU24I.js"><!--/chunks-->
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #5d5f7e; }
   #app { position: fixed; inset: 0; }
@@ -347,13 +347,13 @@ const q = new URLSearchParams(location.search);
 // thread this load shares, and stood still through every long step of it; the float now has its own clock
 if (q.has('embed') && window.parent !== window) window.parent.postMessage({ isola: 'v1', type: 'painting' }, location.origin);
 // the height grids leave with the program, not after it (a <link preload> did this in Chrome; WebKit fetched them twice)
-window.GRIDS_FETCH = fetch('./world-grids.bin?v=v795');
+window.GRIDS_FETCH = fetch('./world-grids.bin?v=v796');
 // Give the independent animation layers a paint before starting WebGL.
 await new Promise(resolve => {
   const fallback = setTimeout(resolve, 90);
   requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(fallback); resolve(); }));
 });
-import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v795' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
+import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v796' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
   .catch((err) => {   // the program did not arrive, or stopped before its first frame: the panel and the door's error, once
     console.error(err);
     const el = document.getElementById('loading');
