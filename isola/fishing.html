@@ -11,15 +11,13 @@
   /* the page under the game; the game's words are fishing/ui.js */
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2f6f95; }
   #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
-  #fade { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
 </style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js" } }
 </script>
 </head>
 <body>
-<canvas id="scene" tabindex="0" aria-label="the end of the pier. space casts and strikes, s reels, e twitches, a and d lean the rod."></canvas>
-<canvas id="fade" aria-hidden="true"></canvas>
+<canvas id="scene" tabindex="0" aria-label="the end of the pier. press and let go to cast, press when it bites, hold to bring it in: anywhere, or the space bar."></canvas>
 <script type="module">
 import { startGame } from './src/fishing/game.js';
 import { mountUI } from './src/fishing/ui.js';
