@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Isola Fishing</title>
 <meta name="description" content="A fishing sandbox for Isola Quieta: the rod, the line, the float and the fish as physics, at the end of the pier.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&display=swap">
 <style>
-  /* the page under the game; the game's words are fishing/ui.js */
+  /* the page under the game; the game's words are brushed, fishing/ui.js */
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2f6f95; }
   #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
 </style>
@@ -17,11 +15,9 @@
 </script>
 </head>
 <body>
-<canvas id="scene" tabindex="0" aria-label="the end of the pier. press and let go to cast, press when it bites, hold to bring it in: anywhere, or the space bar."></canvas>
+<canvas id="scene" tabindex="0" aria-label="the end of the pier. flick up to cast, or press and let go; tap when it bites; hold to bring it in: anywhere, or the space bar."></canvas>
 <script type="module">
 import { startGame } from './src/fishing/game.js';
-import { mountUI } from './src/fishing/ui.js';
-mountUI();
 startGame({ pano: window.FISHING_PANO || './sky_panorama.jpg', glbs: window.FISHING_GLBS });
 </script>
 </body>
