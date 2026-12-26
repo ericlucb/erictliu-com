@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Isola Quieta - inside the hanging (a workbench)</title>
+<!-- web/src/scroll/ on its own, without the island: for looking at and playing while it is worked on. The site does not carry it. -->
+<style>html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2430; } canvas { width: 100%; height: 100%; display: block; }</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script></head>
+<body><script type="module">
+import { WebGLRenderer } from 'three';
+import { createScroll } from './src/scroll/scroll.js';
+const q = new URLSearchParams(location.search), renderer = new WebGLRenderer({ antialias: false, preserveDrawingBuffer: q.has('still'), powerPreference: 'high-performance' });
+document.body.append(renderer.domElement); renderer.setDrawingBufferSize(innerWidth, innerHeight, 1);
+const make = () => (window.SCROLL = createScroll({ renderer, found: +(q.get('found') || 0), onGone: ({ veil }) => { veil.dispose(); if (!q.has('still')) start(); } }));
+const start = async () => { const s = make(); await s.prepare(); s.enter({ from3d: false, at: q.get('at')?.split(',').map(Number) }); if (!q.has('still')) renderer.setAnimationLoop((t) => window.SCROLL.frame(t)); window.READY = true; };
+window.RENDERER = renderer; start();
+</script></body></html>
