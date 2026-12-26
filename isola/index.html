@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Isola Quieta — live world</title>
-<link rel="modulepreload" href="./dist/main.js?v=v809">
-<!--chunks--><link rel="modulepreload" href="./dist/chunk-26QGJX2S.js"><link rel="modulepreload" href="./dist/chunk-2FOHT2NG.js"><link rel="modulepreload" href="./dist/chunk-5FUD6VGY.js"><link rel="modulepreload" href="./dist/chunk-62TTVELK.js"><link rel="modulepreload" href="./dist/chunk-6JKPIQRZ.js"><link rel="modulepreload" href="./dist/chunk-GS5HGDLW.js"><link rel="modulepreload" href="./dist/chunk-NAZ7ZO2R.js"><link rel="modulepreload" href="./dist/chunk-VXFCF3IP.js"><link rel="modulepreload" href="./dist/chunk-WOT6VMZA.js"><link rel="modulepreload" href="./dist/chunk-Y4TP6G7U.js"><meta name="rooms" content="./dist/interior-Q2TRR5S7.js"><!--/chunks-->
+<link rel="modulepreload" href="./dist/main.js?v=v810">
+<!--chunks--><link rel="modulepreload" href="./dist/chunk-26QGJX2S.js"><link rel="modulepreload" href="./dist/chunk-2FOHT2NG.js"><link rel="modulepreload" href="./dist/chunk-5FUD6VGY.js"><link rel="modulepreload" href="./dist/chunk-62TTVELK.js"><link rel="modulepreload" href="./dist/chunk-6JKPIQRZ.js"><link rel="modulepreload" href="./dist/chunk-GS5HGDLW.js"><link rel="modulepreload" href="./dist/chunk-NAZ7ZO2R.js"><link rel="modulepreload" href="./dist/chunk-VXFCF3IP.js"><link rel="modulepreload" href="./dist/chunk-WOT6VMZA.js"><link rel="modulepreload" href="./dist/chunk-Y4TP6G7U.js"><meta name="rooms" content="./dist/interior-DSOLUKIM.js"><!--/chunks-->
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #5d5f7e; }
   #app { position: fixed; inset: 0; }
@@ -347,13 +347,13 @@ const q = new URLSearchParams(location.search);
 // thread this load shares, and stood still through every long step of it; the float now has its own clock
 if (q.has('embed') && window.parent !== window) window.parent.postMessage({ isola: 'v1', type: 'painting' }, location.origin);
 // the height grids leave with the program, not after it (a <link preload> did this in Chrome; WebKit fetched them twice)
-window.GRIDS_FETCH = fetch('./world-grids.bin?v=v809');
+window.GRIDS_FETCH = fetch('./world-grids.bin?v=v810');
 // Give the independent animation layers a paint before starting WebGL.
 await new Promise(resolve => {
   const fallback = setTimeout(resolve, 90);
   requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(fallback); resolve(); }));
 });
-import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v809' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
+import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v810' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
   .catch((err) => {   // the program did not arrive, or stopped before its first frame: the panel and the door's error, once
     console.error(err);
     const el = document.getElementById('loading');
