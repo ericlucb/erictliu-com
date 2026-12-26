@@ -1,4 +1,4 @@
-import{a as Z}from"./chunk-4VDKAHUP.js";import{Ca as E,Fb as P,X as j,da as K,f as C,ma as J,nb as X,q as W,r as F,sb as Q,va as O,w as N}from"./chunk-3QNOF7OI.js";var ee=`
+import{a as Z}from"./chunk-2Q4SOL5D.js";import{Ca as E,Fb as P,X as j,da as K,f as C,ma as J,nb as X,q as W,r as F,sb as Q,va as O,w as N}from"./chunk-3QNOF7OI.js";var ee=`
 uniform vec3 uVisibleSun;
 uniform float uVisibleSunOn;
 vec3 paintedSun(vec3 direction, vec3 sky, float shift) {

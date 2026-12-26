@@ -1,4 +1,4 @@
-import{Ca as p,Ja as u,La as f,Ra as m,ba as l,ja as r,q as v,ub as x,w as n,y as s}from"./chunk-3QNOF7OI.js";var w={lime:{value:null},bed:{value:null},air:{value:null}},y=`
+import{Ca as p,Ja as u,La as f,Ra as m,ba as s,ja as r,q as v,ub as x,w as n,y as l}from"./chunk-3QNOF7OI.js";var w={lime:{value:null},bed:{value:null},air:{value:null}},y=`
 vec4 h4(vec2 p){ return fract(sin(vec4(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),dot(p,vec2(419.2,371.9)),dot(p,vec2(77.3,157.1))))*43758.5453); }
 float n1(vec2 p,vec2 period,float seed){
   vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.);
@@ -68,7 +68,7 @@ vec4 paint(vec2 uv){
   float brush=.44*n1(p*vec2(4.,17.),vec2(4.,17.),263.)+.33*n1(p*vec2(9.,41.),vec2(9.,41.),269.)+.23*n1(p*vec2(23.,88.),vec2(23.,88.),271.);
   float veil=smoothstep(.42,.80,.6*n1(uv*vec2(2.,4.),vec2(2.,4.),277.)+.4*n1(p*vec2(4.,9.),vec2(4.,9.),281.));
   return vec4(tails,brush,veil,1.);
-}`;function L(e,{size:c=1024}={}){let d=new f(-1,1,1,-1,0,1),a=new m,t=new p(new u(2,2));t.frustumCulled=!1,a.add(t);let h=e.getRenderTarget(),g=e.shadowMap.autoUpdate;e.shadowMap.autoUpdate=!1;for(let[i,b]of[["lime",E],["bed",T],["air",k]]){let o=new r(c,c,{depthBuffer:!1,generateMipmaps:!0,wrapS:v,wrapT:v,minFilter:s,magFilter:n,anisotropy:Math.min(8,e.capabilities.getMaxAnisotropy())});t.material=new x({glslVersion:l,depthTest:!1,depthWrite:!1,vertexShader:"in vec3 position; out vec2 vUv; void main(){ vUv=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }",fragmentShader:"precision highp float; precision highp int; in vec2 vUv; out vec4 result;"+y+b+"void main(){ result=paint(vUv); }"}),e.setRenderTarget(o),e.render(a,d),t.material.dispose(),w[i].value=o.texture,o.texture.name="surface-"+i}t.geometry.dispose(),e.setRenderTarget(h),e.shadowMap.autoUpdate=g}var R=`
+}`;function L(e,{size:c=1024}={}){let d=new f(-1,1,1,-1,0,1),a=new m,t=new p(new u(2,2));t.frustumCulled=!1,a.add(t);let h=e.getRenderTarget(),g=e.shadowMap.autoUpdate;e.shadowMap.autoUpdate=!1;for(let[i,b]of[["lime",E],["bed",T],["air",k]]){let o=new r(c,c,{depthBuffer:!1,generateMipmaps:!0,wrapS:v,wrapT:v,minFilter:l,magFilter:n,anisotropy:Math.min(8,e.capabilities.getMaxAnisotropy())});t.material=new x({glslVersion:s,depthTest:!1,depthWrite:!1,vertexShader:"in vec3 position; out vec2 vUv; void main(){ vUv=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }",fragmentShader:"precision highp float; precision highp int; in vec2 vUv; out vec4 result;"+y+b+"void main(){ result=paint(vUv); }"}),e.setRenderTarget(o),e.render(a,d),t.material.dispose(),w[i].value=o.texture,o.texture.name="surface-"+i}t.geometry.dispose(),e.setRenderTarget(h),e.shadowMap.autoUpdate=g}var R=`
 uniform sampler2D uLimeTile;
 float limeRelief(vec2 p,vec2 sun,float lit){
   vec4 a=texture2D(uLimeTile,p/1.6), b=texture2D(uLimeTile,vec2(p.x*.8+p.y*.6,p.y*.8-p.x*.6)/4.3+.21);
@@ -90,7 +90,7 @@ vec3 lakeBed(vec2 p,float down,vec2 slant,float lit,float t,vec2 wobble,vec2 gx,
 
 
   float texels=float(textureSize(uBedTile,0).x), along=length(gx), up=length(gy), grain=max(along,up);
-  vec4 a=textureGrad(uBedTile,q/2.2,gx/2.2,gy/2.2), b=textureLod(uBedTile,vec2(q.x*.78-q.y*.62,q.y*.78+q.x*.62)/3.7+.31,log2(max(texels*sqrt(along*up)/3.7,1.)));
+  vec4 a=textureLod(uBedTile,q/2.2,log2(max(texels*sqrt(along*up)/2.2,1.))), b=textureLod(uBedTile,vec2(q.x*.78-q.y*.62,q.y*.78+q.x*.62)/3.7+.31,log2(max(texels*sqrt(along*up)/3.7,1.)));
   float v=mix(a.r,b.r,.35), wet=smoothstep(.0,.20,down);
   vec3 sand=mix(vec3(.76,.67,.49),vec3(.88,.82,.67),wet)*(.88+.24*v), stone=mix(vec3(.34,.40,.40),vec3(.74,.72,.64),v)*mix(vec3(.90,1.,1.06),vec3(1.10,.97,.84),a.b);
   vec3 c=mix(sand,mix(stone,sand,.45),a.g*.60*(1.-.55*wet));
