@@ -29,8 +29,7 @@
     "housePlaster": "WEB_HM_home_plaster_",
     "houseGarden": "WEB_HM_home_garden_",
     "houseFlashing": "WEB_HM_home_flashing_",
-    "houseChimney": "WEB_HM_home_chimney_",
-    "treeTable": "WEB_tree_table_"
+    "houseChimney": "WEB_HM_home_chimney_"
   },
   "substrings": {
     "house": "home",
