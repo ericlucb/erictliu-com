@@ -2830,13 +2830,16 @@ vec3 underPlate(vec3 p, bool gable) {
   float down = ${rN.under.toFixed(3)} - p.y; if (gable || down < -.06 || down > .40) return vec3(1.);
   return 1. - vec3(.42, .47, .53) * exp(-max(down, 0.) / .026) - vec3(.08, .09, .10) * exp(-max(down, 0.) / .10);
 }
-vec3 limeWash(vec2 p, float foot) {
-  vec4 broad = texture2D(uGardenBrush, vec2(p.x + .34 * p.y, p.y - .30 * p.x) * vec2(.23, .31));
-  vec4 lap = texture2D(uGardenBrush, vec2(p.y - .22 * p.x, p.x + .26 * p.y) * vec2(.52, .71) + .37);
-  float coat = .62 * (broad.r - .5) + .38 * (lap.r - .5), hair = (lap.g - .5) * (1. - smoothstep(.006, .03, foot));
-  return 1. + vec3(.085, .095, .118) * coat + .020 * hair;
+vec3 limeWash(vec2 p, vec2 sun, float foot) {
+
+
+  vec2 a = vec2(p.x + .34 * p.y, p.y - .30 * p.x) * vec2(.23, .31), to = normalize(sun + vec2(1e-4, .25)) * max(.011, .8 * foot); to = vec2(to.x + .34 * to.y, to.y - .30 * to.x) * vec2(.23, .31);
+  vec4 broad = texture2D(uGardenBrush, a), lap = texture2D(uGardenBrush, vec2(p.y - .22 * p.x, p.x + .26 * p.y) * vec2(.52, .71) + .37);
+  float lip = broad.r - texture2D(uGardenBrush, a + to).r, sweep = smoothstep(.30, .66, broad.r) - .5;
+  float coat = .62 * sweep + .38 * (lap.r - .5), hair = (lap.g - .5) * (1. - smoothstep(.006, .03, foot));
+  return 1. + (coat > 0. ? vec3(.165, .180, .210) : vec3(.090, .122, .128)) * coat + .020 * hair + .42 * clamp(lip, -.16, .16);
 }
-`,fN=[1.5,2.3,-3.5];function pN(o,e){Dh(o),o.userData.finish="lime-room-plate",o.customProgramCacheKey=()=>o.userData.finish,o.onBeforeCompile=t=>{t.uniforms.roomInv=Ie.roomInv,t.uniforms.uLimeTile=fx.lime,t.uniforms.uLakeTime=Kf.time,t.vertexShader=`uniform mat4 roomInv; varying vec3 limePoint;
+`,fN=[1.5,2.3,-3.5];function pN(o,e){Dh(o),o.userData.finish="lime-room-sweeps",o.customProgramCacheKey=()=>o.userData.finish,o.onBeforeCompile=t=>{t.uniforms.roomInv=Ie.roomInv,t.uniforms.uLimeTile=fx.lime,t.uniforms.uLakeTime=Kf.time,t.vertexShader=`uniform mat4 roomInv; varying vec3 limePoint;
 `+t.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
  limePoint = (roomInv * modelMatrix * vec4(transformed,1.)).xyz;`),t.uniforms.uGardenBrush=rx(),t.fragmentShader=`varying vec3 limePoint;
 `+lx+lN+px+Pg+Gh+Xc()+t.fragmentShader.replace("#include <opaque_fragment>",`
@@ -2849,7 +2852,7 @@ vec3 limeWash(vec2 p, float foot) {
 
           vec4 off = abs(vec4(limePoint.xx, limePoint.zz) - vec4(${[...e.x,...e.z].map(n=>n.toFixed(3)).join(", ")}));
           bool onWall = face.y < max(face.x, face.z) && (gable ? min(off.x, off.y) : min(off.z, off.w)) < .05;
-          if (onWall) outgoingLight *= clamp(1. + .80 * (limeRelief(at, sun, 1.) - .985), .86, 1.13) * limeWash(at, lakeFoot);${Dg}${Fg}${fy}
+          if (onWall) outgoingLight *= clamp(1. + .52 * (limeRelief(at, sun, 1.) - .985), .88, 1.10) * limeWash(at, sun, lakeFoot);${Dg}${Fg}${fy}
           outgoingLight *= reveal(limePoint, lightMapTexel.rgb) * (1. + ${Eh.toFixed(2)} * lakeLight(limePoint, lakeFace, lakeFoot));
           if (face.y < face.x + face.z) outgoingLight *= underPlate(limePoint, gable);
           if (onWall) outgoingLight *= 1. + windowSpill(limePoint) * vec3(1.25, 1.05, .70);
@@ -2933,7 +2936,7 @@ float cloth(vec3 p, vec3 eye, float pitch, float depth) {
           outgoingLight*=1.+(close.r-.49)*.16-(close.g-.08)*.14;
           ${e==="wood_dark"?`if(roomPoint.y<.66||abs(roomPoint.y-1.28)<.03) edgeKind*=step(1.5,edgeKind);
           `:""}outgoingLight=joinery(outgoingLight,edge,edgeKind,close);
-          ${e==="wood"?"if(roofed) outgoingLight=lampGone(roofBoarding(outgoingLight,roomPoint,roofAt,roofOwn,close),roomPoint,4.4); else { outgoingLight=loftEdge(outgoingLight,roomPoint,close); if(roomPoint.y>2.775&&roomPoint.y<2.90) outgoingLight*=vec3(1.08,.93,.68); }      /* the loft is floored with the boards of the room below (V789): its light had them mauve */":e==="wood_dark"?"outgoingLight=joistArris(rafterArris(outgoingLight,roomPoint,roofFace,close),roomPoint,roofFace,close); if(roomPoint.y>3.99) outgoingLight=lampGone(outgoingLight,roomPoint,2.);":"if(lofted) outgoingLight=loftBoarding(outgoingLight,roomPoint,loftAt,loftOwn,close);"}
+          ${e==="wood"?"if(roofed) outgoingLight=lampGone(roofBoarding(outgoingLight,roomPoint,roofAt,roofOwn,close),roomPoint,4.4); else { outgoingLight=loftEdge(outgoingLight,roomPoint,close); if(roomPoint.y>2.775&&roomPoint.y<2.90) outgoingLight*=vec3(1.08,.93,.68)*mix(vec3(1.),vec3(1.09,.97,.82),smoothstep(.0,-1.5,roomPoint.x)); }      /* the loft is floored with the boards of the room below (V789): its light had them mauve */":e==="wood_dark"?"outgoingLight=joistArris(rafterArris(outgoingLight,roomPoint,roofFace,close),roomPoint,roofFace,close); if(roomPoint.y>3.99) outgoingLight=lampGone(outgoingLight,roomPoint,2.);":"if(lofted) outgoingLight=loftBoarding(outgoingLight,roomPoint,loftAt,loftOwn,close);"}
           ${s?`
 
           bool oak=roomPoint.x<${(jo.wall[1]+.02).toFixed(3)}&&roomPoint.z<${(jo.across[1]+.02).toFixed(3)}&&roomPoint.y>.50&&roomPoint.y<${jo.y[1].toFixed(3)};
