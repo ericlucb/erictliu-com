@@ -23,6 +23,10 @@
     "roofPaint1": "WEB_HM_home_paint_1",
     "roofPaint2": "WEB_HM_home_paint_2"
   },
+  "pictures": {
+    "oak": "aged-oak",
+    "timber": "oil_EaveTimber"
+  },
   "prefixes": {
     "housePart": "WEB_HM_home_",
     "houseWindow": "WEB_HM_home_window_",
