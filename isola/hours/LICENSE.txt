@@ -2,4 +2,5 @@ The clouds in these pictures are painted by scripts/sky/skies.py over photograph
 kloofendal_48d_partly_cloudy_puresky  https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
 kloppenheim_06_puresky                https://polyhaven.com/a/kloppenheim_06_puresky
 evening_road_01_puresky               https://polyhaven.com/a/evening_road_01_puresky
+industrial_sunset_puresky             https://polyhaven.com/a/industrial_sunset_puresky
 No photograph is in the files: only their shapes and where the light broke on them.
