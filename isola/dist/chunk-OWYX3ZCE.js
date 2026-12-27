@@ -205,7 +205,7 @@ vec3 windowSpill(vec3 p) {
   if (p.x < ${n0(c0.west+.16)}) return vec3(${E0.west.map(n0).join(", ")}) * min(1., ${H0("west")});
   return vec3(0.);
 }
-`;var T={ridge:-3.519,up:[.86205,.5068],board:.2063,boards:22,sheet:5.5174,foot:5.4222,from:-4.119,bay:.56,wide:.09,rafters:21},d={under:2.74,from:-4.634,to:-.1,board:4.534/24,edge:[2.751,2.777],joist:-6.958,bay:.52,wide:.092,foot:2.55},c=a=>{let o=String(+a.toFixed(5));return/\./.test(o)?o:o+"."},v0={beam:[-.21,2.49],well:[-2.82,-.78],across:[[-2.92,-2.82],[-.78,-.618]],canopy:[-2.616,2.124,-1.244,2.246]},po=`
+`;var T={ridge:-3.519,up:[.86205,.5068],board:.2063,boards:22,sheet:5.5174,foot:5.4222,from:-4.119,bay:.56,wide:.09,rafters:21},d={under:2.74,from:-4.634,to:-.1,board:4.534/24,edge:[2.751,2.777],joist:-6.958,bay:.52,wide:.092,foot:2.55},c=a=>{let o=String(+a.toFixed(5));return/\./.test(o)?o:o+"."},v0={beam:[-.21,2.49],well:[-2.82,-.78],across:[[-2.92,-2.82],[-.78,-.618]],canopy:[-2.622,2.206,-1.238,2.232]},po=`
 float seatBox(vec2 q, vec4 b){ vec2 d=max(max(b.xy-q,q-b.zw),0.); return length(d); }
 vec3 loftSeats(vec3 p, bool gable){
   if(p.y<1.85||p.y>${c(d.under+.01)}||p.x>.25) return vec3(1.);
