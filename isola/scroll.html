@@ -10,6 +10,6 @@ import { createScroll } from './src/scroll/scroll.js';
 const q = new URLSearchParams(location.search), renderer = new WebGLRenderer({ antialias: false, preserveDrawingBuffer: q.has('still'), powerPreference: 'high-performance' });
 document.body.append(renderer.domElement); renderer.setDrawingBufferSize(innerWidth, innerHeight, 1);
 const make = () => (window.SCROLL = createScroll({ renderer, found: +(q.get('found') || 0), onGone: ({ veil }) => { veil.dispose(); if (!q.has('still')) start(); } }));
-const start = async () => { const s = make(); await s.prepare(); s.enter({ from3d: false, at: q.get('at')?.split(',').map(Number) }); if (!q.has('still')) renderer.setAnimationLoop((t) => window.SCROLL.frame(t)); window.READY = true; };
+const start = async () => { const s = make(); await s.prepare(); s.enter({ from3d: false, start: q.get('at')?.split(',').map(Number) }); if (!q.has('still')) renderer.setAnimationLoop((t) => window.SCROLL.frame(t)); window.READY = true; };
 window.RENDERER = renderer; start();
 </script></body></html>
