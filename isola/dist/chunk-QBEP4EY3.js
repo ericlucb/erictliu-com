@@ -1,3 +1,0 @@
-var o={value:{x:0,y:0}},s={value:1},n=`if(uSunDown.x>.001&&abs(normalize(cross(dFdx(roomPoint),dFdy(roomPoint))).y)>.9&&(abs(roomPoint.y-.10)<.02||abs(roomPoint.y-.52)<.02||abs(roomPoint.y-2.812)<.03)){
-            vec3 sunLit=max(lightMapTexel.rgb,vec3(.001)); float sunFull=dot(sunLit,vec3(.2126,.7152,.0722)), sunMost=roomPoint.y>1.||roomPoint.x<1.?.046:.068;
-            outgoingLight*=mix(vec3(1.),min(sunFull,sunMost+.008*(1.-exp(-(sunFull-sunMost)/.05)))*mix(sunLit/sunFull,vec3(1.06,.995,.92),smoothstep(.09,.30,sunFull))/sunLit,uSunDown.x*smoothstep(sunMost,sunMost+.01,sunFull)); }`;export{o as a,s as b,n as c};
