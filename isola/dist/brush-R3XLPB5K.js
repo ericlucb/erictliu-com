@@ -1,4 +1,4 @@
-import{h as Po,i as Co,j as Oo}from"./chunk-VI6IAX3D.js";import{n as Do,o as Io,p as Wo}from"./chunk-2EK7NFQG.js";import{$ as oa,A as Ko,B as Yo,E as Xo,K as Zo,M as Jo,P as ea,R as tt,S as oo,T as Rt,U as Ot,W as Ne,Z as ta,a as Go,b as et,c as Uo,p as Vo,q as jo,r as Tt,s as Qo,x as pt,y as Ct}from"./chunk-N37RIH44.js";import{l as qo,m as Bo}from"./chunk-GEIS37JB.js";import"./chunk-VHNXHMGN.js";import{e as No,f as Lo}from"./chunk-3IJVJGEM.js";import{g as Pt}from"./chunk-XMZKD5J5.js";import"./chunk-MBMONID3.js";import"./chunk-3P6HR4XO.js";import{c as aa}from"./chunk-CXTG5CRP.js";import{Aa as ie,Ba as ye,Ca as ne,D as ft,Eb as $o,F as go,Fa as Z,G as yt,Ga as mt,Ia as So,Ja as ze,Kb as Oe,La as vt,Oa as Re,Pb as he,Ra as Ce,X as gt,Xa as Nt,Y as kt,Z as At,Za as $e,_a as Ho,ba as wt,ca as wo,ea as Ft,eb as zo,fa as Ge,fb as Mo,g as re,h as Jt,ia as Eo,ja as me,k as Ye,ka as Me,kb as Lt,l as eo,m as Xe,ma as To,mb as ko,n as Te,na as se,o as lt,oa as _t,p as Ze,pa as ut,qb as Ao,r as ht,ra as xe,rb as Fo,s as to,ta as Je,tb as _o,u as Mt,ua as Pe,va as Ro,x as ge,xa as $t,ya as Et,z as bt}from"./chunk-2KHC4XDT.js";import"./chunk-WOT6VMZA.js";var D={sky:0,lake:0,grass:30,path:30,soft:30,front:26,side:8,roof:3,trim:24,bench:24,boat:24,post:24,glass:9,door:23,bark:7,crown:21,cloth:1,stone:31,stack:10},te=`
+import{h as Po,i as Co,j as Oo}from"./chunk-VI6IAX3D.js";import{n as Do,o as Io,p as Wo}from"./chunk-WXSE5FUW.js";import{$ as oa,A as Ko,B as Yo,E as Xo,K as Zo,M as Jo,P as ea,R as tt,S as oo,T as Rt,U as Ot,W as Ne,Z as ta,a as Go,b as et,c as Uo,p as Vo,q as jo,r as Tt,s as Qo,x as pt,y as Ct}from"./chunk-JNKTXNT3.js";import{l as qo,m as Bo}from"./chunk-GEIS37JB.js";import"./chunk-VHNXHMGN.js";import{e as No,f as Lo}from"./chunk-TLSTHZ6R.js";import{g as Pt}from"./chunk-XMZKD5J5.js";import"./chunk-MBMONID3.js";import"./chunk-3P6HR4XO.js";import{c as aa}from"./chunk-CXTG5CRP.js";import{Aa as ie,Ba as ye,Ca as ne,D as ft,Eb as $o,F as go,Fa as Z,G as yt,Ga as mt,Ia as So,Ja as ze,Kb as Oe,La as vt,Oa as Re,Pb as he,Ra as Ce,X as gt,Xa as Nt,Y as kt,Z as At,Za as $e,_a as Ho,ba as wt,ca as wo,ea as Ft,eb as zo,fa as Ge,fb as Mo,g as re,h as Jt,ia as Eo,ja as me,k as Ye,ka as Me,kb as Lt,l as eo,m as Xe,ma as To,mb as ko,n as Te,na as se,o as lt,oa as _t,p as Ze,pa as ut,qb as Ao,r as ht,ra as xe,rb as Fo,s as to,ta as Je,tb as _o,u as Mt,ua as Pe,va as Ro,x as ge,xa as $t,ya as Et,z as bt}from"./chunk-2KHC4XDT.js";import"./chunk-WOT6VMZA.js";var D={sky:0,lake:0,grass:30,path:30,soft:30,front:26,side:8,roof:3,trim:24,bench:24,boat:24,post:24,glass:9,door:23,bark:7,crown:21,cloth:1,stone:31,stack:10},te=`
 float bHash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float bHash3(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
 float bNoise(vec2 p){ vec2 i=floor(p),u=fract(p); u=u*u*(3.-2.*u); return mix(mix(bHash(i),bHash(i+vec2(1.,0.)),u.x),mix(bHash(i+vec2(0.,1.)),bHash(i+1.),u.x),u.y); }
@@ -314,7 +314,6 @@ float between(float a,float b){ if(max(a,b)>31.5)return min(a,b)>31.5?0.:.9; int
 vec3 place(vec2 q,float z){ vec4 p=uBack*vec4(q*2.-1.,z*2.-1.,1.); return p.xyz/p.w; }
 float laid3(vec3 p,float size){ float l=log2(max(size,1e-4)),i=floor(l),f=smoothstep(.15,.85,l-i),a=exp2(i); return mix(bNoise3(p/a+i*3.),bNoise3(p/(2.*a)+(i+1.)*3.),f); }
 
-
 void main(){
   ivec2 spot=ivec2(gl_FragCoord.xy);
   vec2 px=1./uView.xy; float unit=uView.z; vec4 here=texelFetch(uPaint,spot,0); float me=here.a*31.875, z0=texture2D(uFar,vUv).r; vec3 col=bPic(here.rgb);
@@ -335,14 +334,14 @@ void main(){
 #if ROOMS
 
 
-
   if(me<31.5)col=1.-(1.-col)*mix(vec3(1.),vec3(.66,.60,.55),uWithin);
   if(z0<.99999){ vec3 p=place(vUv,z0); float d=distance(p,uEye), size=d*unit, near_=smoothstep(11.,2.,d); float press=laid3(p+3.,.55)+.24*(bNoise3(p*5.)-.5), dry=laid3(p+31.,size*1.5), run=laid3(p+57.,.38)+.07*(bNoise3(p*3.+7.)-.5);
 
-    float w=max(R*mix(1.05,1.95,near_)*(.42+1.35*smoothstep(.24,.78,press)),1.1), one=unit/(2.*R)*d, zz=1./max(uDeep.x-uDeep.y*texelFetch(uFar,clamp(spot,ivec2(0),ivec2(uView.xy)-1),0).r,1e-6); ivec2 top_=ivec2(uView.xy)-1; float edge=0., crease=0., cord=0.; bool calm=me<31.7;
+    float w=max(R*mix(.80,1.05,near_)*(.50+.75*smoothstep(.24,.78,press)),1.), one=unit/(2.*R)*d, zz=1./max(uDeep.x-uDeep.y*texelFetch(uFar,clamp(spot,ivec2(0),ivec2(uView.xy)-1),0).r,1e-6); ivec2 top_=ivec2(uView.xy)-1; zz=min(zz,min(max(DEEP(ivec2(1,0)),DEEP(ivec2(-1,0))),max(DEEP(ivec2(0,1)),DEEP(ivec2(0,-1)))));
+    float edge=0., crease=0., cord=0.; bool calm=me<31.7;
     #define CLOTH(v) ((v)>31.5&&(v)<31.7)
     for(int i=0;i<PAIRS;i++){ float a=(float(i)+.5)*3.14159265/float(PAIRS), ow=w*(.70+.30*float(i&1)); vec2 o=vec2(cos(a),sin(a)); ivec2 k=ivec2(floor(o*ow+.5)); if(k.x==0&&k.y==0)k=ivec2(i<PAIRS/4||i>=PAIRS-PAIRS/4?1:0,i<PAIRS/4||i>=PAIRS-PAIRS/4?0:1); ivec2 m=2*k;
-      float U=DEEP(m), V=DEEP(-m), K=DEEP(k), J=DEEP(-k), near2=abs(1./K+1./J-2./zz)*zz*zz, wide2=abs(1./U+1./V-2./zz)*zz*zz, slim=smoothstep(.04,.10,min(U,V)-zz);
+      float U=DEEP(m), V=DEEP(-m), K=DEEP(k), J=DEEP(-k), near2=abs(1./K+1./J-2./zz)*zz*zz, wide2=abs(1./U+1./V-2./zz)*zz*zz, slim=smoothstep(.04,.10,min(U,V)-zz); if(near2>wide2*1.6+.004)continue;
       if((i&1)==0){ ivec2 h=ivec2(sign(o)*floor(abs(o)*1.7+.5)); float P=DEEP(h), Q=DEEP(-h); cord=max(cord,max(smoothstep(.04,.09,min(P,Q)-zz),max(smoothstep(.04,.09,zz-P)*smoothstep(.04,.09,DEEP(2*h)-P),smoothstep(.04,.09,zz-Q)*smoothstep(.04,.09,DEEP(-2*h)-Q)))); }
       if(calm&&idAt(vUv+vec2(k)*px)<31.7&&idAt(vUv-vec2(k)*px)<31.7)continue;
       if(CLOTH(idAt(vUv+vec2(m)*px))&&CLOTH(idAt(vUv-vec2(m)*px))&&near2<.12)continue;
