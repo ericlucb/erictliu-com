@@ -2030,13 +2030,15 @@ float headHollow(vec3 q) {
 
 float headWhisk(vec3 q) { vec3 p = vec3(abs(q.x), q.yz); float d = .2; ${ok.flatMap(({line:t})=>[[t[0],t[2]],[t[2],t[4]]]).map(([t,e])=>`{ vec3 e = p - ${$0(t)}, w = ${$0(e.map((o,n)=>o-t[n]))}; d = min(d, length(e - w * clamp(dot(e, w) / dot(w, w), 0., 1.))); }`).join(" ")} return d; }
 
-vec2 headMaw(vec3 q, float gape) { float g = min(1., gape * 1.5); vec2 r = vec2(.036 + .036 * g, .006 + .044 * g), k = vec2(q.x, q.y + .146 + r.y) / r; k.x *= 1. + .20 * k.y; float n = length(k); return vec2(n * (n - 1.) / max(.001, length(k / r)) + .03 * (1. - smoothstep(.0, .08, gape)), .5 - .5 * k.y); }
+
+vec2 headMaw(vec3 q, float gape, vec4 seen) { float g = min(1., gape * 1.5), wide = mix(.129, .064, seen.x), at = mix(.145, .099, seen.x), deep = .010 + mix(.092, .112, seen.x) * g, u = min(1., abs(q.x) / wide); vec2 r = vec2(wide, deep), k = vec2(q.x, q.y + at) / r; k.x *= 1. + .34 * g * clamp(k.y, -1., 0.); float n = length(k), lip = n * (n - 1.) / max(.001, length(k / r)), over = q.y + at + .024 * sin(3.14159 * u);
+  return vec2(max(lip, over) + .03 * (1. - smoothstep(.0, .08, gape)), -k.y); }
 `,XS=`
 const vec3 HEAD_DARK = vec3(.027, .0120, .0078);
 vec3 headPaint(vec3 coat, vec3 q, float px, vec2 lids, float smile, float gape, vec4 seen, out float on) {
   float s = .0015 + .65 * px; on = 0.; float hollow = headHollow(q), rose = smoothstep(.004 + s, -.012 - s, hollow); coat = mix(coat, vec3(1.02, .400, .260), rose); on = .35 * rose;
   if (q.z < .02) return coat;
-  if (gape > .004 && q.y < .05) { vec2 m = headMaw(q, gape); float in_ = smoothstep(s, -s, m.x); coat = mix(coat, mix(vec3(.052, .0130, .0100), vec3(.80, .250, .190), smoothstep(.46, .60, m.y) * smoothstep(-.012, -.026, m.x)), in_); on = max(on, in_); }
+  if (gape > .004 && q.y < .05) { vec2 m = headMaw(q, gape, seen); float in_ = smoothstep(s, -s, m.x); coat = mix(coat, mix(vec3(.052, .0130, .0100), vec3(.80, .250, .190), smoothstep(.50, .62, m.y) * smoothstep(-.008, -.020, m.x)), in_); on = max(on, in_); }
   float dark = smoothstep(s, -s, headDark(q, smile, seen)); vec3 eye = headEye(q, q.x > 0. ? lids.y : lids.x, seen); float lid = q.x > 0. ? lids.y : lids.x, black = smoothstep(s, -s, eye.x), spark = smoothstep(s, -s, headSpark(q, seen)) * black * (1. - smoothstep(.10, .55, lid));
   coat = mix(coat, HEAD_DARK, max(dark, .9 * black * lid)); coat = mix(coat, mix(vec3(.0060, .0036, .0030), HEAD_DARK, lid), black); 
 
