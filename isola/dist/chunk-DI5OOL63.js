@@ -1,123 +1,125 @@
 import{b as Be}from"./chunk-TZBA7WIT.js";import{Aa as Le,Ba as Re,Xa as ke,na as Te,r as Ae,ra as Oe,x as Ee,z as Se}from"./chunk-XK5EEZDS.js";var et={value:null},tt=`
-float strokes(vec2 uv, vec2 N, float seed, float lean, vec2 big, float gaps) {
-  vec2 at = uv + .026 * (vec2(n1(uv * 5., vec2(5.), seed + 1.), n1(uv * 5., vec2(5.), seed + 2.)) - .5) + .0085 * (vec2(n1(uv * 9., vec2(9.), seed + 3.), n1(uv * 9., vec2(9.), seed + 5.)) - .5) + .0042 * (vec2(n1(uv * 37., vec2(37.), seed + 7.), n1(uv * 37., vec2(37.), seed + 9.)) - .5), q = at * N, c = floor(q); float best = -1.;
-  for (int j = -2; j <= 2; j++) for (int i = -1; i <= 1; i++) {
-    vec2 o = c + vec2(float(i), float(j)); vec4 g = h4(mod(o, N) + seed), r = h4(mod(o, N) + seed + 19.); if (r.w < gaps) continue;
-    vec2 d = (q - o - .5 - vec2(.45, .75) * (g.xy - .5)) / N * 5.4; float a = lean + (g.z - .5) * .30, s = sin(a), t = cos(a); d = vec2(d.x * t + d.y * s, d.y * t - d.x * s);
-    vec2 size = big * vec2(mix(.55, 1.15, r.x), mix(.55, 1.30, r.y)); d.y += (g.w - .5) * .34 * d.x * d.x / size.x; vec2 e = d / size; if (max(abs(e.x), abs(e.y)) > 1.5) continue;
-    float in_ = (1. - pow(pow(abs(e.x), 2.3) + pow(abs(e.y), 2.6), .41)) * size.y, firm = smoothstep(-.7, .3, e.y * (r.z > .4 ? 1. : -1.)), dry = smoothstep(.10, .95, e.x * (g.w > .5 ? 1. : -1.));
-    float hair = .62 * n1(vec2(d.x * 1.3 + 31. * r.x, d.y * 13. + 17. * g.x), vec2(997.), seed + 11.) + .38 * n1(vec2(d.x * 2.2 + 7. * r.z, d.y * 27. + 31. * r.y), vec2(997.), seed + 13.) - .5;
-    best = max(best, in_ * mix(.45, 1., firm) * mix(1., .6, dry) + hair * (.008 + .034 * dry * dry * (1. - smoothstep(1., 1.42, abs(e.x))) + .020 * (1. - firm))); }
-  return clamp(.5 + best / .16, 0., 1.);
+float strokes(vec2 uv,vec2 N,float seed,float lean,vec2 big,float gaps){
+  vec2 at=uv+.026*(vec2(n1(uv*5.,vec2(5.),seed+1.),n1(uv*5.,vec2(5.),seed+2.))-.5)+.0085*(vec2(n1(uv*9.,vec2(9.),seed+3.),n1(uv*9.,vec2(9.),seed+5.))-.5)+.0042*(vec2(n1(uv*37.,vec2(37.),seed+7.),n1(uv*37.,vec2(37.),seed+9.))-.5),q=at*N,c=floor(q);float best=-1.;
+  for(int j=-2;j<=2;j++)for(int i=-1;i<=1;i++){
+    vec2 o=c+vec2(float(i),float(j));vec4 g=h4(mod(o,N)+seed),r=h4(mod(o,N)+seed+19.);if(r.w<gaps)continue;
+    vec2 d=(q-o-.5-vec2(.45,.75)*(g.xy-.5))/N*5.4;float a=lean+(g.z-.5)*.30,s=sin(a),t=cos(a);d=vec2(d.x*t+d.y*s,d.y*t-d.x*s);
+    vec2 size=big*vec2(mix(.55,1.15,r.x),mix(.55,1.30,r.y));d.y+=(g.w-.5)*.34*d.x*d.x/size.x;vec2 e=d/size;if(max(abs(e.x),abs(e.y))>1.5)continue;
+    float in_=(1.-pow(pow(abs(e.x),2.3)+pow(abs(e.y),2.6),.41))*size.y,firm=smoothstep(-.7,.3,e.y*(r.z>.4?1.:-1.)),dry=smoothstep(.10,.95,e.x*(g.w>.5?1.:-1.));
+    float hair=.62*n1(vec2(d.x*1.3+31.*r.x,d.y*13.+17.*g.x),vec2(997.),seed+11.)+.38*n1(vec2(d.x*2.2+7.*r.z,d.y*27.+31.*r.y),vec2(997.),seed+13.)-.5;
+    best=max(best,in_*mix(.45,1.,firm)*mix(1.,.6,dry)+hair*(.008+.034*dry*dry*(1.-smoothstep(1.,1.42,abs(e.x)))+.020*(1.-firm)));}
+  return clamp(.5+best/.16,0.,1.);
 }
-vec4 paint(vec2 uv) {
+vec4 paint(vec2 uv){
 
-  vec2 b = uv + vec2(0., .016 * (n1(uv * vec2(3., 5.), vec2(3., 5.), 689.) - .5) + .008 * (n1(uv * vec2(9., 13.), vec2(9., 13.), 691.) - .5) + .0025 * (n1(uv * vec2(19., 23.), vec2(19., 23.), 693.) - .5));
-  float hairs = .30 * n1(b * vec2(5., 61.), vec2(5., 61.), 701.) + .34 * n1(b * vec2(11., 143.), vec2(11., 143.), 703.) + .36 * n1(b * vec2(23., 307.), vec2(23., 307.), 705.);
-  return vec4(strokes(uv, vec2(3., 10.), 611., -.03, vec2(1.20, .27), .0), strokes(uv, vec2(4., 10.), 641., .05, vec2(.80, .20), .25), strokes(uv, vec2(5., 9.), 671., -.09, vec2(.55, .13), .45), clamp(.5 + 1.5 * (hairs - .5), 0., 1.));
+  vec2 b=uv+vec2(0.,.016*(n1(uv*vec2(3.,5.),vec2(3.,5.),689.)-.5)+.008*(n1(uv*vec2(9.,13.),vec2(9.,13.),691.)-.5)+.0025*(n1(uv*vec2(19.,23.),vec2(19.,23.),693.)-.5));
+  float hairs=.30*n1(b*vec2(5.,61.),vec2(5.,61.),701.)+.34*n1(b*vec2(11.,143.),vec2(11.,143.),703.)+.36*n1(b*vec2(23.,307.),vec2(23.,307.),705.);
+  return vec4(strokes(uv,vec2(3.,10.),611.,-.03,vec2(1.20,.27),.0),strokes(uv,vec2(4.,10.),641.,.05,vec2(.80,.20),.25),strokes(uv,vec2(5.,9.),671.,-.09,vec2(.55,.13),.45),clamp(.5+1.5*(hairs-.5),0.,1.));
 }`;function gt(e,t){et.value=Be(e,tt,t,"wall",null).paint(!0,t>512?8:2).texture}var yt=`
 uniform sampler2D uWallTile;
 
-float coat(float f, float k, float mean) { float w = clamp(.75 * k, .004, .6); return mix(smoothstep(.5 - w, .5 + w, f), mean, smoothstep(.10, .42, w)); }
+float coat(float f,float k,float mean){float w=clamp(.75*k,.004,.6);return mix(smoothstep(.5-w,.5+w,f),mean,smoothstep(.10,.42,w));}
 
 vec2 turned(vec2 p) { return vec2(12. * p.x - 5. * p.y, 5. * p.x + 12. * p.y) / 21.6; }
 
-float turnedLight(float light, vec3 p) {
+float turnedLight(float light,vec3 p){
 
 
-  float w = max(.17, 1.2 * fwidth(light)), u = p.x - p.y, y = p.z + .35 * u, dry = smoothstep(.52, .80, hwNoise(vec2(p.z * 1.4 + 9., u * .8)));
-  float hairs = dry * .055 * (hwNoise(vec2(y * 9., u * 9.)) + hwNoise(vec2(y * 23., u * 14.)) - 1.), on = smoothstep(.0, .25, light) * smoothstep(1., .75, light);
-  float one = light + on * (.46 * (hwNoise(vec2(p.z * .83, 3.)) - .5) + .14 * (hwNoise(vec2(p.z * 2.3, u + 5.)) - .5) + hairs), two = light + on * (.52 * (hwNoise(vec2(p.z * .61 + 4., 9.)) - .5) + .16 * (hwNoise(vec2(p.z * 1.9, u + 13.)) - .5) + 1.3 * hairs);
-  return .74 * smoothstep(.36 - w, .36 + w, one) + .26 * smoothstep(.70 - w, .70 + w, two);
+  float w=max(.10,1.2*fwidth(light)),u=p.x-p.y,y=p.z+.35*u,dry=smoothstep(.52,.80,hwNoise(vec2(p.z*1.4+9.,u*.8)));
+  float hairs=dry*.055*(hwNoise(vec2(y*9.,u*9.))+hwNoise(vec2(y*23.,u*14.))-1.),on=smoothstep(.0,.25,light)*smoothstep(1.,.75,light);
+  float one=light+on*(.46*(hwNoise(vec2(p.z*.83,3.))-.5)+.14*(hwNoise(vec2(p.z*2.3,u+5.))-.5)+hairs),two=light+on*(.52*(hwNoise(vec2(p.z*.61+4.,9.))-.5)+.16*(hwNoise(vec2(p.z*1.9,u+13.))-.5)+1.3*hairs);
+  return .74*smoothstep(.36-w,.36+w,one)+.26*smoothstep(.70-w,.70+w,two);
 }
 
-vec3 stands(vec3 f, float wide) { return smoothstep(vec3(.5 - wide), vec3(.5 + wide), f); }
+vec3 stands(vec3 f,float wide){return smoothstep(vec3(.5-wide),vec3(.5+wide),f);}
 
 
-vec3 paintedWall(vec2 p, vec2 sun, float lit, float px, float rain, float worn, float crack, vec4 air) {
+vec3 paintedWall(vec2 p,vec2 sun,float lit,float px,float rain,float worn,float crack,vec4 air){
 
 
-  vec2 gx = clamp(dFdx(p), -px, px), gy = clamp(dFdy(p), -px, px), sx = turned(gx), sy = turned(gy);
+  vec2 gx=clamp(dFdx(p),-px,px),gy=clamp(dFdy(p),-px,px),sx=turned(gx),sy=turned(gy);
 
 
   bool few = textureSize(uWallTile, 0).x < 600; float pulls = few ? smoothstep(.0028, .0045, px) : 1.;
-  vec4 skin = vec4(.5), dab = vec4(.694, .424, .22, .5), run = vec4(.694, .424, .22, .5), far_ = textureGrad(uWallTile, p / 8.64 + vec2(.13, .37), gx / 8.64, gy / 8.64);
+  vec4 skin=vec4(.5),dab=vec4(.694,.424,.22,.5),run=vec4(.694,.424,.22,.5),far_=textureGrad(uWallTile,p/8.64+vec2(.13,.37),gx/8.64,gy/8.64);
   if (px < .012) skin = textureGrad(uLimeTile, p / 1.6, gx / 1.6, gy / 1.6);
   if (px < .021) dab = textureGrad(uWallTile, turned(p) + .21, sx, sy);
   if (rain > (few ? .08 : .01) || (pulls > .0 && px < .045)) run = textureLod(uWallTile, vec2(p.y / 9. + .3, p.x / 1.9636), log2(max(px * float(textureSize(uWallTile, 0).x) / 1.9636, 1.)));
 
-  float round_ = p.x * .145444; vec3 broad = .46 + .38 * sin(vec3(11., 17., 23.) * round_ + vec3(1.9, 2.1, 1.7) * sin(vec3(1.3, 1.7, 1.1) * p.y + vec3(7., 5., -9.) * round_ + vec3(0., 2., 1.)) + vec3(0., 1., 4.));
-  float fine = 1. - smoothstep(.0035, .012, px), mid = 1. - smoothstep(.004, .030, px), hair = dab.a - .5;
-  float away = smoothstep(.012, .042, px);
-  float torn = .050 * hair * mid, k = px / .256, kk = px / .0492;
-  vec3 at = far_.rgb + torn + vec3(0., .10 * (1. - lit), 0.); float a = coat(at.r, k, .52), b = coat(at.g, k, .34), c = coat(at.b, k, .22);
+  float round_=p.x*.145444;vec3 broad=.46+.38*sin(vec3(11.,17.,23.)*round_+vec3(1.9,2.1,1.7)*sin(vec3(1.3,1.7,1.1)*p.y+vec3(7.,5.,-9.)*round_+vec3(0.,2.,1.))+vec3(0.,1.,4.));
+  float fine=1.-smoothstep(.0035,.012,px),mid=1.-smoothstep(.004,.030,px),hair=dab.a-.5;
+  float away=smoothstep(.012,.042,px);
+  float torn=.050*hair*mid,k=px/.256,kk=px/.0492;
+  vec3 at=far_.rgb+torn+vec3(0.,.10*(1.-lit),0.);float a=coat(at.r,k,.52),b=coat(at.g,k,.34),c=coat(at.b,k,.22);
 
-  vec3 found = smoothstep(vec3(.34, .30, .24), vec3(.62, .52, .40), broad.gbr) * mix(1., .66, away); a = mix(.52, a, .18 + .82 * found.x); b = mix(.34, b, .15 + .85 * found.y); c = mix(.22, c, (.25 + .75 * found.z) * (1. - .62 * air.y));
+  vec3 found=smoothstep(vec3(.34,.30,.24),vec3(.62,.52,.40),broad.gbr)*mix(1.,.66,away);a=mix(.52,a,.18+.82*found.x);b=mix(.34,b,.15+.85*found.y);c=mix(.22,c,(.25+.75*found.z)*(1.-.62*max(air.y,.95*air.x)));
  
 
-  vec3 o = mix(vec3(.850, .855, .950), vec3(.900, .806, .770), lit);
-  o = mix(o, mix(vec3(1.040, 1.020, .945), vec3(1.040, 1.012, .915), lit), a);
-  o = mix(o, mix(vec3(.850, .900, 1.085), vec3(.868, .862, 1.010), lit), b * .74);
-  o = mix(o, mix(vec3(1.105, 1.140, 1.200), vec3(1.066, 1.092, 1.070), lit), c * mix(.70, .46, away));
+  vec3 o=mix(vec3(.850,.855,.950),vec3(.900,.806,.770),lit);
+  o=mix(o,mix(vec3(1.040,1.020,.945),vec3(1.040,1.012,.915),lit),a);
+  o=mix(o,mix(vec3(.850,.900,1.085),vec3(.868,.862,1.010),lit),b*.74);
+  o=mix(o,mix(vec3(1.105,1.140,1.200),vec3(1.066,1.092,1.070),lit),c*mix(.70,.46,away));
 
-  float laid = broad.r + .30 * (far_.r - .5) + .16 * (far_.g - .5) + .05 * (dab.r - .694) + .5 * torn + .15 * lit * clamp((p.y - 2.3) / 2., -1., 1.), brim = .006 + 1.6 * px; laid = mix(smoothstep(.46 - brim, .46 + brim, laid), smoothstep(.15, .80, laid), .30);
-  o *= mix(mix(vec3(.935, .955, 1.065), vec3(1.036, 1.004, .940), lit), mix(vec3(1.050, 1.030, .960), vec3(.964, .966, 1.016), lit), mix(laid, .5, .6 * away));
+  float laid=broad.r+.30*(far_.r-.5)+.16*(far_.g-.5)+.05*(dab.r-.694)+.5*torn+.15*lit*clamp((p.y-2.3)/2.,-1.,1.),brim=.006+1.6*px;laid=mix(smoothstep(.46-brim,.46+brim,laid),smoothstep(.15,.80,laid),.30);
+  o*=mix(mix(vec3(.935,.955,1.065),vec3(1.036,1.004,.940),lit),mix(vec3(1.050,1.030,.960),vec3(.964,.966,1.016),lit),mix(laid,.5,.6*away));
 
 
-  float dim = max(air.x, air.y) * (1. - lit);
+  float dim=max(air.x,air.y)*(1.-lit);
 
-  { vec3 r_ = o / vec3(.968, .989, 1.066); float y_ = dot(r_, vec3(.33, .45, .22)); vec3 hue_ = r_ / y_; hue_ += max(0., .5 * (hue_.r + hue_.g) - hue_.b) * vec3(-.30, -.12, .55) * max(air.x, max(.7 * air.y, air.w)); o = mix(o, vec3(.968, .989, 1.066) * hue_ * pow(max(y_, .2), 1. + dim * mix(.70, .95, air.x)), max(dim, air.w) * (1. - away)); }
-  if (dim > .01) { float reach = .55 * (broad.g - .46) + .62 * (far_.r - .5) + .34 * (far_.g - .5) + .22 * (dab.r - .694) * mid + .9 * torn, e = .008 + 1.5 * px; vec3 grass = vec3(.88, 1.17, .84), sky_ = vec3(.83, 1.02, 1.20);
-    float g1 = smoothstep(1.25 + e, 1.25 - e, p.y - reach), g2 = smoothstep(.52 + e, .52 - e, p.y - .55 * reach), s1 = smoothstep(2.9 - e, 2.9 + e, p.y + 1.1 * reach), s2 = smoothstep(4.7 - e, 4.7 + e, p.y + 1.3 * reach);
-    g1 = mix(g1, smoothstep(2.0, .5, p.y - .5 * reach), .15); s1 = mix(s1, smoothstep(1.9, 4.1, p.y + .5 * reach), .15);
-    vec3 wash = mix(vec3(1.), mix(vec3(1.), vec3(.925, .985, 1.075), air.x), .8) * mix(vec3(1.), grass / 1.085, .55 * g1 + .40 * g2) * mix(vec3(1.), sky_ / .97, .42 * s1 + .34 * s2);
-    o *= mix(vec3(1.), wash, dim * (1. - away));
-    float under = air.z + .30 * (far_.r - .5) + .16 * (far_.g - .5) + .25 * torn; o *= mix(vec3(1.), vec3(.80, .83, .93), dim * (.62 * smoothstep(.78 + e, .78 - e, under) + .75 * smoothstep(.30 + e, .30 - e, under)) * (1. - away)); }
+  {vec3 r_=o/vec3(.968,.989,1.066);float y_=dot(r_,vec3(.33,.45,.22));vec3 hue_=r_/y_;hue_+=max(0.,.5*(hue_.r+hue_.g)-hue_.b)*vec3(-.30,-.12,.55)*max(air.x,max(.7*air.y,air.w));o=mix(o,vec3(.968,.989,1.066)*hue_*pow(max(y_,.2),1.+dim*mix(.70,.95,air.x)),max(dim,air.w)*(1.-away));}
+  if(dim>.01){float reach=.55*(broad.g-.46)+.62*(far_.r-.5)+.34*(far_.g-.5)+.22*(dab.r-.694)*mid+.9*torn,e=.008+1.5*px;vec3 grass=mix(vec3(.88,1.17,.84),vec3(1.20,1.09,.92),air.x),sky_=vec3(.83,1.02,1.20);
+    float g1=smoothstep(.95+e,.95-e,p.y-reach),g2=smoothstep(.52+e,.52-e,p.y-.55*reach),s1=smoothstep(2.9-e,2.9+e,p.y+1.1*reach),s2=smoothstep(4.7-e,4.7+e,p.y+1.3*reach);
+    g1=mix(g1,smoothstep(2.0,.5,p.y-.5*reach),.15);s1=mix(s1,smoothstep(1.9,4.1,p.y+.5*reach),.15);
+    vec3 wash=mix(vec3(1.),vec3(.996,.972,1.056),air.x)*mix(vec3(1.),grass/1.085,.40*g1+.34*g2)*mix(vec3(1.),sky_/.97,.42*s1+.34*s2);
+    o*=mix(vec3(1.),wash,dim*(1.-away));
+    float under=air.z+.30*(far_.r-.5)+.16*(far_.g-.5)+.25*torn;o*=mix(vec3(1.),vec3(.80,.83,.93),dim*(.62*smoothstep(.78+e,.78-e,under)+.75*smoothstep(.30+e,.30-e,under))*(1.-away));}
 
-  vec3 rim = smoothstep(vec3(.040), vec3(.0), abs(at - .522)) - .9 * smoothstep(vec3(.036), vec3(.0), abs(at - .480));
-  o *= 1. + dot(rim * found, vec3(.030, .022, .036)) * fine;
+  vec3 rim=smoothstep(vec3(.040),vec3(.0),abs(at-.522))-.9*smoothstep(vec3(.036),vec3(.0),abs(at-.480));
+  o*=1.+dot(rim*found,vec3(.030,.022,.036))*fine;
 
-  o *= mix(vec3(1.), mix(vec3(.945, .955, 1.0), vec3(.962, .952, .958), lit), pulls * (.25 + .75 * found.y) * coat(run.g + .10 * (run.a - .5), px / .058, .34)) * mix(vec3(1.), mix(vec3(1.05, 1.06, 1.07), vec3(1.022, 1.026, 1.030), lit), pulls * (.25 + .75 * found.x) * coat(run.b + .10 * (run.a - .5), px / .058, .22));
+  o*=mix(vec3(1.),mix(vec3(.945,.955,1.0),vec3(.962,.952,.958),lit),pulls*(.25+.75*found.y)*coat(run.g+.10*(run.a-.5),px/.058,.34))*mix(vec3(1.),mix(vec3(1.05,1.06,1.07),vec3(1.022,1.026,1.030),lit),pulls*(.25+.75*found.x)*coat(run.b+.10*(run.a-.5),px/.058,.22));
 
-  vec2 to = normalize(sun + vec2(.001, .22));
-  float turn_ = gx.x * gy.y - gx.y * gy.x; turn_ = abs(turn_) < 1e-12 ? 1e-12 : turn_; vec2 slant = vec2(to.x * gy.y - to.y * gy.x, gx.x * to.y - gx.y * to.x) / turn_;
-  { vec3 toward = dFdx(at) * slant.x + dFdy(at) * slant.y, band = 1. - smoothstep(vec3(0.), vec3(max(.045, 1.3 * k)), abs(at - .5));
-    float up = dot(band * clamp(toward * -.256, -1., 1.), vec3(.75, .8, .6) * found); o *= 1. + clamp(up, -1., 1.) * mix(.08, up > 0. ? .13 : .15, lit) * (1. - smoothstep(.003, .018, px)); }
+  vec2 to=normalize(sun+vec2(.001,.22));
+  float turn_=gx.x*gy.y-gx.y*gy.x;turn_=abs(turn_)<1e-12?1e-12:turn_;vec2 slant=vec2(to.x*gy.y-to.y*gy.x,gx.x*to.y-gx.y*to.x)/turn_;
+  {vec3 toward=dFdx(at)*slant.x+dFdy(at)*slant.y,band=1.-smoothstep(vec3(0.),vec3(max(.045,1.3*k)),abs(at-.5));
+    float up=dot(band*clamp(toward*-.256,-1.,1.),vec3(.75,.8,.6)*found);o*=1.+clamp(up,-1.,1.)*mix(.08,up>0.?.13:.15,lit)*(1.-smoothstep(.003,.018,px));}
 
-  float busy = mix(.22, .85, smoothstep(.35, .75, far_.g + .4 * (far_.a - .5)) * (1. - .8 * smoothstep(.4, .7, far_.b)));
-  vec3 d = dab.rgb + .08 * hair * fine; float da = coat(d.r, kk, .52), db = coat(d.g, kk, .34), dc = coat(d.b, kk, .22);
-  o *= mix(vec3(1.), mix(mix(vec3(.925, .930, .940), vec3(.976, .966, .960), lit), mix(vec3(1.035, 1.035, 1.045), vec3(1.012, 1.014, 1.016), lit), da) * mix(vec3(1.), mix(vec3(.915, .925, 1.020), vec3(.972, .966, .992), lit), db)
-    * mix(vec3(1.), mix(vec3(1.095, 1.105, 1.115), vec3(1.026, 1.031, 1.028), lit), dc), busy * mix(.85, 1., lit));
-  vec3 fell = dFdx(d) * slant.x + dFdy(d) * slant.y;
+  float busy=mix(.22,.85,smoothstep(.35,.75,far_.g+.4*(far_.a-.5))*(1.-.8*smoothstep(.4,.7,far_.b)));
+  vec3 d=dab.rgb+.08*hair*fine;float da=coat(d.r,kk,.52),db=coat(d.g,kk,.34),dc=coat(d.b,kk,.22);
+  o*=mix(vec3(1.),mix(mix(vec3(.925,.930,.940),vec3(.976,.966,.960),lit),mix(vec3(1.035,1.035,1.045),vec3(1.012,1.014,1.016),lit),da)*mix(vec3(1.),mix(vec3(.915,.925,1.020),vec3(.972,.966,.992),lit),db)
+    *mix(vec3(1.),mix(vec3(1.095,1.105,1.115),vec3(1.026,1.031,1.028),lit),dc),busy*mix(.85,1.,lit));
+
+  o*=mix(vec3(1.),mix(vec3(.93,.89,1.02),vec3(1.035,1.020,1.0),da)*mix(vec3(1.),vec3(.86,.93,1.09),db)*mix(vec3(1.),vec3(1.10,1.06,1.04),dc),dim*mix(.50,.85,air.x)*smoothstep(.021,.009,px));
+  vec3 fell=dFdx(d)*slant.x+dFdy(d)*slant.y;
   if (px < .005) { float wide = max(.07, kk), up;
     if (few) up = dot((1. - smoothstep(vec3(0.), vec3(1.3 * wide), abs(d - .5))) * clamp(fell * -.035, -1., 1.), vec3(.6, .8, 1.));
     else { vec4 e = textureGrad(uWallTile, turned(p + to * max(.0035, 1.2 * px)) + .21, sx, sy); up = dot(stands(d, wide) - stands(e.rgb + .08 * hair * fine, wide), vec3(.6, .8, 1.)); }
-    o *= 1. + clamp(up, -1., 1.) * mix(.085, up > 0. ? .10 : .12, lit) * (.35 + busy) * (1. - smoothstep(.0025, .005, px)); }
-  o *= 1. + fine * (.050 * hair + .024 * (far_.a - .5));
+    o*=1.+clamp(up,-1.,1.)*mix(.085,up>0.?.10:.12,lit)*(.35+busy)*(1.-smoothstep(.0025,.005,px));}
+  o*=1.+fine*(.050*hair+.024*(far_.a-.5));
 
   float close = smoothstep(.0028, .0011, px) * (few ? smoothstep(.08, .02, rain) : 1.);
   if (close > 0.) { vec4 t = textureLod(uWallTile, vec2(5. * p.x + 12. * p.y, 5. * p.y - 12. * p.x) / 6.17143 + .4, log2(max(px * float(textureSize(uWallTile, 0).x) / .4747, 1.))); vec3 u = t.rgb + .16 * (t.a - .5); float q = px / .0139;
-    vec3 touch = mix(mix(vec3(.942, .936, .918), vec3(.958, .940, .930), lit), vec3(1.016, 1.020, 1.022), coat(u.r, q, .52)) * mix(vec3(1.), mix(vec3(.940, .935, 1.010), vec3(.955, .945, .972), lit), coat(u.g, q, .34))
-      * mix(vec3(1.), mix(vec3(1.070, 1.082, 1.100), vec3(1.050, 1.058, 1.052), lit), coat(u.b, q, .22)); o *= mix(vec3(1.), touch * (1. + .07 * (t.a - .5)), close * mix(1. + .5 * busy, 1., lit)); }
+    vec3 touch=mix(mix(vec3(.942,.936,.918),vec3(.958,.940,.930),lit),vec3(1.016,1.020,1.022),coat(u.r,q,.52))*mix(vec3(1.),mix(vec3(.940,.935,1.010),vec3(.955,.945,.972),lit),coat(u.g,q,.34))
+      *mix(vec3(1.),mix(vec3(1.070,1.082,1.100),vec3(1.050,1.058,1.052),lit),coat(u.b,q,.22));o*=mix(vec3(1.),touch*(1.+.07*(t.a-.5)),close*mix(1.+.5*busy,1.,lit));}
 
-  if (rain > (few ? .08 : .01)) {
+  if(rain>(few?.08:.01)){
 
-    float lot = .5 + .28 * sin(round_ * 53. + 2.1 * sin(round_ * 19. + 1.)) + .22 * sin(round_ * 131. + 1.7 * sin(round_ * 41.)), gather = smoothstep(.52, .86, lot);
-    float thread = run.a + .30 * (run.r - .5) + .16 * (lot - .5), len = rain - .62 * (1. - gather) - .25 * (1. - smoothstep(.3, .8, run.b)), wet = gather * smoothstep(.0, .55, len) * mix(smoothstep(.54, .74, thread), .30, smoothstep(.5, 2., px / .012));
+    float lot=.5+.28*sin(round_*53.+2.1*sin(round_*19.+1.))+.22*sin(round_*131.+1.7*sin(round_*41.)),gather=smoothstep(.52,.86,lot);
+    float thread=run.a+.30*(run.r-.5)+.16*(lot-.5),len=rain-.62*(1.-gather)-.25*(1.-smoothstep(.3,.8,run.b)),wet=gather*smoothstep(.0,.55,len)*mix(smoothstep(.54,.74,thread),.30,smoothstep(.5,2.,px/.012));
 
-    float hang = rain + .62 * (lot - .62) + .34 * (run.b - .30) + .30 * (run.r - .5) + .26 * (far_.r - .5) + .12 * (run.a - .5), edge_ = .016 + px * 2. + .16 * (1. - rain); vec3 stain = mix(mix(vec3(.90, .92, .95), vec3(.935, .900, .880), lit), vec3(1.), .9 * away);
-    o *= mix(vec3(1.), stain, smoothstep(.46 - edge_, .46 + edge_, hang)) * mix(vec3(1.), stain, smoothstep(.76 - edge_, .76 + edge_, hang)) * (1. - .04 * fine * smoothstep(.05, .0, abs(hang - .48)));
-    o *= mix(vec3(1.), mix(vec3(.80, .84, .90), vec3(.830, .800, .790), lit), wet * (1. - .75 * away) * (1. - .7 * air.x)); }
+    float hang=rain+.62*(lot-.62)+.34*(run.b-.30)+.30*(run.r-.5)+.26*(far_.r-.5)+.12*(run.a-.5),edge_=.016+px*2.+.16*(1.-rain);vec3 stain=mix(mix(vec3(.90,.92,.95),vec3(.935,.900,.880),lit),vec3(1.),.9*away);
+    o*=mix(vec3(1.),stain,smoothstep(.46-edge_,.46+edge_,hang))*mix(vec3(1.),stain,smoothstep(.76-edge_,.76+edge_,hang))*(1.-.04*fine*smoothstep(.05,.0,abs(hang-.48)));
+    o*=mix(vec3(1.),mix(vec3(.80,.84,.90),vec3(.830,.800,.790),lit),wet*(1.-.75*away)*(1.-.7*air.x));}
 
-  float climb = .28 + .24 * (far_.r - .5) + .20 * (far_.g - .5) + .12 * (dab.r - .5) + .04 * hair, h = p.y - .04, soft = .006 + px;
-  float low = smoothstep(climb + soft, climb - soft, h), high = smoothstep(climb * 1.55 + .16 + soft, climb * 1.55 + .16 - soft, h + .06 * (dab.g - .5));
-  o *= mix(vec3(1.), mix(mix(vec3(.88, .92, .90), vec3(.84, .87, .96), air.w), vec3(.895, .842, .775), lit), high * (1. - .55 * away)) * mix(vec3(1.), mix(mix(vec3(.80, .87, .80), vec3(.77, .82, .94), air.w), vec3(.800, .760, .655), lit), low * (1. - .45 * away));
+  float climb=.28+.24*(far_.r-.5)+.20*(far_.g-.5)+.12*(dab.r-.5)+.04*hair,h=p.y-.04,soft=.006+px;
+  float low=smoothstep(climb+soft,climb-soft,h),high=smoothstep(climb*1.55+.16+soft,climb*1.55+.16-soft,h+.06*(dab.g-.5));
+  o*=mix(vec3(1.),mix(mix(vec3(.88,.92,.90),vec3(.84,.87,.96),air.w),vec3(.895,.842,.775),lit),high*(1.-.55*away))*mix(vec3(1.),mix(mix(vec3(.80,.87,.80),vec3(.77,.82,.94),air.w),vec3(.800,.760,.655),lit),low*(1.-.45*away));
 
-  float thin = coat(.55 * worn + .45 * dab.g + .30 * hair - .22, px / .13, worn * .4) * mix(.55, 1., fine); o *= mix(vec3(1.), mix(vec3(.90, .88, .92), vec3(.935, .880, .845), lit), thin * .85);
-  o *= 1. - crack * vec3(.26, .30, .32);
+  float thin=coat(.55*worn+.45*dab.g+.30*hair-.22,px/.13,worn*.4)*mix(.55,1.,fine);o*=mix(vec3(1.),mix(vec3(.90,.88,.92),vec3(.935,.880,.845),lit),thin*.85);
+  o*=1.-crack*vec3(.26,.30,.32);
 
-  float rake = -dot((skin.rg - .5) / .9, mix(vec2(.06, .62), sun * 1.35 + vec2(0., .30), lit)); o *= 1. + clamp(rake, -.30, .24) * mix(mix(.40, .72, lit), .45, close) * smoothstep(.012, .007, px);
-  return o * mix(vec3(1.), vec3(1., 1.06, 1.09), lit * away) / mix(vec3(.968, .989, 1.066), vec3(.948, .953, .975), lit);
+  float rake=-dot((skin.rg-.5)/.9,mix(vec2(.06,.62),sun*1.35+vec2(0.,.30),lit));o*=1.+clamp(rake,-.30,.24)*mix(mix(.40,.72,lit),.45,close)*smoothstep(.012,.007,px);
+  return o*mix(vec3(1.),vec3(1.,1.06,1.09),lit*away)/mix(vec3(.968,.989,1.066),vec3(.948,.953,.975),lit);
 }
 `;var X;function _t(){if(X)return X;for(let e of We());return X}async function Mt(e){for(let t of We())await e(t)}function*We(){if(X)return X;let e=384,t=new Uint8Array(e*e*4),a=2*Math.PI,n=366,o=()=>(n=Math.imul(n,1664525)+1013904223>>>0)/4294967296,r=l=>Math.max(0,Math.min(255,Math.round(l*255))),s=Float32Array.from({length:96*e},o);for(let l=0;l<e;l++){l&&!(l%16)&&(yield);let m=l/e,g=a*m;for(let h=0;h<e;h++){let p=h/e,c=a*p,f=4*(l*e+h),d=(p-.32)*14,w=(m-.65)*18,y=d*d+w*w,b=(p-.78)*22,u=(m-.22)*27,v=b*b+u*u,z=w*Math.exp(-.27*y)*.067+u*Math.exp(-.29*v)*.044,D=g+z*6.28+.057*Math.sin(c+2*g)+.013*Math.sin(3*c-g),T=32*D+2.4*Math.cos(D*6+Math.sin(c))+.24*Math.sin(c*7+g*17),B=Math.min(y,v),W=Math.exp(-3.2*B),E=s[Math.floor((p*96+Math.sin(55*D)+1)%96)+96*(Math.floor(D*e/a+e)%e)],S=Math.pow(.5+.5*Math.sin(T),5);t[f]=r(.56+.14*Math.sin(D*9)+.08*Math.sin(T*.5)-.26*S+.18*Math.sin(21*B)*Math.exp(-B)-.52*W+.14*(o()-.5)),t[f+1]=r((E>.84?1:0)*o()),t[f+2]=r(.25+.17*Math.cos(g*13+c*3)+.16*Math.sin(T)+.29*E+.13*o()),t[f+3]=255}}let i=new ke(t,e,e);return i.wrapS=i.wrapT=Ae,i.generateMipmaps=!0,i.minFilter=Se,i.magFilter=Ee,i.needsUpdate=!0,X={value:i}}var At=`
 uniform sampler2D uTimber;
