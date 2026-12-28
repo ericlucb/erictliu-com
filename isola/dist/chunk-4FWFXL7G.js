@@ -1,0 +1,1 @@
+var c=(t,r,n)=>{let e=Math.min(1,Math.max(0,(n-t)/(r-t)));return e*e*(3-2*e)},o={z:-5.62,x:[-4.64,-1.86],floor:2.3,clothes:-2.36},s={clothes:.4,rope:.24},h=[.1,1.15],a=2;function p(t,r,n){if(!(n>o.floor))return 0;let e=1-c(h[0],r>o.z?a:h[1],Math.abs(r-o.z)),l=1-c(o.x[1],o.x[1]+.5,t);return e*l*(s.rope+(s.clothes-s.rope)*(1-c(o.clothes,o.clothes+.3,t)))}export{p as a};
