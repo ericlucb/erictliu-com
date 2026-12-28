@@ -1,4 +1,4 @@
-var w=e=>Math.min(1,Math.max(0,e));function s(e){let o=w(e);return o*o*(3-2*o)}function M(e,o,t,a,_=.02){let h=t-_;if(!e||h<-.05||h>.055)return t;let x=(o-e.x0)/e.cw-.5,d=(a-e.z0)/e.ch-.5,m=Math.floor(x),f=Math.floor(d),v=e.N;if(m<2||m>=v-3||f<2||f>=v-3)return t;let r=x-m,n=d-f,u=0;for(let i=0,c=m-2+v*(f-2);i<6;i++,c+=v){let y=i===0?1-n:i===1?4-3*n:i===2?6-2*n:i===3?4+2*n:i===4?1+3*n:n,p=e.h;u+=y*((1-r)*p[c]+(4-3*r)*p[c+1]+(6-2*r)*p[c+2]+(4+2*r)*p[c+3]+(1+3*r)*p[c+4]+r*p[c+5])}let b=u/256-t;return t+Math.max(-.011,Math.min(.011,b))*s((.054-h)/.035)*s((h+.05)/.031)*s((.036-Math.abs(b))/.02)}function P(e,o){let t=Math.sqrt(Math.min((e-10.75)**2+(o-15.08)**2,(e+8.9)**2+(o+18.1)**2)),a=.57*Math.sin(.63*e+.42*o)+.43*Math.sin(1.37*o-.89*e+1.6);return 1-s((t-1.16)/1.81)*(1-.68*s((a-.22)/.69))}function q(e,o){let t=s((o-13.55)/1.67),a=10.6-.29*s((o-11.45)/2.75)+.06*t;return Math.abs(e-a)-(.27+.13*t)}function L(e,o){return Math.max(11.85-o,o-15.66,q(e,o))}function k(e,o){let t=e<10.45?1.7:4.4,a=s((o-12.2)/.9);return q(e,o)+a*(.085*Math.sin(2.7*o+t)+.045*Math.sin(6.1*o+2.3*t))-.4*s((o-14.05)/1.05)}function T(e,o){return s((o-11.65)/1.3)*s((15.7-o)/.45)*(1-s(k(e,o)/.31))}function E(e){return .02+.0027*Math.sin(.89*e)+.00125*Math.sin(1.53*e+.52)+55e-5*Math.sin(.49*e+2.2)}var l={centre:[-7.8418,-19.7945],axis:[.537,-.84358],end:[2.516,.335],middle:.576,mooring:[2.54,.562]},N=`
+var k=e=>Math.min(1,Math.max(0,e));function s(e){let o=k(e);return o*o*(3-2*o)}function M(e,o,t,a,_=.02){let h=t-_;if(!e||h<-.05||h>.055)return t;let x=(o-e.x0)/e.cw-.5,d=(a-e.z0)/e.ch-.5,f=Math.floor(x),m=Math.floor(d),v=e.N;if(f<2||f>=v-3||m<2||m>=v-3)return t;let r=x-f,n=d-m,u=0;for(let i=0,c=f-2+v*(m-2);i<6;i++,c+=v){let y=i===0?1-n:i===1?4-3*n:i===2?6-2*n:i===3?4+2*n:i===4?1+3*n:n,p=e.h;u+=y*((1-r)*p[c]+(4-3*r)*p[c+1]+(6-2*r)*p[c+2]+(4+2*r)*p[c+3]+(1+3*r)*p[c+4]+r*p[c+5])}let b=u/256-t;return t+Math.max(-.011,Math.min(.011,b))*s((.054-h)/.035)*s((h+.05)/.031)*s((.036-Math.abs(b))/.02)}function P(e,o){let t=Math.sqrt(Math.min((e-10.75)**2+(o-15.08)**2,(e+8.9)**2+(o+18.1)**2)),a=.57*Math.sin(.63*e+.42*o)+.43*Math.sin(1.37*o-.89*e+1.6);return 1-s((t-1.16)/1.81)*(1-.68*s((a-.22)/.69))}function q(e,o){let t=s((o-13.55)/1.67),a=10.6-.29*s((o-11.45)/2.75)+.06*t;return Math.abs(e-a)-(.27+.13*t)}function L(e,o){return Math.max(11.85-o,o-15.66,q(e,o))}function w(e,o){let t=e<10.45?1.7:4.4,a=s((o-12.2)/.9);return q(e,o)+a*(.085*Math.sin(2.7*o+t)+.045*Math.sin(6.1*o+2.3*t))-.4*s((o-14.05)/1.05)}function T(e,o){return s((o-11.65)/1.3)*s((15.7-o)/.45)*(1-s(w(e,o)/.31))}function E(e){return .02+.0027*Math.sin(.89*e)+.00125*Math.sin(1.53*e+.52)+55e-5*Math.sin(.49*e+2.2)}var l={centre:[-7.8418,-19.7945],axis:[.537,-.84358],end:[2.516,.335],middle:.576,mooring:[2.54,.562]},N=`
 const vec2 pierCentre=vec2(${l.centre}), pierAxis=vec2(${l.axis});
 vec2 pierFrame(vec2 p){
   return vec2(dot(pierAxis,p),dot(vec2(-pierAxis.y,pierAxis.x),p));
@@ -11,15 +11,30 @@ float mooringFoot(vec2 q){
   return length((q-vec2(${l.mooring}))*.76);
 }
 `,S=N+`
-float pierContact(vec2 p){
+
+float pierContact(vec2 p,float torn){
   vec2 d=p-pierCentre;
   if(dot(d,d)>10.24)return 0.;
   vec2 q=pierFrame(d),foot=pierFoot(q);
   foot.x*=mix(1.,.64,step(1.26,abs(q.x)));
   float nearPost=1.-smoothstep(.087,.239,min(length(foot),mooringFoot(q)));
-  float covered=1.-smoothstep(.024,.46,length(max(abs(q)-vec2(2.42,.31),0.)));
+  float off=length(max(abs(q)-vec2(2.42,.31),0.)), covered=1.-smoothstep(.024,.46,off);
+  float k=.012+2.*torn, cut=1.-smoothstep(-k,k,off-.13-.05*sin(q.x*5.3+1.7*sin(q.x*2.9))-.022*sin(q.x*17.+2.*sin(q.y*13.))); covered=mix(cut*.85,covered,smoothstep(.012,.04,torn));
   vec2 eye=cameraPosition.xz-pierCentre;
   return min(1.,.39*covered+.76*nearPost)*(1.-smoothstep(64.,676.,dot(eye,eye)));
+}
+
+vec3 pierStones(vec3 bed,vec2 p,float lit,float e){
+  for(int i=0;i<3;i++){
+    vec3 s=i==0?vec3(-10.20,-20.55,.170):i==1?vec3(-10.62,-20.28,.085):vec3(-9.86,-21.12,.115);
+    vec2 d=p-s.xy; if(dot(d,d)>.36)continue;
+    d=vec2(.88*d.x+.47*d.y,(.88*d.y-.47*d.x)*1.45); float a=atan(d.y,d.x),r=s.z*(1.+.13*sin(2.*a+s.x*7.)+.08*sin(3.*a+s.y*3.)),k=e+.006;
+    vec2 u=d+vec2(.62,.10)*s.z; float under=1.-smoothstep(-k,k,length(u*vec2(.86,1.05))-r);
+    bed*=1.-vec3(.42,.34,.28)*under*mix(.4,1.,lit);
+    float on=1.-smoothstep(-k,k,length(d)-r),side=smoothstep(-k,k,d.x*.9+d.y*.35-.12*s.z+.10*s.z*sin(d.y/s.z*5.));
+    bed=mix(bed,mix(bed*vec3(.62,.70,.78),mix(bed*vec3(.98,1.04,1.08),vec3(.520,.505,.405),lit),side),on*.88);
+  }
+  return bed;
 }
 
 float pierHollow(vec2 p){
@@ -165,7 +180,7 @@ vec3 paintBank(vec3 c,vec3 p,float px){
       float hw=.0052*max(0.,1.-u_*u_*1.6)*(.45+1.1*gpNoise(vec2(round_*29.,f))),off_=abs(inset-.17-.07*has_-.075*(gpNoise(vec2(round_*5.5,has_*9.))-.5)-.022*(gpNoise(vec2(round_*21.,has_*5.))-.5)),weed=some_*step(.0004,hw)*(1.-smoothstep(hw-.5*px,hw+.9*px,off_)); shore=mix(shore,mix(vec3(.150,.135,.055),vec3(.290,.225,.090),step(.5,gpNoise(vec2(round_*17.,has_)))),.88*weed*stand); }
     float slant=1.-abs(normalize(cameraPosition-p).y), shine=reached*(1.-smoothstep(.001,mark,rise))*(1.-under_)*stand;
     shore=mix(shore,vec3(.350,.390,.375),shine*(.02+.26*slant*slant*slant)); shore=mix(shore,vec3(.400,.352,.222)*(.90+.20*pool.r),stand*.92*under_); }
-  c=shore*(1.-vec3(.48,.42,.34)*pierContact(q));
+  c=shore*(1.-vec3(.48,.42,.34)*pierContact(q,px));
   float above=(p.y-uSea)*25.;
   float crest=sin(1.53*uBankTime+.52+.82*sin(.74*q.x-.57*q.y)+1.08*(pool.g-.5));
   float line=.021+.034*crest+.043*(pebble.r-.5);
