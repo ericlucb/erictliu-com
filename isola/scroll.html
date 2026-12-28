@@ -12,4 +12,6 @@ document.body.append(renderer.domElement); renderer.setDrawingBufferSize(innerWi
 const make = () => (window.SCROLL = createScroll({ renderer, found: +(q.get('found') || 0), onGone: ({ veil }) => { veil.dispose(); if (!q.has('still')) start(); } }));
 const start = async () => { const s = make(); await s.prepare(); s.enter({ from3d: false, start: q.get('at')?.split(',').map(Number) }); if (!q.has('still')) renderer.setAnimationLoop((t) => window.SCROLL.frame(t)); window.READY = true; };
 window.RENDERER = renderer; start();
+// a probe's hands and clock (scripts/probe/scroll.mjs): so many seconds with these held
+window.PLAY = (secs, held = []) => { const h = (k) => +held.includes(k), I = { x: h('right') - h('left'), y: h('up') - h('down'), hop: !!h('hop') }; for (let t = secs; t > 1e-6; t -= 1 / 60) window.SCROLL.tick(Math.min(t, 1 / 60), I); window.SCROLL.hands && Object.assign(window.SCROLL.hands.I, { x: 0, y: 0, hop: false }); };
 </script></body></html>

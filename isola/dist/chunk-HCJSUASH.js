@@ -1,1 +1,0 @@
-import{f as o}from"./chunk-5AUK36P2.js";var t=[[.002,.576,.857],[0,-.576,.876],[o.mooring[0]-.004,o.mooring[1]+.006,.868]].map(([i,r,n])=>[o.centre[0]+o.axis[0]*i-o.axis[1]*r,n,o.centre[1]+o.axis[1]*i+o.axis[0]*r]),x={gull:-1,finch:-1};export{t as a,x as b};
