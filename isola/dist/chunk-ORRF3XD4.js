@@ -1,10 +1,10 @@
-import{A as p,Da as x,Ka as d,Ma as h,Sa as g,da as f,la as m,s as l,v as s,vb as b,y as u}from"./chunk-HVZF5DDO.js";var k={lime:{value:null},bed:{value:null},air:{value:null}},q=`
+import{A as u,Da as x,Ka as d,Ma as h,Sa as g,da as f,la as m,s as l,v as s,vb as b,y as p}from"./chunk-HVZF5DDO.js";var k={lime:{value:null},bed:{value:null},air:{value:null}},q=`
 vec4 h4(vec2 p){ return fract(sin(vec4(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),dot(p,vec2(419.2,371.9)),dot(p,vec2(77.3,157.1))))*43758.5453); }
 float n1(vec2 p,vec2 period,float seed){
   vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.);
   #define AT(a) h4(mod(i+a,period)+seed).x
   return mix(mix(AT(vec2(0.,0.)),AT(vec2(1.,0.)),f.x),mix(AT(vec2(0.,1.)),AT(vec2(1.,1.)),f.x),f.y);
-}`,L=`
+}`,R=`
 float lime(vec2 uv){
   vec2 warp=uv+.035*vec2(n1(uv*4.,vec2(4.),5.),n1(uv*4.,vec2(4.),9.));
 
@@ -27,7 +27,7 @@ vec4 paint(vec2 uv){
   float e=1./1024., m=1.6*e, h=lime(uv);
   vec2 slope=vec2(lime(uv+vec2(e,0.))-lime(uv-vec2(e,0.)),lime(uv+vec2(0.,e))-lime(uv-vec2(0.,e)))/(2.*m);
   return vec4(clamp(.5+slope*.9,0.,1.),clamp(h/.0072,0.,1.),n1(uv*190.,vec2(190.),61.));
-}`,R=`
+}`,L=`
 
 vec4 stones(vec2 uv,float n,float seed,float share,float big){
   vec2 q=uv*n,c=floor(q); vec4 got=vec4(0.); float top=-1.;
@@ -68,7 +68,7 @@ vec4 paint(vec2 uv){
   float brush=.44*n1(p*vec2(4.,17.),vec2(4.,17.),263.)+.33*n1(p*vec2(9.,41.),vec2(9.,41.),269.)+.23*n1(p*vec2(23.,88.),vec2(23.,88.),271.);
   float veil=smoothstep(.42,.80,.6*n1(uv*vec2(2.,4.),vec2(2.,4.),277.)+.4*n1(p*vec2(4.,9.),vec2(4.,9.),281.));
   return vec4(tails,brush,veil,1.);
-}`;function S(e,c,t,a,w=null){let r=new h(-1,1,1,-1,0,1),i=new g,o=new x(new d(2,2),new b({glslVersion:f,depthTest:!1,depthWrite:!1,uniforms:{uFrom:{value:w}},vertexShader:"in vec3 position; out vec2 vUv; void main(){ vUv=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }",fragmentShader:"precision highp float; precision highp int; uniform highp sampler2D uFrom; in vec2 vUv; out vec4 result;"+q+c+"void main(){ result=paint(vUv); }"}));return o.frustumCulled=!1,i.add(o),{scene:i,camera:r,paint(v=!0,y=8){let E=e.getRenderTarget(),T=e.shadowMap.autoUpdate;e.shadowMap.autoUpdate=!1;let n=new m(t,t,{depthBuffer:!1,generateMipmaps:v,wrapS:l,wrapT:l,minFilter:v?p:s,magFilter:v?u:s,anisotropy:v?Math.min(y,e.capabilities.getMaxAnisotropy()):1});return e.setRenderTarget(n),e.render(i,r),o.material.dispose(),o.geometry.dispose(),e.setRenderTarget(E),e.shadowMap.autoUpdate=T,n.texture.name="surface-"+a,n}}}function j(e,{size:c=1024}={}){for(let[t,a]of[["lime",L],["bed",R],["air",H]])k[t].value=S(e,a,c,t).paint().texture}var A=`
+}`;function S(e,c,t,a,y=null){let r=new h(-1,1,1,-1,0,1),n=new g,o=new x(new d(2,2),new b({glslVersion:f,depthTest:!1,depthWrite:!1,uniforms:{uFrom:{value:y}},vertexShader:"in vec3 position; out vec2 vUv; void main(){ vUv=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }",fragmentShader:"precision highp float; precision highp int; uniform highp sampler2D uFrom; in vec2 vUv; out vec4 result;"+q+c+"void main(){ result=paint(vUv); }"}));return o.frustumCulled=!1,n.add(o),{scene:n,camera:r,paint(v=!0,w=8){let E=e.getRenderTarget(),T=e.shadowMap.autoUpdate;e.shadowMap.autoUpdate=!1;let i=new m(t,t,{depthBuffer:!1,generateMipmaps:v,wrapS:l,wrapT:l,minFilter:v?u:s,magFilter:v?p:s,anisotropy:v?Math.min(w,e.capabilities.getMaxAnisotropy()):1});return e.setRenderTarget(i),e.render(n,r),o.material.dispose(),o.geometry.dispose(),e.setRenderTarget(E),e.shadowMap.autoUpdate=T,i.texture.name="surface-"+a,i}}}function A(e,{size:c=1024}={}){for(let[t,a]of[["lime",R],["bed",L],["air",H]])k[t].value=S(e,a,c,t).paint().texture}var B=`
 uniform sampler2D uLimeTile;
 float limeRelief(vec2 p,vec2 sun,float lit){
   vec4 a=texture2D(uLimeTile,p/1.6), b=texture2D(uLimeTile,vec2(p.x*.8+p.y*.6,p.y*.8-p.x*.6)/4.3+.21);
@@ -92,20 +92,17 @@ vec3 lakeBed(vec2 p,float down,vec2 slant,float lit,float t,vec2 wobble,vec2 gx,
   float texels=float(textureSize(uBedTile,0).x), along=length(gx), up=length(gy), grain=max(along,up);
   vec4 a=textureLod(uBedTile,q/2.2,log2(max(texels*sqrt(along*up)/2.2,1.))), b=textureLod(uBedTile,vec2(q.x*.78-q.y*.62,q.y*.78+q.x*.62)/3.7+.31,log2(max(texels*sqrt(along*up)/3.7,1.)));
   float v=mix(a.r,b.r,.35), wet=smoothstep(.0,.20,down);
-  vec3 sand=mix(vec3(.76,.67,.49),vec3(.88,.82,.67),wet)*(.88+.24*v), stone=mix(vec3(.34,.40,.40),vec3(.74,.72,.64),v)*mix(vec3(.90,1.,1.06),vec3(1.10,.97,.84),a.b);
-  vec3 c=mix(sand,mix(stone,sand,.45),a.g*.60*(1.-.55*wet));
+
+  float lay=textureLod(uBedTile,vec2(p.x*.86+p.y*.51,(p.y*.86-p.x*.51)*2.3)/13.+.17,log2(texels*max(.026,grain/13.))).g, bank=smoothstep(.455,.475,lay+.03*(b.r-.5))*(.62+.38*smoothstep(.47,.60,lay+.16*(a.g-.5)));
+  vec3 sand=mix(vec3(.79,.68,.49),vec3(.71,.625,.455),wet)*(.84+.32*v), stone=mix(vec3(.42,.42,.38),vec3(.76,.69,.55),v)*mix(vec3(.88,.98,1.08),vec3(1.12,.97,.82),a.b);
+  vec3 c=mix(mix(sand,stone,a.g*.30),mix(sand*vec3(.80,.84,.83),stone,a.g*.46),bank);
+
+  vec2 k=vec2(q.x*.82+q.y*.57,(q.y*.82-q.x*.57)*.42)/7.3+wobble*.05+vec2(.021,.013)*t; float web=lit*smoothstep(.10,.75,textureLod(uBedTile,k,log2(texels*max(.024,grain/7.3))).a)*smoothstep(.03,.40,down)*(1.-smoothstep(.8,1.9,down));
+  c*=mix(vec3(.42,.52,.66),vec3(1.),lit)*(.93+.16*web);
 
 
-  vec2 drift=vec2(.030,.019)*t, k=vec2(q.x*.82+q.y*.57,(q.y*.82-q.x*.57)*.50)/5.6+wobble*.11; float soft=.0133;
-  float wide=textureLod(uBedTile,k+drift*.6,log2(texels*max(soft,grain/5.6))).a, over=textureLod(uBedTile,vec2(k.y,-k.x)*.77-drift.yx*.6+.4,log2(texels*max(soft,grain/7.))).a;
-  float net=wide+.8*over, glow=.20+.44*smoothstep(.04,.85,net)+.36*smoothstep(.42,.84,net);
 
-  float bunch=.35+.75*smoothstep(.30,.75,textureLod(uBedTile,(p+.6*t*vec2(.11,.07))/23.+.13,log2(max(texels*grain/23.,1.))).r+.5*(b.r-.5));
-  float web=lit*bunch*glow*smoothstep(.03,.40,down)*(1.-smoothstep(.8,1.9,down));
-  c*=mix(vec3(.42,.52,.66),vec3(1.),lit)*(.95+.15*web);
-
-
-  vec3 through=exp(-down*vec3(1.02,.50,.62));
-  return c*through+mix(vec3(.058,.135,.165),vec3(.125,.245,.250),lit)*(1.-through)+vec3(.060,.062,.046)*web*wet;
+  vec3 through=exp(-down*vec3(1.42,1.05,1.26));
+  return c*through+mix(vec3(.052,.092,.118),vec3(.082,.140,.166),lit)*(1.-through)+vec3(.030,.030,.022)*web*wet;
 }
-`;export{k as a,S as b,j as c,A as d,M as e,F as f};
+`;export{k as a,S as b,A as c,B as d,M as e,F as f};
