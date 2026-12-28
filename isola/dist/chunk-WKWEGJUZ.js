@@ -153,11 +153,11 @@ vec3 paintBank(vec3 c,vec3 p,float px){
     shore=mix(shore,trail,worn);
   }
 
-  if(stand>.0&&rise<.043){ float under_=1.-smoothstep(-.007,.0005,rise), wet_=1.-smoothstep(.002,.034,rise+.016*(gpNoise(q*1.9)-.5));
+  if(stand>.0&&rise<.043){ float rk=.0003+.045*px, under_=1.-smoothstep(-rk,rk,rise+.0030-.0045*gpNoise(q*3.1+7.)), wet_=1.-smoothstep(.002,.034,rise+.016*(gpNoise(q*1.9)-.5));
 
 
 
-    float bow=abs(sin(round_*.86+1.7*gpNoise(q*.55+5.))), rk=.0003+.045*px, mark=.0150+.0100*bow+.0022*(gpNoise(q*7.)-.5), reached=1.-smoothstep(mark-rk,mark+rk,rise), before=1.-smoothstep(-rk,rk,rise-mark-.0040-.0060*abs(sin(round_*.61+2.+1.3*gpNoise(q*.4))));
+    float bow=abs(sin(round_*.86+1.7*gpNoise(q*.55+5.))), mark=.0150+.0100*bow+.0022*(gpNoise(q*7.)-.5), reached=1.-smoothstep(mark-rk,mark+rk,rise), before=1.-smoothstep(-rk,rk,rise-mark-.0040-.0060*abs(sin(round_*.61+2.+1.3*gpNoise(q*.4))));
     shore=mix(shore,vec3(.640,.440,.232),.72*reached*stand*(1.-under_));
     shore*=1.-(vec3(.07,.07,.06)*wet_+vec3(.04,.05,.06)*before+vec3(.42,.36,.27)*reached)*stand*(1.-under_);
 
