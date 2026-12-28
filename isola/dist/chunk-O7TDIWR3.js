@@ -312,7 +312,7 @@ void main(){
         vec2 by=abs(q.xz-vec2(q.x>1.7?${I(je[1][0])}:${I(je[0][0])},${I(je[0][1])})); float stack=step(max(by.x,by.y),mix(.388,.56,smoothstep(8.02,8.42,q.y)))*step(7.45,q.y)*(1.-smoothstep(1.6,2.1,mine.r/max(mine.g,.001))*step(.02,l));
         float lime=.72+.36*hourNoise(q*vec3(3.1,2.3,3.1))+.30*hourNoise(q*vec3(17.,11.,17.));
         float dark_=1.-smoothstep(.18,.40,hourLuma(uLandShade));
-        lit+=stack*(1.-smoothstep(.05,.17,l))*uLandShade*mix(vec3(.125,.066,.046),vec3(.074,.046,.048),dark_)*lime*(.35+1.15*smoothstep(0.,.045,l)); }
+        lit+=stack*(1.-smoothstep(.05,.17,l))*uLandShade*mix(mix(vec3(.125,.066,.046),vec3(.050,.040,.050),uMorning),vec3(.074,.046,.048),dark_)*lime*(.35+1.15*smoothstep(0.,.045,l)); }
 
       vec3 hung=p-vec3(11.5,2.3,-7.7); float late=1.-smoothstep(.25,.75,hourLuma(uLandMul));
       float cloth=max(smoothstep(1.20,1.55,mine.r/max(mine.g,.001)),smoothstep(.42,.66,mine.b/max(mine.g,.001)));
