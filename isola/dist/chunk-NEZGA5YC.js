@@ -7,7 +7,7 @@ float strokes(vec2 uv, vec2 N, float seed, float lean, vec2 big, float gaps) {
     vec2 size = big * vec2(mix(.55, 1.15, r.x), mix(.55, 1.30, r.y)); d.y += (g.w - .5) * .34 * d.x * d.x / size.x; vec2 e = d / size; if (max(abs(e.x), abs(e.y)) > 1.5) continue;
     float in_ = (1. - pow(pow(abs(e.x), 2.3) + pow(abs(e.y), 2.6), .41)) * size.y, firm = smoothstep(-.7, .3, e.y * (r.z > .4 ? 1. : -1.)), dry = smoothstep(.10, .95, e.x * (g.w > .5 ? 1. : -1.));
     float hair = .62 * n1(vec2(d.x * 1.3 + 31. * r.x, d.y * 13. + 17. * g.x), vec2(997.), seed + 11.) + .38 * n1(vec2(d.x * 2.2 + 7. * r.z, d.y * 27. + 31. * r.y), vec2(997.), seed + 13.) - .5;
-    best = max(best, in_ * mix(.45, 1., firm) * mix(1., .6, dry) + hair * (.010 + .22 * dry * dry * (1. - smoothstep(1., 1.42, abs(e.x))) + .040 * (1. - firm))); }
+    best = max(best, in_ * mix(.45, 1., firm) * mix(1., .6, dry) + hair * (.008 + .034 * dry * dry * (1. - smoothstep(1., 1.42, abs(e.x))) + .020 * (1. - firm))); }
   return clamp(.5 + best / .16, 0., 1.);
 }
 vec4 paint(vec2 uv) {
@@ -49,23 +49,24 @@ vec3 paintedWall(vec2 p, vec2 sun, float lit, float px, float rain, float worn, 
   float round_ = p.x * .145444; vec3 broad = .46 + .38 * sin(vec3(11., 17., 23.) * round_ + vec3(1.9, 2.1, 1.7) * sin(vec3(1.3, 1.7, 1.1) * p.y + vec3(7., 5., -9.) * round_ + vec3(0., 2., 1.)) + vec3(0., 1., 4.));
   float fine = 1. - smoothstep(.0035, .012, px), mid = 1. - smoothstep(.004, .030, px), hair = dab.a - .5;
   float away = smoothstep(.012, .042, px);
-  float torn = .120 * hair * mid, k = px / .256, kk = px / .0492;
+  float torn = .050 * hair * mid, k = px / .256, kk = px / .0492;
   vec3 at = far_.rgb + torn + vec3(0., .10 * (1. - lit), 0.); float a = coat(at.r, k, .52), b = coat(at.g, k, .34), c = coat(at.b, k, .22);
 
-  vec3 found = smoothstep(vec3(.34, .30, .24), vec3(.62, .52, .40), broad.gbr) * mix(1., .66, away); a = mix(.52, a, .18 + .82 * found.x); b = mix(.34, b, .15 + .85 * found.y); c = mix(.22, c, .25 + .75 * found.z);
+  vec3 found = smoothstep(vec3(.34, .30, .24), vec3(.62, .52, .40), broad.gbr) * mix(1., .66, away); a = mix(.52, a, .18 + .82 * found.x); b = mix(.34, b, .15 + .85 * found.y); c = mix(.22, c, (.25 + .75 * found.z) * (1. - .62 * air.y));
+ 
 
   vec3 o = mix(vec3(.850, .855, .950), vec3(.900, .806, .770), lit);
   o = mix(o, mix(vec3(1.040, 1.020, .945), vec3(1.040, 1.012, .915), lit), a);
   o = mix(o, mix(vec3(.850, .900, 1.085), vec3(.868, .862, 1.010), lit), b * .74);
   o = mix(o, mix(vec3(1.105, 1.140, 1.200), vec3(1.066, 1.092, 1.070), lit), c * mix(.70, .46, away));
 
-  float laid = broad.r + .30 * (far_.r - .5) + .16 * (far_.g - .5) + .05 * (dab.r - .694) + .5 * torn, brim = .006 + 1.6 * px; laid = mix(smoothstep(.46 - brim, .46 + brim, laid), smoothstep(.15, .80, laid), .30);
-  o *= mix(mix(vec3(.935, .955, 1.065), vec3(1.052, 1.006, .915), lit), mix(vec3(1.050, 1.030, .960), vec3(.946, .952, 1.030), lit), mix(laid, .5, .6 * away));
+  float laid = broad.r + .30 * (far_.r - .5) + .16 * (far_.g - .5) + .05 * (dab.r - .694) + .5 * torn + .15 * lit * clamp((p.y - 2.3) / 2., -1., 1.), brim = .006 + 1.6 * px; laid = mix(smoothstep(.46 - brim, .46 + brim, laid), smoothstep(.15, .80, laid), .30);
+  o *= mix(mix(vec3(.935, .955, 1.065), vec3(1.036, 1.004, .940), lit), mix(vec3(1.050, 1.030, .960), vec3(.964, .966, 1.016), lit), mix(laid, .5, .6 * away));
 
 
   float dim = max(air.x, air.y) * (1. - lit);
 
-  { vec3 r_ = o / vec3(.968, .989, 1.066); float y_ = dot(r_, vec3(.33, .45, .22)); vec3 hue_ = r_ / y_; hue_ += max(0., .5 * (hue_.r + hue_.g) - hue_.b) * vec3(-.30, -.12, .55) * max(air.x, max(.7 * air.y, air.w)); o = mix(o, vec3(.968, .989, 1.066) * hue_ * pow(max(y_, .2), 1. + dim * mix(1.05, .95, air.x)), max(dim, air.w) * (1. - away)); }
+  { vec3 r_ = o / vec3(.968, .989, 1.066); float y_ = dot(r_, vec3(.33, .45, .22)); vec3 hue_ = r_ / y_; hue_ += max(0., .5 * (hue_.r + hue_.g) - hue_.b) * vec3(-.30, -.12, .55) * max(air.x, max(.7 * air.y, air.w)); o = mix(o, vec3(.968, .989, 1.066) * hue_ * pow(max(y_, .2), 1. + dim * mix(.70, .95, air.x)), max(dim, air.w) * (1. - away)); }
   if (dim > .01) { float reach = .55 * (broad.g - .46) + .62 * (far_.r - .5) + .34 * (far_.g - .5) + .22 * (dab.r - .694) * mid + .9 * torn, e = .008 + 1.5 * px; vec3 grass = vec3(.88, 1.17, .84), sky_ = vec3(.83, 1.02, 1.20);
     float g1 = smoothstep(1.25 + e, 1.25 - e, p.y - reach), g2 = smoothstep(.52 + e, .52 - e, p.y - .55 * reach), s1 = smoothstep(2.9 - e, 2.9 + e, p.y + 1.1 * reach), s2 = smoothstep(4.7 - e, 4.7 + e, p.y + 1.3 * reach);
     g1 = mix(g1, smoothstep(2.0, .5, p.y - .5 * reach), .15); s1 = mix(s1, smoothstep(1.9, 4.1, p.y + .5 * reach), .15);
@@ -84,13 +85,13 @@ vec3 paintedWall(vec2 p, vec2 sun, float lit, float px, float rain, float worn, 
     float up = dot(band * clamp(toward * -.256, -1., 1.), vec3(.75, .8, .6) * found); o *= 1. + clamp(up, -1., 1.) * mix(.08, up > 0. ? .13 : .15, lit) * (1. - smoothstep(.003, .018, px)); }
 
   float busy = mix(.22, .85, smoothstep(.35, .75, far_.g + .4 * (far_.a - .5)) * (1. - .8 * smoothstep(.4, .7, far_.b)));
-  vec3 d = dab.rgb + .16 * hair * fine; float da = coat(d.r, kk, .52), db = coat(d.g, kk, .34), dc = coat(d.b, kk, .22);
+  vec3 d = dab.rgb + .08 * hair * fine; float da = coat(d.r, kk, .52), db = coat(d.g, kk, .34), dc = coat(d.b, kk, .22);
   o *= mix(vec3(1.), mix(mix(vec3(.925, .930, .940), vec3(.976, .966, .960), lit), mix(vec3(1.035, 1.035, 1.045), vec3(1.012, 1.014, 1.016), lit), da) * mix(vec3(1.), mix(vec3(.915, .925, 1.020), vec3(.972, .966, .992), lit), db)
     * mix(vec3(1.), mix(vec3(1.095, 1.105, 1.115), vec3(1.026, 1.031, 1.028), lit), dc), busy * mix(.85, 1., lit));
   vec3 fell = dFdx(d) * slant.x + dFdy(d) * slant.y;
   if (px < .005) { float wide = max(.07, kk), up;
     if (few) up = dot((1. - smoothstep(vec3(0.), vec3(1.3 * wide), abs(d - .5))) * clamp(fell * -.035, -1., 1.), vec3(.6, .8, 1.));
-    else { vec4 e = textureGrad(uWallTile, turned(p + to * max(.0035, 1.2 * px)) + .21, sx, sy); up = dot(stands(d, wide) - stands(e.rgb + .16 * hair * fine, wide), vec3(.6, .8, 1.)); }
+    else { vec4 e = textureGrad(uWallTile, turned(p + to * max(.0035, 1.2 * px)) + .21, sx, sy); up = dot(stands(d, wide) - stands(e.rgb + .08 * hair * fine, wide), vec3(.6, .8, 1.)); }
     o *= 1. + clamp(up, -1., 1.) * mix(.085, up > 0. ? .10 : .12, lit) * (.35 + busy) * (1. - smoothstep(.0025, .005, px)); }
   o *= 1. + fine * (.050 * hair + .024 * (far_.a - .5));
 
@@ -110,7 +111,7 @@ vec3 paintedWall(vec2 p, vec2 sun, float lit, float px, float rain, float worn, 
 
   float climb = .28 + .24 * (far_.r - .5) + .20 * (far_.g - .5) + .12 * (dab.r - .5) + .04 * hair, h = p.y - .04, soft = .006 + px;
   float low = smoothstep(climb + soft, climb - soft, h), high = smoothstep(climb * 1.55 + .16 + soft, climb * 1.55 + .16 - soft, h + .06 * (dab.g - .5));
-  o *= mix(vec3(1.), mix(vec3(.88, .92, .90), vec3(.895, .842, .775), lit), high * (1. - .55 * away)) * mix(vec3(1.), mix(vec3(.80, .87, .80), vec3(.800, .760, .655), lit), low * (1. - .45 * away));
+  o *= mix(vec3(1.), mix(mix(vec3(.88, .92, .90), vec3(.84, .87, .96), air.w), vec3(.895, .842, .775), lit), high * (1. - .55 * away)) * mix(vec3(1.), mix(mix(vec3(.80, .87, .80), vec3(.77, .82, .94), air.w), vec3(.800, .760, .655), lit), low * (1. - .45 * away));
 
   float thin = coat(.55 * worn + .45 * dab.g + .30 * hair - .22, px / .13, worn * .4) * mix(.55, 1., fine); o *= mix(vec3(1.), mix(vec3(.90, .88, .92), vec3(.935, .880, .845), lit), thin * .85);
   o *= 1. - crack * vec3(.26, .30, .32);
