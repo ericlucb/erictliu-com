@@ -37,4 +37,4 @@ vec3 windowSpill(vec3 p) {
   if (p.x < ${_(b.west+.16)}) return vec3(${o0.west.map(_).join(", ")}) * min(1., ${s0("west")});
   return vec3(0.);
 }
-`;export{I0 as a,T0 as b,g0 as c};
+`;export{g0 as a,I0 as b,T0 as c};
