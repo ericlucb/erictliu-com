@@ -52,9 +52,9 @@ vec3 laidSand(vec2 q,float way,float in_,float px){
 
   float turn_=in_+.16*abs(sin(way*.95+2.*gpNoise(q*.6+17.)))+.10*(gpNoise(q*2.1+29.)-.5); vec2 pull=vec2(way*1.45+1.1*gpNoise(q*1.1),turn_*2.5+.95*gpNoise(q*1.7+3.)); float w=clamp(3.2*px,.004,.30), hair=gpNoise(q*39.+pull)-.5, fine=1.-smoothstep(.002,.009,px);
   float a=.72*gpNoise(pull)+.28*gpNoise(q*7.3+5.)+.05*hair*fine, b=.66*gpNoise(pull*vec2(1.6,2.2)+9.)+.34*gpNoise(q*10.7+31.)+.10*hair*fine, r=gpNoise(pull*vec2(.8,1.3)+23.)+.06*hair*fine;
-  vec3 c=mix(vec3(.655,.446,.232),vec3(.706,.492,.253),smoothstep(.5-w,.5+w,a)); c=mix(c,vec3(.700,.462,.292),.50*smoothstep(.62-w,.62+w,r)); c=mix(c,vec3(.812,.610,.352),.55*smoothstep(.66-w,.66+w,b));
+  vec3 c=mix(vec3(.545,.362,.196),vec3(.712,.498,.258),smoothstep(.5-w,.5+w,a)); c=mix(c,vec3(.690,.446,.292),.60*smoothstep(.62-w,.62+w,r)); c=mix(c,vec3(.870,.690,.440),.80*smoothstep(.66-w,.66+w,b));
 
-  float bend=1.-smoothstep(.0016,.0042,px); if(bend>.01) for(int k=0;k<3;k++){ float f=float(k),lane=in_*mix(13.,29.,f*.5)+2.6*gpNoise(q*2.3+f*9.)+f*.37,row=floor(lane),at=way*mix(3.1,5.7,f*.5)+shoreHash(vec2(row,f))*17.+.3*gpNoise(q*5.+f),cell=floor(at),has=shoreHash(vec2(cell+f*7.,row)); if(has<.74)continue;
+  float bend=1.-smoothstep(.0045,.0075,px); if(bend>.01) for(int k=0;k<(px>.0030?1:3);k++){ float f=float(k),lane=in_*mix(13.,29.,f*.5)+2.6*gpNoise(q*2.3+f*9.)+f*.37,row=floor(lane),at=way*mix(3.1,5.7,f*.5)+shoreHash(vec2(row,f))*17.+.3*gpNoise(q*5.+f),cell=floor(at),has=shoreHash(vec2(cell+f*7.,row)); if(has<.74)continue;
     float u=abs(fract(at)-.5)*2./(.45+.5*fract(has*7.)),body=.23*max(0.,1.-u*u)*(.6+.8*gpNoise(vec2(at*9.,row))),off=abs(fract(lane)-.5+.24*(gpNoise(vec2(at*2.3,row+f))-.5)),k_=.9*px*mix(13.,29.,f*.5)+.012; float on_=smoothstep(-k_,k_,body-off)*step(.004,body);
     vec3 pull_=has<.84?c*vec3(.86,.83,.82):has<.91?c*vec3(1.02,.93,.93):c*vec3(1.12,1.13,1.10); c=mix(c,pull_,.85*bend*on_); }
 
@@ -63,8 +63,8 @@ vec3 laidSand(vec2 q,float way,float in_,float px){
 }
 
 vec4 beachStones(vec2 q,float px){
-  vec4 o=vec4(0.); float few=smoothstep(.47,.62,gpNoise(q*.83+41.)); if(px>.009||few<.02)return o; vec2 g=q/.115,c0=floor(g); float k=max(.0005,.6*px);
-  for(int j=0;j<=1;j++)for(int i=0;i<=1;i++){ vec2 c=c0+vec2(float(i),float(j))-step(fract(g),vec2(.5)), h=vec2(shoreHash(c+3.1),shoreHash(c+17.7)); float has=shoreHash(c+29.3); if(has>.26*few)continue;
+  vec4 o=vec4(0.); float few=smoothstep(.41,.58,gpNoise(q*.83+41.)); if(px>.009||few<.02)return o; vec2 g=q/.115,c0=floor(g); float k=max(.0005,.6*px);
+  for(int j=0;j<=1;j++)for(int i=0;i<=1;i++){ vec2 c=c0+vec2(float(i),float(j))-step(fract(g),vec2(.5)), h=vec2(shoreHash(c+3.1),shoreHash(c+17.7)); float has=shoreHash(c+29.3); if(has>.32*few)continue;
     float turn=6.283*shoreHash(c+57.1),size=mix(.006,.021,h.x*h.y+.25*h.x),co=cos(turn),si=sin(turn); vec2 d=q-(c+.5+.5*(h-.5))*.115; vec2 e=vec2(co*d.x+si*d.y,co*d.y-si*d.x)*vec2(.78,1.15);
     vec2 s=d+vec2(.866,.5)*size*.55; vec2 f=vec2(co*s.x+si*s.y,co*s.y-si*s.x)*vec2(.78,1.15); float round_=size*(1.+.13*sin(2.*atan(e.y,e.x)+turn)+.07*sin(3.*atan(e.y,e.x)+5.*turn));
     float body=1.-smoothstep(round_-k,round_+k,length(e)),cast_=1.-smoothstep(size-k,size+k,length(f)),lit=smoothstep(-k,k,dot(d,vec2(.866,.5))+size*.50+.10*size*sin(turn+9.*d.x/size));
@@ -158,12 +158,13 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
 
     float bow=abs(sin(round_*.86+1.7*gpNoise(q*.55+5.))), rk=.0003+.045*px, mark=.0150+.0100*bow+.0022*(gpNoise(q*7.)-.5), reached=1.-smoothstep(mark-rk,mark+rk,rise), before=1.-smoothstep(-rk,rk,rise-mark-.0040-.0060*abs(sin(round_*.61+2.+1.3*gpNoise(q*.4))));
-    shore*=1.-(vec3(.07,.07,.06)*wet_+vec3(.04,.05,.06)*before+vec3(.27,.30,.33)*reached)*stand*(1.-under_);
+    shore=mix(shore,vec3(.640,.440,.232),.72*reached*stand*(1.-under_));
+    shore*=1.-(vec3(.07,.07,.06)*wet_+vec3(.04,.05,.06)*before+vec3(.42,.36,.27)*reached)*stand*(1.-under_);
 
     float some_=smoothstep(.50,.58,gpNoise(vec2(round_*.55,7.)))*(1.-smoothstep(.004,.010,px))*step(.05,inset)*step(inset,.36); if(some_>0.) for(int k=0;k<2;k++){ float f=float(k),at_=round_*(2.3+1.3*f)+.5*gpNoise(q*3.+f)+f*.4,has_=shoreHash(vec2(floor(at_),3.+f)),u_=abs(fract(at_)-.5)*2.; if(has_<.40)continue;
       float hw=.0052*max(0.,1.-u_*u_*1.6)*(.45+1.1*gpNoise(vec2(round_*29.,f))),off_=abs(inset-.17-.07*has_-.075*(gpNoise(vec2(round_*5.5,has_*9.))-.5)-.022*(gpNoise(vec2(round_*21.,has_*5.))-.5)),weed=some_*step(.0004,hw)*(1.-smoothstep(hw-.5*px,hw+.9*px,off_)); shore=mix(shore,mix(vec3(.150,.135,.055),vec3(.290,.225,.090),step(.5,gpNoise(vec2(round_*17.,has_)))),.88*weed*stand); }
     float slant=1.-abs(normalize(cameraPosition-p).y), shine=reached*(1.-smoothstep(.001,mark,rise))*(1.-under_)*stand;
-    shore=mix(shore,vec3(.350,.390,.375),shine*(.03+.50*slant*slant*slant)); shore=mix(shore,vec3(.400,.352,.222)*(.90+.20*pool.r),stand*.92*under_); }
+    shore=mix(shore,vec3(.350,.390,.375),shine*(.02+.26*slant*slant*slant)); shore=mix(shore,vec3(.400,.352,.222)*(.90+.20*pool.r),stand*.92*under_); }
   c=shore*(1.-vec3(.48,.42,.34)*pierContact(q));
   float above=(p.y-uSea)*25.;
   float crest=sin(1.53*uBankTime+.52+.82*sin(.74*q.x-.57*q.y)+1.08*(pool.g-.5));
@@ -177,7 +178,7 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
   if(by>.0&&abs(above+.05)<.25){
     float way=atan(q.y+1.,q.x-10.)*25., swell_=.5+.5*sin(.66*uBankTime-.80*way+3.*gpNoise(vec2(way*.45,3.))), k_=.0010+.9*px*2., sway=.075*(gpNoise(q*2.6)-.5)+.030*(gpNoise(q*9.)-.5), tear=gpNoise(vec2(way*23.,above*21.))-.5, steep=clamp(length(vec2(dFdx(above),dFdy(above)))/max(px,.00001),.35,3.);
-    for(int k=0;k<2;k++){ float f=float(k), run=way*mix(1.55,2.3,f)+f*.43+.35*gpNoise(vec2(way*.9,f*7.)), cell=floor(run), has=shoreHash(vec2(cell,11.+f)), press=gpNoise(vec2(way*.62+f*5.,uBankTime*.09+f*3.)), want=smoothstep(.60,.74,press); if(has>want*.86)continue;
+    for(int k=0;k<2;k++){ float f=float(k), run=way*mix(1.55,2.3,f)+f*.43+.35*gpNoise(vec2(way*.9,f*7.)), cell=floor(run), has=shoreHash(vec2(cell,11.+f)), press=gpNoise(vec2(way*.62+f*5.,uBankTime*.09+f*3.)), want=smoothstep(.44,.62,press); if(has>want*.86)continue;
       float long_=.55+.45*fract(has*13.7), u=(fract(run)-.5)*2./long_, body=max(0.,1.-u*u), thick=steep*mix(.030,.016,f)*(.35+.65*fract(has*31.3))*(.55+.45*swell_)*body*(.62+.76*gpNoise(vec2(way*11.,has*9.)));
       float lie=above+.012-.040*swell_-sway+f*.105+(fract(has*57.1)-.5)*.030+.022*u*(fract(has*7.9)-.5)*2., in_=thick*(1.+1.3*tear)-abs(lie+.5*thick*tear);
       c=mix(c,mix(vec3(.880,.875,.810),vec3(.700,.735,.690),f),by*mix(.88,.50,f)*smoothstep(-k_,k_,in_)*smoothstep(.0,.004+.5*px,thick)); }

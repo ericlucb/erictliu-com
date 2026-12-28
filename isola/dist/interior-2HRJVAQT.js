@@ -1,4 +1,4 @@
-import{b as _g}from"./chunk-QGYB7XW2.js";import{a as Ll,b as pg,c as hg,d as mg,e as dg,f as xg,g as ug,h as vg,i as yg,j as gg,k as wg,l as bg,m as kg,n as qh,p as Ah,q as Nl,r as Tl,u as zg}from"./chunk-SUQD3V4Y.js";import{F as tg,G as og,H as z6,I as ng,J as sg,K as ag,L as ig,P as _6,R as lg,V as fg,a as M7,f as Sl,g as kh,h as Y7,i as zh,j as X7,k as Q7,n as Z7,p as J7,z as eg}from"./chunk-B55BRB7A.js";import{a as Bs,b as uc,c as _h,e as cg,f as Mh,h as rg}from"./chunk-VKGYSRG6.js";import{a as qe,b as io,c as g7,d as w6,e as w7}from"./chunk-ACOZCF3A.js";import{a as b7,b as k7,e as ql,h as q7,i as A7,j as S7}from"./chunk-NUSC2J6X.js";import"./chunk-5IDW2WSM.js";import{a as Al,d as q3,e as L7,f as N7,g as T7,h as O7,i as $7,j as gh}from"./chunk-B2LZOGYZ.js";import{a as A3,b as U7,c as W7,d as V7}from"./chunk-PJHD3TB6.js";import{a as I7,b as F7,c as R7,d as C7,e as wh,f as ds,g as j2,i as bh,j as Y2,k as k6,l as B7,m as D7,n as E7,o as W0,p as To,q as X2,r as Q2,s as G7,t as H7,u as S3,v as K7,w as j7}from"./chunk-2T4DGRHC.js";import{a as P7}from"./chunk-3U6JVE7L.js";import{a as b0,b as un,c as b6,d as U0}from"./chunk-HLGINFE5.js";import{a as z7,d as _7}from"./chunk-B3OIH7K6.js";import{a as Sh}from"./chunk-VHNXHMGN.js";import"./chunk-KJ373GZL.js";import{Ba as d7,C as r7,Cb as y7,Da as Ot,E as l7,Ha as de,Ia as zt,J as f7,Ja as vt,Ma as uh,Ra as x7,Ua as u7,Ya as v7,ba as _a,cb as vh,e as lh,fa as y6,fb as yh,g as go,j as i7,ja as g6,ka as p7,l as fh,p as ph,pa as mh,r as hh,sa as h7,ta as S0,tb as b1,ua as ms,ub as k1,va as m7,xa as on,ya as dh,z as c7,za as xh}from"./chunk-ZGNZQBAB.js";import"./chunk-WOT6VMZA.js";var jt={x:[-4.634,12.2/104],z:[-7.432,7.826/67],top:1.262},Ol={z:[[-7.065,.265],[-6.417,.287],[-5.797,.237]],x:[[-4.275,.245]],rows:[[.692,1.392],[1.486,2.442]]},mL=[{x:.98},{x:3.02},{z:-3.08}],$n={foot:.1,skirt:.172,nose:.452,wide:.118},lt=t=>t.toFixed(4),Mg=Sl+`
+import{b as _g}from"./chunk-QGYB7XW2.js";import{a as Ll,b as pg,c as hg,d as mg,e as dg,f as xg,g as ug,h as vg,i as yg,j as gg,k as wg,l as bg,m as kg,n as qh,p as Ah,q as Nl,r as Tl,u as zg}from"./chunk-SUQD3V4Y.js";import{F as tg,G as og,H as z6,I as ng,J as sg,K as ag,L as ig,P as _6,R as lg,V as fg,a as M7,f as Sl,g as kh,h as Y7,i as zh,j as X7,k as Q7,n as Z7,p as J7,z as eg}from"./chunk-B55BRB7A.js";import{a as Bs,b as uc,c as _h,e as cg,f as Mh,h as rg}from"./chunk-VKGYSRG6.js";import{a as qe,b as io,c as g7,d as w6,e as w7}from"./chunk-ACOZCF3A.js";import{a as b7,b as k7,e as ql,h as q7,i as A7,j as S7}from"./chunk-3XGIEMIQ.js";import"./chunk-5IDW2WSM.js";import{a as Al,d as q3,e as L7,f as N7,g as T7,h as O7,i as $7,j as gh}from"./chunk-B2LZOGYZ.js";import{a as A3,b as U7,c as W7,d as V7}from"./chunk-PJHD3TB6.js";import{a as I7,b as F7,c as R7,d as C7,e as wh,f as ds,g as j2,i as bh,j as Y2,k as k6,l as B7,m as D7,n as E7,o as W0,p as To,q as X2,r as Q2,s as G7,t as H7,u as S3,v as K7,w as j7}from"./chunk-2T4DGRHC.js";import{a as P7}from"./chunk-3U6JVE7L.js";import{a as b0,b as un,c as b6,d as U0}from"./chunk-HLGINFE5.js";import{a as z7,d as _7}from"./chunk-B3OIH7K6.js";import{a as Sh}from"./chunk-VHNXHMGN.js";import"./chunk-KJ373GZL.js";import{Ba as d7,C as r7,Cb as y7,Da as Ot,E as l7,Ha as de,Ia as zt,J as f7,Ja as vt,Ma as uh,Ra as x7,Ua as u7,Ya as v7,ba as _a,cb as vh,e as lh,fa as y6,fb as yh,g as go,j as i7,ja as g6,ka as p7,l as fh,p as ph,pa as mh,r as hh,sa as h7,ta as S0,tb as b1,ua as ms,ub as k1,va as m7,xa as on,ya as dh,z as c7,za as xh}from"./chunk-ZGNZQBAB.js";import"./chunk-WOT6VMZA.js";var jt={x:[-4.634,12.2/104],z:[-7.432,7.826/67],top:1.262},Ol={z:[[-7.065,.265],[-6.417,.287],[-5.797,.237]],x:[[-4.275,.245]],rows:[[.692,1.392],[1.486,2.442]]},mL=[{x:.98},{x:3.02},{z:-3.08}],$n={foot:.1,skirt:.172,nose:.452,wide:.118},lt=t=>t.toFixed(4),Mg=Sl+`
 
 vec3 sawnBoard(vec2 q, float id, float foot) {
   float a = bnHash(vec2(id, 3.1)), b = bnHash(vec2(id, 17.7)), c = bnHash(vec2(id, 41.3)), y = q.y + id * 3.7;
@@ -348,6 +348,20 @@ float handSun(vec3 p,vec3 n){
 float handPool(vec3 p,vec3 n){ float up=p.y-.52; if(p.x>.98||p.x<-1.75||up<-.02||up>.62||p.z>-1.6||p.z<-6.) return 0.; float face=clamp(dot(n,vec3(.70,.70,.04))*1.5,0.,1.)*mix(1.,smoothstep(.60,.30,up)*smoothstep(-1.50,-1.05,p.x),step(.03,up)); vec2 q=p.xz-up*vec2(1.10,.42)-vec2(.98,-2.86), d=vec2(dot(q,vec2(-.832,-.555)),dot(q,vec2(.555,-.832)));
   return face*(1.-uHandDown.x)*smoothstep(.86,.62,abs(d.y+.03*sin(d.x*5.)))*smoothstep(3.75,3.40,d.x); }
 
+
+bool onScreen(vec3 p,vec3 n){ return n.x>.5&&p.x>-3.1&&p.x<-2.98&&p.z<-5.30&&p.y>.50&&p.y<2.56; }
+vec3 screenWash(vec3 p){
+  float torn=.060*sin(p.z*3.1+1.2*sin(p.y*2.3))+.012*sin(p.y*17.+p.z*11.), k=smoothstep(-5.35,-7.20,p.z);
+  float warm=smoothstep(-.11,.11,p.y-1.62-1.35*(p.z+6.45)+1.2*torn), cool=smoothstep(-.12,.12,1.30-p.y+.80*(p.z+6.05)+torn);
+  vec2 r=(p.zy-vec2(-5.56,.74))/vec2(.15,.13); float rub=smoothstep(.62,.40,dot(r,r)+3.*torn);
+  return mix(.80,1.17,k)*mix(vec3(1.),vec3(1.100,1.045,.930),warm)*mix(vec3(1.),vec3(.850,.915,1.010),cool*(1.-warm))*mix(vec3(1.),vec3(1.420,1.240,1.060),rub); }
+
+vec3 screenEdges(vec3 p,float px){
+  vec3 a=p.z-vec3(-7.330,-6.704,-6.034), b=vec3(-6.800,-6.130,-5.560)-p.z; vec3 in_=step(vec3(0.),a)*step(vec3(0.),b); if(in_.x+in_.y+in_.z<.5) return vec3(1.);
+  vec2 v=p.y<1.44?vec2(p.y-.667,1.392-p.y):vec2(p.y-1.486,2.442-p.y); float w=max(px,.001);
+  float dark=smoothstep(.034,.0,max(min(dot(in_,a),v.y),0.)), lit=1.-smoothstep(.006,.008+1.5*w,max(min(dot(in_,b),v.x),0.));
+  return mix(vec3(1.),vec3(.60,.62,.68),dark)*(1.+vec3(.34,.27,.14)*lit*min(1.,.010/w)); }
+
 float handLamp(vec3 p,vec3 n){
   if(uHandDown.y<.02) return 0.; vec3 to=${Gl(eN)}-p; float d=length(to); if(d>${ro(g9)}) return 0.; to/=d;
   float l=smoothstep(-.10,.55,dot(n,to))*(1.-d/${ro(g9)}); l*=l/(.30+.55*d); if(l<.002) return 0.;
@@ -360,12 +374,13 @@ float handLamp(vec3 p,vec3 n){
 float handWalked(vec2 p,float torn){ float d=9.; for(int i=0;i<${w9.length};i++){ vec2 a=WALKED[i].xy, ab=WALKED[i].zw-a; d=min(d,length(p-a-ab*clamp(dot(p-a,ab)/dot(ab,ab),0.,1.))); } return smoothstep(.46,.20,d+.20*torn); }
 
 
-vec3 handLime(vec2 p,float px){
+
+vec3 handLime(vec2 p,float px,float big){
   float swing=sin(1.3*p.x+.9*p.y), bend=.13*swing; vec4 t=handRead(vec2(p.x,p.y+bend)/1.9+.21,.7*px/1.9); float hair=t.a-.5, fine=1.-smoothstep(.0016,.0070,px), kk=px/.0562; vec3 d=t.rgb+.12*hair*fine;
   float f=.5+.24*sin(1.7*p.x+.6*p.y+1.3*swing)+.20*sin(-1.0*p.x+1.9*p.y+1.5*swing+1.)+.10*(t.r-.5);
   vec3 o=mix(vec3(.945,.946,.950),vec3(1.006,1.,.988),smoothstep(.22,.42,f)); o=mix(o,vec3(1.084,1.050,.950),smoothstep(.60,.78,f));
 
-  float up=p.y+.34*(f-.5)+.16*(t.b-.5); o*=mix(vec3(1.030,1.010,.965),vec3(1.012,1.004,.990),smoothstep(1.4,2.5,up))*mix(vec3(1.),vec3(.955,.978,1.012),smoothstep(3.5,4.7,up));
+  float up=p.y+.34*(f-.5)+.16*(t.b-.5); o*=mix(vec3(1.030,1.010,.965),vec3(1.012,1.004,.990),smoothstep(1.4,2.5,up))*mix(vec3(1.),vec3(.955,.978,1.012),smoothstep(3.5,4.7,up)); o=mix(o,vec3(1.),big);
   o*=mix(vec3(.964,.956,.950),vec3(1.034,1.036,1.034),handCoat(d.r,kk,.52))*mix(vec3(1.),vec3(.945,.952,.978),handCoat(d.g,kk,.34))*mix(vec3(1.),vec3(1.058,1.050,1.022),handCoat(d.b,kk,.22));
   vec3 lip=smoothstep(vec3(.050),vec3(0.),abs(d-.530))-.9*smoothstep(vec3(.045),vec3(0.),abs(d-.470)); o*=1.+(dot(lip,vec3(.020,.018,.024))+.040*hair)*fine;
   return o; }
@@ -390,14 +405,15 @@ vec3 handMade(vec3 o,vec3 p,vec3 n){ if(n.z>.35&&p.z>-4.62&&p.z<-4.10&&p.x<-.90&
 vec3 handForm(vec3 o,vec3 p,vec3 n,float px){
   o*=mix(vec3(.985,.978,.985),vec3(1.090,1.058,.995),handTurn(p,n))*mix(vec3(1.),vec3(2.10,1.80,1.25),handSun(p,n))*(1.+vec3(1.10,.95,.55)*handPool(p,n))*(1.+vec3(2.30,1.40,.45)*handLamp(p,n));
   return o; }
-`,b9=t=>`max(max(length(dFdx(${t})),length(dFdy(${t}))),.00002)`,El="#include <opaque_fragment>",tN={larder:`  if(hP.x>7.) outgoingLight*=deepOver(DEEP_WOOD_LIT,deepCase(hP,hN));
+`,b9=t=>`max(max(length(dFdx(${t})),length(dFdy(${t}))),.00002)`,El="#include <opaque_fragment>",tN={screen:`  if(onScreen(hP,hN)) outgoingLight*=screenWash(hP);
+`,larder:`  if(hP.x>7.) outgoingLight*=deepOver(DEEP_WOOD_LIT,deepCase(hP,hN));
 `,seat:`  outgoingLight*=deepOver(DEEP_SEAT,deepSeat(hP,hN));
 `,stairs:`  if(inFlight(hP)){ float hUp=flightUp(hP); outgoingLight*=(hUp>0.&&hN.y<.5?vec3(.74,.86,1.28):vec3(1.05,1.08,1.18))*deepOver(DEEP_STAIR,deepFlight(hP,hN,hUp,hPx));
     if(hUp>0.&&(hN.x>.5||hN.y>.8)){ vec2 hB=hN.y>.8?vec2(hP.x,hP.z*2.+hUp):vec2(hP.z+1.0323*hP.y,hP.y-1.0323*hP.z)/1.4373;
       float hK=hPx/.0178; vec4 hT=handRead(hB*vec2(1./2.4,1./.60),hPx); outgoingLight*=mix(vec3(.90,.875,.875),vec3(1.07,1.06,1.02),handCoat(hT.r,hK,.52))*mix(vec3(1.),vec3(1.16,1.13,1.06),handCoat(hT.b,hK,.22)); }
 
     if(hN.y>.9&&hP.y>.60&&hP.y<2.79){ float hI=floor((hP.y-${ro(et.foot)})/${ro(et.rise)}+.5), hD=hP.z-(${ro(et.nose)}+${ro(et.go)}*(hI-1.)); outgoingLight*=1.+vec3(.78,.70,.52)*smoothstep(.135,.015,hD)*smoothstep(.40,.14,abs(hP.x-${ro((et.x[0]+et.x[1])/2)})); } }
-`},z9=t=>t==="chests"?["larder","stairs"]:/^x_wood(_pine|_dark)?_v$/.test(t)?["stairs"]:/^x_(cloth|linen)$/.test(t)?["seat"]:[];function oN(t,e,o=""){if(e==="made"){if(!t.fragmentShader.includes("varying vec3 vHandAt, vHandN, vHandEye"))return;t.fragmentShader=D6+t.fragmentShader.replace(El,`{ vec3 hN=normalize(vHandN+vec3(0.,.0001,0.)), hF=cross(dFdx(vHandAt),dFdy(vHandAt)); if(dot(hF,vHandAt-vHandEye)>0.) hF=-hF; if(dot(hN,hF)<0.) hN=-hN; outgoingLight=handMade(outgoingLight,vHandAt,hN); }
+`},z9=t=>t==="chests"?["larder","stairs","screen"]:/^x_wood(_pine|_dark)?_v$/.test(t)?["stairs"]:/^x_(cloth|linen)$/.test(t)?["seat"]:[];function oN(t,e,o=""){if(e==="made"){if(!t.fragmentShader.includes("varying vec3 vHandAt, vHandN, vHandEye"))return;t.fragmentShader=D6+t.fragmentShader.replace(El,`{ vec3 hN=normalize(vHandN+vec3(0.,.0001,0.)), hF=cross(dFdx(vHandAt),dFdy(vHandAt)); if(dot(hF,vHandAt-vHandEye)>0.) hF=-hF; if(dot(hN,hF)<0.) hN=-hN; outgoingLight=handMade(outgoingLight,vHandAt,hN); }
 ${El}`);return}if(e==="form"){t.vertexShader=`uniform mat4 uHandInv; varying vec3 vFormAt, vFormN;
 `+t.vertexShader.replace("#include <project_vertex>",`#include <project_vertex>
  vFormAt=(uHandInv*modelMatrix*vec4(transformed,1.)).xyz; vFormN=(uHandInv*modelMatrix*vec4(normal,0.)).xyz;`),t.fragmentShader=`varying vec3 vFormAt, vFormN;
@@ -410,7 +426,7 @@ ${El}`);return}let n=e==="lime"?"limePoint":"roomPoint",s={pine:1,wood:1,dark:1}
         float hBig=smoothstep(1.30,.80,hAt.x)*smoothstep(3.10,2.80,hAt.y);
         if(hA.y<.4&&hBig>0.){ float hL=dot(outgoingLight,vec3(.3,.6,.1)); outgoingLight/=1.+hBig*mix(LIME_HELD,LIME_HELD_NIGHT,uHandDown.y)*max(hL-LIME_FROM,0.); }
         if(hA.y<.4&&(hA.x>hA.z?min(abs(hAt.x-${ro(To.west)}),abs(hAt.x-${ro(To.east)})):min(abs(hAt.z-${ro(To.back)}),abs(hAt.z-${ro(To.front)})))<.05){ outgoingLight*=1.-vec3(.085,.105,.140)*handRubbed(hAt);
-          if(hBig<1.) outgoingLight*=mix(handLime(hA.x>hA.z?vec2(hAt.z+20.,hAt.y):hAt.xy,hPx)*deepOver(DEEP_LIME_LIT,deepWall(hAt,hA.x>hA.z)),vec3(1.),hBig); }`:""}
+          outgoingLight*=handLime(hA.x>hA.z?vec2(hAt.z+20.,hAt.y):hAt.xy,hPx,hBig); if(hBig<1.) outgoingLight*=mix(deepOver(DEEP_LIME_LIT,deepWall(hAt,hA.x>hA.z)),vec3(1.),hBig); }`:""}
         ${s?`if(hAt.x>.98||hAt.y>2.79||hAt.x<-2.85&&hAt.z<-5.15){
 bool hGreen=hAt.x<-2.98&&hAt.z<-5.3&&hA.y<.5; float hId=handOwn, hWorn=0.; if(hN.y>.9&&hAt.y<.60) hWorn=handWalked(hAt.xz,sin(hAt.x*9.+2.*sin(hAt.z*7.))*.5);
         ${e==="pine"?`if(hA.y<.5) hId=hA.x>hA.z?floor((hAt.z-${ro(jt.z[0])})/${jt.z[1].toFixed(6)})+60.:floor((hAt.x-${ro(jt.x[0])})/${jt.x[1].toFixed(6)});`:""}
@@ -419,6 +435,7 @@ bool hGreen=hAt.x<-2.98&&hAt.z<-5.3&&hA.y<.5; float hId=handOwn, hWorn=0.; if(hN
           float hDark=max(deepWall(hAt,hSide),hAt.y>1.13?.9*deepUnder(max(1.250-hAt.y,0.),.038,0.):0.); outgoingLight*=deepOver(DEEP_WOOD_LIT,max(hDark,deepJoint(hEdge,floor(hAlong+.5),hPx))); }`:""}
         ${s?"}":""} ${e==="pine"?`else if(hA.y<.5&&hAt.y<1.30){ bool hSide=hA.x>hA.z; float hAlong=hSide?(hAt.z-${ro(jt.z[0])})/${jt.z[1].toFixed(6)}:(hAt.x-${ro(jt.x[0])})/${jt.x[1].toFixed(6)}, hEdge=min(fract(hAlong),1.-fract(hAlong))*(hSide?${jt.z[1].toFixed(6)}:${jt.x[1].toFixed(6)});
           outgoingLight*=deepOver(DEEP_WOOD_LIT,deepJoint(hEdge,floor(hAlong+.5),hPx)); }`:""}
+        ${e==="pine"?"if(onScreen(hAt,hN)) outgoingLight*=screenWash(hAt)*screenEdges(hAt,hPx);":""}
         outgoingLight*=mix(vec3(1.),${s?"vec3(2.30,1.95,1.30)":"vec3(1.60,1.42,1.08)"},handSun(hAt,hN))${e==="lime"?"":`*(1.+${s?"vec3(3.30,3.00,1.55)":"vec3(.52,.47,.30)"}*handPool(hAt,hN))`}*(1.+vec3(2.30,1.40,.45)*handLamp(hAt,hN)); }
       ${El}`)}Zh.write=oN;function W3(t,e,o=null){let n=t.onBeforeCompile,s=t.customProgramCacheKey.bind(t);return t.userData.hand=e,e==="form"&&(t.userData.finish=(t.userData.finish||"plain")+"-hand"),t.onBeforeCompile=(a,l)=>{n.call(t,a,l),Object.assign(a.uniforms,{uHandTile:Zh.tile,uHandDown:Zh.down}),o&&(a.uniforms.uHandInv=o),Zh.write(a,e,t.name)},t.customProgramCacheKey=()=>s()+"-hand"+(e==="form"?z9(t.name).join(""):""),t}var nN=`
 float qHash(vec2 p) { p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
