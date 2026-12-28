@@ -1,0 +1,179 @@
+var y=e=>Math.min(1,Math.max(0,e));function s(e){let o=y(e);return o*o*(3-2*o)}function C(e,o,t,a,_=.02){let h=t-_;if(!e||h<-.05||h>.055)return t;let x=(o-e.x0)/e.cw-.5,d=(a-e.z0)/e.ch-.5,m=Math.floor(x),f=Math.floor(d),v=e.N;if(m<2||m>=v-3||f<2||f>=v-3)return t;let r=x-m,n=d-f,u=0;for(let i=0,c=m-2+v*(f-2);i<6;i++,c+=v){let w=i===0?1-n:i===1?4-3*n:i===2?6-2*n:i===3?4+2*n:i===4?1+3*n:n,p=e.h;u+=w*((1-r)*p[c]+(4-3*r)*p[c+1]+(6-2*r)*p[c+2]+(4+2*r)*p[c+3]+(1+3*r)*p[c+4]+r*p[c+5])}let b=u/256-t;return t+Math.max(-.011,Math.min(.011,b))*s((.054-h)/.035)*s((h+.05)/.031)*s((.036-Math.abs(b))/.02)}function P(e,o){let t=Math.sqrt(Math.min((e-10.75)**2+(o-15.08)**2,(e+8.9)**2+(o+18.1)**2)),a=.57*Math.sin(.63*e+.42*o)+.43*Math.sin(1.37*o-.89*e+1.6);return 1-s((t-1.16)/1.81)*(1-.68*s((a-.22)/.69))}function q(e,o){let t=s((o-13.55)/1.67),a=10.6-.29*s((o-11.45)/2.75)+.06*t;return Math.abs(e-a)-(.27+.13*t)}function S(e,o){return Math.max(11.85-o,o-15.66,q(e,o))}function k(e,o){let t=e<10.45?1.7:4.4,a=s((o-12.2)/.9);return q(e,o)+a*(.085*Math.sin(2.7*o+t)+.045*Math.sin(6.1*o+2.3*t))-.4*s((o-14.05)/1.05)}function H(e,o){return s((o-11.65)/1.3)*s((15.7-o)/.45)*(1-s(k(e,o)/.31))}function T(e){return .02+.0027*Math.sin(.89*e)+.00125*Math.sin(1.53*e+.52)+55e-5*Math.sin(.49*e+2.2)}var l={centre:[-7.8418,-19.7945],axis:[.537,-.84358],end:[2.516,.335],middle:.576,mooring:[2.54,.562]},N=`
+const vec2 pierCentre=vec2(${l.centre}), pierAxis=vec2(${l.axis});
+vec2 pierFrame(vec2 p){
+  return vec2(dot(pierAxis,p),dot(vec2(-pierAxis.y,pierAxis.x),p));
+}
+vec2 pierFoot(vec2 q){
+  float pair=step(1.26,abs(q.x));
+  return vec2(abs(q.x)-${l.end[0]}*pair,abs(q.y)-mix(${l.middle},${l.end[1]},pair));
+}
+float mooringFoot(vec2 q){
+  return length((q-vec2(${l.mooring}))*.76);
+}
+`,M=N+`
+float pierContact(vec2 p){
+  vec2 d=p-pierCentre;
+  if(dot(d,d)>10.24)return 0.;
+  vec2 q=pierFrame(d),foot=pierFoot(q);
+  foot.x*=mix(1.,.64,step(1.26,abs(q.x)));
+  float nearPost=1.-smoothstep(.087,.239,min(length(foot),mooringFoot(q)));
+  float covered=1.-smoothstep(.024,.46,length(max(abs(q)-vec2(2.42,.31),0.)));
+  vec2 eye=cameraPosition.xz-pierCentre;
+  return min(1.,.39*covered+.76*nearPost)*(1.-smoothstep(64.,676.,dot(eye,eye)));
+}
+
+float pierHollow(vec2 p){
+  vec2 d=p-pierCentre,eye=cameraPosition.xz-pierCentre;
+  if(dot(d,d)>10.24||dot(eye,eye)>72.)return 0.;
+  vec2 q=pierFrame(d),foot=pierFoot(q);
+  foot.x*=mix(1.,.64,step(1.26,abs(q.x)));
+  float off=min(length(foot),mooringFoot(q)),wide=.205+.045*sin(q.x*23.+q.y*17.);
+  return (.62*(1.-smoothstep(.080,wide,off))+.38*(1.-smoothstep(.086,.118,off)))*(1.-smoothstep(20.,72.,dot(eye,eye)));
+}
+`,g=`float sandCove(vec2 q){
+  float radius=min(length(q-vec2(10.75,15.08)),length(q+vec2(8.9,18.1)));
+  float bare=.57*sin(.63*q.x+.42*q.y)+.43*sin(1.37*q.y-.89*q.x+1.6);
+  return 1.-smoothstep(1.16,2.97,radius)*(1.-.68*smoothstep(.22,.91,bare));
+}
+`,B=`${g}float turfRim(vec2 q,float y,float some){
+  float h=y-.02; if(h>.115)return 1.;
+  float d=max(0.,(.5-groundMask(coastPoint(q)).a)*16.); if(d>1.64&&h>.025)return 1.;
+  float inset=mix(d,max(h*24.,0.),.36), lip=smoothstep(-.27,.27,inset-.10-.43*sandCove(q))*smoothstep(.10,.66,inset)+.26*(gpNoise(q*2.6+9.)-.5)+.12*(gpNoise(q*7.)-.5);
+  return smoothstep(.46,.60,lip+.10*(some-.5));
+}
+`,F=`
+${M}
+uniform float uSea, uBankTime;
+${g}
+float shoreHash(vec2 p){ vec3 q=fract(p.xyx*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+
+
+vec3 laidSand(vec2 q,float way,float in_,float px){
+  vec2 pull=vec2(way*.62+.55*gpNoise(q*.8),in_*4.6+.60*gpNoise(q*1.3+3.)); float w=clamp(3.2*px,.004,.30), hair=gpNoise(vec2(way*6.1,in_*61.)+pull)-.5, fine=1.-smoothstep(.002,.009,px);
+  float a=.72*gpNoise(pull)+.28*gpNoise(vec2(way*3.3,in_*13.)+5.)+.05*hair*fine, b=.66*gpNoise(pull*vec2(1.6,2.2)+9.)+.34*gpNoise(vec2(way*5.7,in_*19.)+31.)+.10*hair*fine, r=gpNoise(pull*vec2(.8,1.3)+23.)+.06*hair*fine;
+  vec3 c=mix(vec3(.655,.446,.232),vec3(.728,.512,.262),smoothstep(.5-w,.5+w,a)); c=mix(c,vec3(.700,.462,.292),.62*smoothstep(.57-w,.57+w,r)); c=mix(c,vec3(.812,.610,.352),.72*smoothstep(.61-w,.61+w,b));
+
+  float bend=1.-smoothstep(.0016,.0042,px); if(bend>.01) for(int k=0;k<3;k++){ float f=float(k),lane=in_*mix(13.,29.,f*.5)+.8*gpNoise(q*1.7+f*9.)+f*.37,row=floor(lane),at=way*mix(1.9,3.7,f*.5)+shoreHash(vec2(row,f))*17.+.3*gpNoise(q*5.+f),cell=floor(at),has=shoreHash(vec2(cell+f*7.,row)); if(has<.46)continue;
+    float u=abs(fract(at)-.5)*2./(.45+.5*fract(has*7.)),body=.23*max(0.,1.-u*u)*(.6+.8*gpNoise(vec2(at*9.,row))),off=abs(fract(lane)-.5+.24*(gpNoise(vec2(at*2.3,row+f))-.5)),k_=.9*px*mix(13.,29.,f*.5)+.012; float on_=smoothstep(-k_,k_,body-off)*step(.004,body);
+    vec3 pull_=has<.64?c*vec3(.86,.83,.82):has<.82?c*vec3(1.02,.93,.93):c*vec3(1.12,1.13,1.10); c=mix(c,pull_,.85*bend*on_); }
+  return c*(1.+.09*hair*fine);
+}
+
+vec4 beachStones(vec2 q,float px){
+  vec4 o=vec4(0.); float few=smoothstep(.47,.62,gpNoise(q*.83+41.)); if(px>.009||few<.02)return o; vec2 g=q/.115,c0=floor(g); float k=max(.0005,.6*px);
+  for(int j=0;j<=1;j++)for(int i=0;i<=1;i++){ vec2 c=c0+vec2(float(i),float(j))-step(fract(g),vec2(.5)), h=vec2(shoreHash(c+3.1),shoreHash(c+17.7)); float has=shoreHash(c+29.3); if(has>.26*few)continue;
+    float turn=6.283*shoreHash(c+57.1),size=mix(.006,.021,h.x*h.y+.25*h.x),co=cos(turn),si=sin(turn); vec2 d=q-(c+.5+.5*(h-.5))*.115; vec2 e=vec2(co*d.x+si*d.y,co*d.y-si*d.x)*vec2(.78,1.15);
+    vec2 s=d+vec2(.866,.5)*size*.55; vec2 f=vec2(co*s.x+si*s.y,co*s.y-si*s.x)*vec2(.78,1.15); float round_=size*(1.+.13*sin(2.*atan(e.y,e.x)+turn)+.07*sin(3.*atan(e.y,e.x)+5.*turn));
+    float body=1.-smoothstep(round_-k,round_+k,length(e)),cast_=1.-smoothstep(size-k,size+k,length(f)),lit=smoothstep(-k,k,dot(d,vec2(.866,.5))+size*.50+.10*size*sin(turn+9.*d.x/size));
+    vec3 tone=mix(vec3(.700,.660,.610),vec3(.800,.700,.590),h.y)*mix(vec3(.76,.73,.80),vec3(1.08),lit); float shell=step(.62,fract(has*91.7))*step(.0085,size); if(shell>.5){ float rib=abs(fract(atan(e.y,e.x+size*.8)*5.)-.5); tone=mix(vec3(.930,.850,.740),vec3(.890,.700,.610),h.y)*mix(vec3(.86,.83,.88),vec3(1.05),lit)*(1.-.22*smoothstep(.16,.30,rib)*(1.-smoothstep(.0008,.0022,px))); } if(cast_*(1.-body)>o.a)o=vec4(vec3(.330,.215,.150),cast_*.62*(1.-body)); o=mix(o,vec4(tone,1.),body); }
+  return o*(1.-smoothstep(.0045,.009,px));
+}
+vec3 paintBank(vec3 c,vec3 p,float px){
+  float h=p.y-.02;
+  if(h>.115||h<-.10)return c;
+  vec2 q=p.xz;
+  float d=max(0.,(.5-groundMask(coastPoint(q)).a)*16.);
+  if(d>1.64 && h>.025)return c;
+  vec2 warp=vec2(q.x+.37*q.y,q.y-.26*q.x);
+  vec4 pool=texture2D(uGardenBrush,warp*vec2(.28,.4));
+  vec4 pebble=texture2D(uGardenBrush,warp.yx*vec2(.69,.94)+pool.g*.13);
+  float grit=.388+.45*(pebble.r-.5);
+  float silt=smoothstep(.23,.76,.55*pool.r+.25*grit+.2*pebble.g);
+  float erosion=.58*(pool.g-.5)+.266*(pebble.r-.5)+.24*(grit-.5);
+  float inset=mix(d,max(h*24.,0.),.36);
+  float cove=sandCove(q);
+  float dry=smoothstep(.04,.51,inset+erosion);
+  float reach=.10+.43*cove;
+  float grass=smoothstep(-.27,.27,inset-reach+.69*erosion+.26*(pool.r-.5));
+  float light=1.+.25*(pool.g-.5)+.18*(grit-.5)+.21*(pebble.g-.5);
+  vec3 wet=mix(vec3(.102,.099,.062),vec3(.28,.248,.115),silt);
+  vec3 sand=mix(vec3(.41,.299,.147),vec3(.626,.485,.243),silt);
+  vec3 moss=mix(vec3(.067,.129,.058),vec3(.275,.319,.085),silt);
+  vec3 clay=mix(wet,sand,dry*(.30+.70*cove));
+  vec3 bank=mix(clay,moss,grass)*light+vec3(.155,.139,.062)*(pebble.b+.34*pebble.a);
+  vec3 turf=mix(c*vec3(.68,.81,.76),c,smoothstep(.03,.085,h));
+  vec3 shore=mix(bank,turf,grass*smoothstep(.14,.70,inset));
+
+
+  vec3 beach=c; float calm=(1.-smoothstep(.022,.075,px))*mix(.62,.94,cove);
+
+  float stand=1.-smoothstep(9.,20.,distance(cameraPosition.xz,q)), rise=p.y-uSea, round_=atan(q.y+1.,q.x-10.)*25.; calm=mix(calm,.97,stand*step(.01,calm));
+  if(calm>.01){
+    float line=max(.022,px*2.2), skin=dirtSkin(q+.10*vec2(gpNoise(q*4.3),gpNoise(q*4.3+17.)))+.09*(pebble.r-.5);
+    beach=mix(vec3(.590,.390,.196),vec3(.770,.540,.276),smoothstep(.50-line,.50+line,skin))*(.93+.14*pool.r);
+    beach=mix(mix(vec3(.262,.214,.106),vec3(.352,.284,.140),smoothstep(.46-line,.46+line,skin)),beach,max(smoothstep(.10,.62,cove),.62*stand));
+    float tide=.21+.10*(gpNoise(q*1.9)-.5)+.05*(pool.g-.5), damp_=1.-smoothstep(tide-.05-px,tide+.05+px,inset);
+    damp_*=1.-stand; beach*=mix(vec3(1.),vec3(.64,.65,.66),damp_);
+    if(stand>.0){ vec4 lies=beachStones(q,px); lies.a*=smoothstep(.003,.007,rise); beach=mix(beach,mix(laidSand(q,round_,inset,px),lies.rgb,lies.a),stand); }
+
+    float lip=smoothstep(-.27,.27,inset-reach+.16*(pool.r-.5))*smoothstep(.10,.66,inset)+.26*(gpNoise(q*2.6+9.)-.5)+.12*(gpNoise(q*7.)-.5)+.045*(pebble.g-.5);
+
+    if(stand>.0&&q.y>11.65&&q.y<15.7&&q.x>9.&&q.x<12.)lip-=stand*(1.-smoothstep(.75,1.45,d))*1.1*smoothstep(.02,.22,dot(footTraffic(q),vec2(.84,.16)));
+    float bare=lip;
+
+    if(stand>.0&&lip>.14&&lip<.86)lip-=stand*(.25*max(sodLay(vec2(.81*q.x-.59*q.y,.59*q.x+.81*q.y)/.038+5.7,.05+px/.038),.8*sodLay(vec2(.45*q.x+.89*q.y,-.89*q.x+.45*q.y)/.029+2.9,.05+px/.029))-.11);
+    float lw=mix(2.*line,max(.010,2.2*px),stand), sward=smoothstep(.50-lw,.50+lw,lip), under=smoothstep(.22,.50,mix(bare,lip,.25))*(1.-sward);
+
+    float reach_=.36-.16*gpNoise(q*1.7+3.)+.05*(gpNoise(q*11.)-.5); under=mix(under,smoothstep(reach_-lw,reach_+lw,mix(bare,lip,.10))*(1.-sward)*1.15,stand);
+
+    float kept=mix(1.,smoothstep(.36,.54,gpNoise(q*.62+51.)+.16*(gpNoise(q*3.7)-.5)),stand); under*=mix(1.,.16+.84*kept,stand);
+    beach*=1.-mix(vec3(.30,.27,.30),vec3(.40,.44,.38),stand)*under*(1.-.6*damp_);
+    if(stand>.0&&sward<.99&&bare>.06){
+
+      float crumb=.5*gpNoise(q*9.)+.5*gpNoise(q*23.+3.), high=kept*smoothstep(.36,.68,gpNoise(q*.95+13.))*(1.-smoothstep(.05,.22,dot(footTraffic(q),vec2(.5)))), face=high*smoothstep(-.012-2.*px,.012+2.*px,bare-mix(.46,.27,high)+.22*(crumb-.5));
+      float hang=gpNoise(vec2(round_*13.+2.4*gpNoise(q*3.1),bare*5.)), root=(1.-smoothstep(.012,.050+1.2*px,abs(hang-.5)))*smoothstep(.15,.24,bare)*step(.42,gpNoise(q*1.7+21.));
+      vec3 earth=mix(vec3(.200,.142,.078),vec3(.330,.232,.128),smoothstep(.49-3.*px,.51+3.*px,crumb))*(1.-.40*smoothstep(.40-lw,.40+lw,bare));
+      beach=mix(beach,earth,stand*.90*face); beach=mix(beach,mix(vec3(.330,.225,.130),vec3(.120,.075,.045),step(.55,gpNoise(q*5.+2.))),stand*.62*root*high); }
+
+    beach=mix(beach,mix(vec3(.105,.120,.040),vec3(.205,.165,.075),smoothstep(.45,.36,bare)),stand*.92*smoothstep(.390-lw,.390+lw,bare)*(1.-sward));
+    vec3 young=mix(c*vec3(1.02,1.0,.84),c,smoothstep(.50,.86,lip));
+
+    young*=mix(vec3(1.),vec3(1.30,1.20,.92),stand*(1.-smoothstep(.575-lw,.575+lw,lip+.06*(gpNoise(q*13.)-.5)))*smoothstep(.46,.50+3.*px,gpNoise(q*1.3+27.)));
+    shore=mix(shore,mix(beach,young,sward),calm);
+  }
+  if(q.y>11.65 && q.y<15.7 && q.x>9. && q.x<12.){
+
+
+    vec2 tr=footTraffic(q);
+    float worn=smoothstep(.075,.57,dot(tr,vec2(.84,.16))+.36*tr.x*erosion);
+    vec3 damp=mix(wet,sand,.24)*light+vec3(.148,.122,.077)*pebble.b;
+    damp=mix(damp,beach,calm);
+    vec3 trail=mix(damp,c,smoothstep(-.03,.65,inset+.31*erosion*(1.-.75*calm)-.10*calm));
+    shore=mix(shore,trail,worn);
+  }
+
+  if(stand>.0&&rise<.043){ float under_=1.-smoothstep(-.007,.0005,rise), wet_=1.-smoothstep(.002,.034,rise+.016*(gpNoise(q*1.9)-.5));
+
+
+
+    float bow=abs(sin(round_*.86+1.7*gpNoise(q*.55+5.))), rk=.0003+.045*px, mark=.0125+.0075*bow+.0022*(gpNoise(q*7.)-.5), reached=1.-smoothstep(mark-rk,mark+rk,rise), before=1.-smoothstep(-rk,rk,rise-mark-.0040-.0060*abs(sin(round_*.61+2.+1.3*gpNoise(q*.4))));
+    shore*=1.-(vec3(.07,.07,.06)*wet_+vec3(.07,.08,.09)*before+vec3(.20,.23,.27)*reached)*stand*(1.-under_);
+
+    float some_=smoothstep(.50,.58,gpNoise(vec2(round_*.55,7.)))*(1.-smoothstep(.004,.010,px))*step(.05,inset)*step(inset,.36); if(some_>0.) for(int k=0;k<2;k++){ float f=float(k),at_=round_*(2.3+1.3*f)+.5*gpNoise(q*3.+f)+f*.4,has_=shoreHash(vec2(floor(at_),3.+f)),u_=abs(fract(at_)-.5)*2.; if(has_<.40)continue;
+      float hw=.0052*max(0.,1.-u_*u_*1.6)*(.45+1.1*gpNoise(vec2(round_*29.,f))),off_=abs(inset-.17-.07*has_-.075*(gpNoise(vec2(round_*5.5,has_*9.))-.5)-.022*(gpNoise(vec2(round_*21.,has_*5.))-.5)),weed=some_*step(.0004,hw)*(1.-smoothstep(hw-.5*px,hw+.9*px,off_)); shore=mix(shore,mix(vec3(.150,.135,.055),vec3(.290,.225,.090),step(.5,gpNoise(vec2(round_*17.,has_)))),.88*weed*stand); }
+    float slant=1.-abs(normalize(cameraPosition-p).y), shine=reached*(1.-smoothstep(.001,mark,rise))*(1.-under_)*stand;
+    shore=mix(shore,vec3(.350,.390,.375),shine*(.03+.50*slant*slant*slant)); shore=mix(shore,vec3(.400,.352,.222)*(.90+.20*pool.r),stand*.92*under_); }
+  c=shore*(1.-vec3(.48,.42,.34)*pierContact(q));
+  float above=(p.y-uSea)*25.;
+  float crest=sin(1.53*uBankTime+.52+.82*sin(.74*q.x-.57*q.y)+1.08*(pool.g-.5));
+  float line=.021+.034*crest+.043*(pebble.r-.5);
+  float film=1.-smoothstep(.0,.053+.50*px,abs(above-line));
+  float flakes=smoothstep(.48,.84,pool.r+.34*crest+.47*(pebble.r-.5));
+  float lap=1.-smoothstep(.0,.19,above), by=1.-smoothstep(9.,20.,distance(cameraPosition.xz,q));
+  c=mix(c,vec3(.195,.241,.197),lap*.37*(1.-.86*by));
+  c=mix(c,vec3(.81,.802,.697),(1.-by)*film*(.012+.28*flakes)/(1.+px*5.));
+
+
+  if(by>.0&&abs(above+.05)<.21){
+    float way=atan(q.y+1.,q.x-10.)*25., swell_=.5+.5*sin(.66*uBankTime-.80*way+3.*gpNoise(vec2(way*.45,3.)));
+    float press=.58*gpNoise(vec2(way*1.1+3.,uBankTime*.10))+.42*gpNoise(vec2(way*3.1,uBankTime*.14+7.));
+
+    float at_=above+.012-.040*swell_-.075*(gpNoise(q*2.6)-.5)-.030*(gpNoise(q*9.)-.5), hold=.60*press+.40*gpNoise(vec2(way*4.3+11.,uBankTime*.12));
+    float wide=.056*max(0.,hold-.445)*(.55+.45*swell_), k_=.0014+.85*px; float in_=wide-abs(at_+.4*wide*(gpNoise(vec2(way*13.,5.))-.5));
+    c=mix(c,vec3(.880,.875,.810),by*.84*smoothstep(-k_,k_,in_)*smoothstep(.0,.004+.5*px,wide));
+
+    c=mix(c,c*vec3(.90,.94,.98)+vec3(.030,.040,.040),by*smoothstep(-k_,k_,at_+.09+.05*(press-.5))*step(at_,0.)*.8);
+  }
+  return c*(1.-vec3(.56,.52,.44)*pierHollow(q));
+}
+`;export{C as a,P as b,S as c,H as d,T as e,l as f,N as g,M as h,B as i,F as j};
