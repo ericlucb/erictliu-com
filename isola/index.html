@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Isola Quieta — live world</title>
-<link rel="modulepreload" href="./dist/main.js?v=v904">
-<!--chunks--><link rel="modulepreload" href="./dist/chunk-36OXBVQX.js"><link rel="modulepreload" href="./dist/chunk-3U6JVE7L.js"><link rel="modulepreload" href="./dist/chunk-7BJK746O.js"><link rel="modulepreload" href="./dist/chunk-AAEIPFEF.js"><link rel="modulepreload" href="./dist/chunk-ACOZCF3A.js"><link rel="modulepreload" href="./dist/chunk-B3OIH7K6.js"><link rel="modulepreload" href="./dist/chunk-B55BRB7A.js"><link rel="modulepreload" href="./dist/chunk-FHRGGQZ3.js"><link rel="modulepreload" href="./dist/chunk-H5OXLETF.js"><link rel="modulepreload" href="./dist/chunk-HLGINFE5.js"><link rel="modulepreload" href="./dist/chunk-KJ373GZL.js"><link rel="modulepreload" href="./dist/chunk-O3DNUVH4.js"><link rel="modulepreload" href="./dist/chunk-OGP34RWG.js"><link rel="modulepreload" href="./dist/chunk-RCV6XGHQ.js"><link rel="modulepreload" href="./dist/chunk-TZD2RE3I.js"><link rel="modulepreload" href="./dist/chunk-VD3CSG2Y.js"><link rel="modulepreload" href="./dist/chunk-VKGYSRG6.js"><link rel="modulepreload" href="./dist/chunk-WKWEGJUZ.js"><link rel="modulepreload" href="./dist/chunk-WOT6VMZA.js"><link rel="modulepreload" href="./dist/chunk-XMMCRNMC.js"><link rel="modulepreload" href="./dist/chunk-YEN3QQKV.js"><link rel="modulepreload" href="./dist/chunk-ZGNZQBAB.js"><meta name="rooms" content="./dist/interior-BGV64RTL.js"><!--/chunks-->
+<link rel="modulepreload" href="./dist/main.js?v=v905">
+<!--chunks--><link rel="modulepreload" href="./dist/chunk-36OXBVQX.js"><link rel="modulepreload" href="./dist/chunk-3U6JVE7L.js"><link rel="modulepreload" href="./dist/chunk-4743C32Z.js"><link rel="modulepreload" href="./dist/chunk-7BJK746O.js"><link rel="modulepreload" href="./dist/chunk-AAEIPFEF.js"><link rel="modulepreload" href="./dist/chunk-ACOZCF3A.js"><link rel="modulepreload" href="./dist/chunk-B3OIH7K6.js"><link rel="modulepreload" href="./dist/chunk-B55BRB7A.js"><link rel="modulepreload" href="./dist/chunk-DQQUVEYY.js"><link rel="modulepreload" href="./dist/chunk-FHRGGQZ3.js"><link rel="modulepreload" href="./dist/chunk-HLGINFE5.js"><link rel="modulepreload" href="./dist/chunk-KJ373GZL.js"><link rel="modulepreload" href="./dist/chunk-LIFJYZ2V.js"><link rel="modulepreload" href="./dist/chunk-M6JB4PVM.js"><link rel="modulepreload" href="./dist/chunk-OGP34RWG.js"><link rel="modulepreload" href="./dist/chunk-PB6JRDBN.js"><link rel="modulepreload" href="./dist/chunk-RCV6XGHQ.js"><link rel="modulepreload" href="./dist/chunk-TI47VX2N.js"><link rel="modulepreload" href="./dist/chunk-VKGYSRG6.js"><link rel="modulepreload" href="./dist/chunk-WKWEGJUZ.js"><link rel="modulepreload" href="./dist/chunk-WOT6VMZA.js"><link rel="modulepreload" href="./dist/chunk-ZGNZQBAB.js"><meta name="rooms" content="./dist/interior-PYNYYE6J.js"><!--/chunks-->
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #5d5f7e; }
   #app { position: fixed; inset: 0; }
@@ -347,13 +347,13 @@ const q = new URLSearchParams(location.search);
 // thread this load shares, and stood still through every long step of it; the float now has its own clock
 if (q.has('embed') && window.parent !== window) window.parent.postMessage({ isola: 'v1', type: 'painting' }, location.origin);
 // the height grids leave with the program, not after it (a <link preload> did this in Chrome; WebKit fetched them twice)
-window.GRIDS_FETCH = fetch('./world-grids.bin?v=v904');
+window.GRIDS_FETCH = fetch('./world-grids.bin?v=v905');
 // Give the independent animation layers a paint before starting WebGL.
 await new Promise(resolve => {
   const fallback = setTimeout(resolve, 90);
   requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(fallback); resolve(); }));
 });
-import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v904' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
+import((q.has('src') ? './src/main.js' : './dist/main.js') + '?v=v905' + (q.get('cb') ? '&cb=' + encodeURIComponent(q.get('cb')) : ''))
   .catch((err) => {   // the program did not arrive, or stopped before its first frame: the panel and the door's error, once
     console.error(err);
     const el = document.getElementById('loading');
