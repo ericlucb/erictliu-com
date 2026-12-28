@@ -365,10 +365,11 @@ vec3 endWash(vec3 p,float px){
   float u=(p.x+3.192)/.192, w=max(px,.0008), torn=.10*sin(p.y*2.7+.8)+.045*sin(p.y*9.3+1.6*sin(p.y*4.1))+.012*sin(p.y*53.), k=smoothstep(.47-.02,.47+.05,u+torn), low=smoothstep(1.35,.60,p.y+.4*torn);
   vec3 o=mix(vec3(.60,.69,.74),vec3(1.24,1.20,1.10),k)*mix(vec3(1.),vec3(.84,.88,.94),low); vec2 e=abs(p.x-vec2(-3.128,-3.064)); float j=min(e.x,e.y), l=min(abs(p.x+3.1245),abs(p.x+3.0605));
   o*=mix(vec3(1.),vec3(.42,.43,.46),(1.-smoothstep(.0012,.0026+w,j))*min(1.,.0040/w))*(1.+vec3(.30,.27,.18)*(1.-smoothstep(.0008,.0020+w,l))*min(1.,.0030/w));
-  float edge=(-3.000-p.x)/.060, rub=1.-smoothstep(.78,.92,length(vec2(edge+.25+.10*sin(p.y*61.),(p.y-1.62)/.21+.18*sin(p.x*140.+p.y*23.)))+.16*sin(p.y*37.+p.x*60.));
-  return mix(o,vec3(2.15,1.22,.80),.80*rub); }
+  if(abs(p.y-1.60)>.19||p.x<-3.08) return o;
+  float e_=(-3.000-p.x)/.050, chip=.20*sin(p.x*390.+2.3*sin(p.y*17.))+.16*sin(p.x*870.+1.7*sin(p.y*41.)+2.)+.13*sin(p.y*33.+p.x*90.), rubAt=length(vec2(max(e_,0.),(p.y-1.60)/.115))+chip, rub=1.-smoothstep(.74,.78+w*25.,rubAt), lip=(1.-smoothstep(.78,.90+w*25.,rubAt))*(1.-rub);
+  return mix(o*(1.-.28*lip),vec3(2.90,1.76,1.20),.85*rub); }
 
-float gableDay(vec3 p){ vec2 q=vec2(p.z+2.62,p.y-3.98); q.y-=.30*q.x; q.x+=.16*q.y; vec2 d=abs(q)-vec2(.58,.40)+.016*sin(p.z*5.3+1.4*sin(p.y*6.1))+.012*sin(p.y*29.+p.z*13.); return 1.-smoothstep(-.045,.055,max(d.x,d.y)); }
+float gableDay(vec3 p,float px){ vec2 q=vec2(p.z+2.62,p.y-3.98); q.y-=.30*q.x; q.x+=.16*q.y; vec2 d=abs(q)-vec2(.58,.40)+.016*sin(p.z*5.3+1.4*sin(p.y*6.1)); vec4 t=handRead(vec2(p.z+20.,p.y)/1.9+.21,.7*px/1.9); d+=vec2(.20,.10)*(t.r-.5)+vec2(.07,.03)*(t.b-.5);      /* torn by the lime's own strokes */ return (1.-smoothstep(-.016,.024,d.x))*(1.-smoothstep(-.040,.050,d.y)); }
 vec3 archWash(){ return mix(vec3(1.),vec3(.90,1.03,1.04),1.-uHandDown.y); }
 vec3 screenWash(vec3 p){
   float torn=.060*sin(p.z*3.1+1.2*sin(p.y*2.3))+.012*sin(p.y*17.+p.z*11.), k=smoothstep(-5.35,-7.20,p.z);
@@ -458,7 +459,7 @@ ${Dl}`);return}let n=e==="lime"?"limePoint":"roomPoint",s={pine:1,wood:1,dark:1}
         if(hA.y<.4&&hBig>0.){ float hL=dot(outgoingLight,vec3(.3,.6,.1)); outgoingLight/=1.+hBig*mix(LIME_HELD,LIME_HELD_NIGHT,uHandDown.y)*max(hL-LIME_FROM,0.); }
         float hBed=smoothstep(2.80,2.90,hAt.y)*smoothstep(-3.75,-2.85,hAt.z)*smoothstep(1.10,.40,hAt.x); if(hA.y<.4&&hBed>0.){ float hL=dot(outgoingLight,vec3(.3,.6,.1)); outgoingLight/=1.+hBed*mix(1.9*LIME_HELD,vec3(.6),uHandDown.y)*max(hL-LIME_FROM,0.); }
         if(hA.y<.4&&(hA.x>hA.z?min(abs(hAt.x-${At($o.west)}),abs(hAt.x-${At($o.east)})):min(abs(hAt.z-${At($o.back)}),abs(hAt.z-${At($o.front)})))<.05){ outgoingLight*=1.-vec3(.085,.105,.140)*handRubbed(hAt);
-          outgoingLight*=handLime(hA.x>hA.z?vec2(hAt.z+20.,hAt.y):hAt.xy,hPx,hBig); if(hBig<1.) outgoingLight*=mix(deepOver(DEEP_LIME_LIT,deepWall(hAt,hA.x>hA.z)),vec3(1.),hBig); if(hAt.x<-4.55&&uHandDown.y<.99&&abs(hAt.z+2.62)<.80&&abs(hAt.y-3.98)<.75) outgoingLight*=1.+(1.-uHandDown.y)*vec3(.44,.37,.20)*gableDay(hAt); }`:""}
+          outgoingLight*=handLime(hA.x>hA.z?vec2(hAt.z+20.,hAt.y):hAt.xy,hPx,hBig); if(hBig<1.) outgoingLight*=mix(deepOver(DEEP_LIME_LIT,deepWall(hAt,hA.x>hA.z)),vec3(1.),hBig); if(hAt.x<-4.55&&uHandDown.y<.99&&abs(hAt.z+2.62)<.80&&abs(hAt.y-3.98)<.75) outgoingLight*=1.+(1.-uHandDown.y)*vec3(.44,.37,.20)*gableDay(hAt,hPx); }`:""}
         ${s?`bool hOver=${e==="dark"?"hN.z<-.6&&hAt.y>2.46&&hAt.y<2.748&&hAt.z>-3.87&&hAt.z<-2.780&&hAt.x<-.24":"false"};
         { bool hBigW=!(hAt.x>.98||hAt.y>2.79||hAt.x<-2.85&&hAt.z<-5.15);
 bool hGreen=hAt.x<-2.98&&hAt.z<-5.3&&hA.y<.5; float hId=handOwn, hWorn=0.; if(!hBigW&&hN.y>.9&&hAt.y<.60) hWorn=handWalked(hAt.xz,sin(hAt.x*9.+2.*sin(hAt.z*7.))*.5);

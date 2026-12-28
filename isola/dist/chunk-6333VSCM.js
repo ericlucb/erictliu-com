@@ -61,13 +61,13 @@ uniform sampler2D uSodTile;
 vec2 sod(vec2 p,float w){
 
 
-  float leaf_=1.-smoothstep(.009,.032,w), dabs_=smoothstep(.007,.016,w)*(1.-smoothstep(.03,.13,w)), lod=log2(max(w,1e-5)*${(.52*1024/mt).toFixed(1)}); vec2 got=vec2(0.);
+  float leaf_=1.-smoothstep(.009,.032,w), dabs_=smoothstep(.007,.016,w)*(1.-smoothstep(.026,.10,w)), lod=log2(max(w,1e-5)*${(.52*1024/mt).toFixed(1)}); vec2 got=vec2(0.);
   if(leaf_>.01){
     vec3 a=textureLod(uSodTile,vec2(${Math.sin(U).toFixed(4)}*p.x-(${Math.cos(U).toFixed(4)})*p.y,${Math.cos(U).toFixed(4)}*p.x+${Math.sin(U).toFixed(4)}*p.y)/${mt.toFixed(2)},lod).rgb;
     got=leaf_*(a.rb-vec2(${kt.toFixed(3)},.5));
   }
   if(dabs_>.01){ float bend=gpNoise(p*.31+4.), some=smoothstep(.26,.60,gpNoise(p*.62+vec2(23.,7.))); vec2 b=p+1.9*(bend-.5)*vec2(${Math.sin(U+.3).toFixed(4)},${(-Math.cos(U+.3)).toFixed(4)});
-    got.x+=.50*dabs_*some*(textureLod(uSodTile,vec2(${Math.sin(U+.3).toFixed(4)}*b.x-(${Math.cos(U+.3).toFixed(4)})*b.y,${Math.cos(U+.3).toFixed(4)}*b.x+${Math.sin(U+.3).toFixed(4)}*b.y)/${(mt*8.6).toFixed(2)}+.11,lod-3.1).r-${kt.toFixed(3)}); }
+    got.x+=.80*dabs_*(.35+.65*some)*(textureLod(uSodTile,vec2(${Math.sin(U+.3).toFixed(4)}*b.x-(${Math.cos(U+.3).toFixed(4)})*b.y,${Math.cos(U+.3).toFixed(4)}*b.x+${Math.sin(U+.3).toFixed(4)}*b.y)/${(mt*4.3).toFixed(2)}+.11,lod-2.1).r-${kt.toFixed(3)}); }
   return got;
 }
 
@@ -94,7 +94,7 @@ vec3 turfMasses(vec3 c,vec2 p,float worn,float w,vec4 lawn){
 vec3 turfDepth(vec3 c,vec2 p,float worn,float pixel){
   vec4 lawn=texture2D(uTurf,(p-uGroundBox.xy)/uGroundBox.zw);
   c=turfMasses(c,p,worn,pixel,lawn);
-  float under=smoothstep(-.45,.25,lawn.g)*smoothstep(.045,.20,lawn.r)*(1.-smoothstep(3.,13.,distance(cameraPosition.xz,p)))*(1.-.72*smoothstep(.06,.34,worn));
+  float under=.90*smoothstep(-.45,.25,lawn.g)*smoothstep(.045,.20,lawn.r)*mix(1.-smoothstep(3.,13.,distance(cameraPosition.xz,p)),1.,.84*(1.-smoothstep(.045,.160,pixel)))*(1.-.72*smoothstep(.06,.34,worn));
   return c*mix(vec3(1.),vec3(.35,.49,.56)-TURF_THIN*vec3(.08,.12,.11),under);
 }
 float gpNoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); float a=fract(sin(dot(i,vec2(12.99,78.23)))*43758.55), b=fract(sin(dot(i+vec2(1.,0.),vec2(12.99,78.23)))*43758.55), c=fract(sin(dot(i+vec2(0.,1.),vec2(12.99,78.23)))*43758.55), d=fract(sin(dot(i+vec2(1.,1.),vec2(12.99,78.23)))*43758.55); return mix(mix(a,b,f.x),mix(c,d,f.x),f.y); }
@@ -301,6 +301,9 @@ vec3 walkNear(vec3 turf,vec2 p,float edge,float px,out float soil){
   if(a>.0005){
     float up_=clamp(-edge/a,0.,1.), clod=gpNoise(p*46.)+.5*(gpNoise(p*103.+7.)-.5); vec3 cut=mix(vec3(.300,.182,.096),vec3(.205,.120,.066),smoothstep(.45,.55,up_*.8+.35*(clod-.5)+.1)); cut=mix(cut,cut*1.40,smoothstep(.62-.1,.62+.1,clod)*fine);
     cut*=mix(vec3(.86,.86,1.),vec3(1.38,1.26,1.05),smoothstep(-.2,.5,sun)*earthSun); float root=1.-smoothstep(.020,.045+9.*px,abs(gpNoise(vec2(p.x+p.y,p.x-p.y)*vec2(19.,37.)+3.*lots)-.5)); cut=mix(cut,vec3(.520,.380,.235),root*fine*.55*step(.66,gpNoise(p*4.3+21.)));
+
+    float lap=smoothstep(.34,.45,.68*gpNoise(p*1.35+29.)+.32*gpNoise(p*5.3+9.)), down=1.-up_-lap*(.70+.75*gpNoise(p*39.+5.)); cut*=mix(vec3(1.),vec3(.58,.60,.68),fine);
+    cut=mix(cut,turf*mix(.50,.95,up_)*(1.+.55*fine*walkSod(p,out_,.044,19.,px)),1.-smoothstep(-.10,.10,down));
     c=mix(cut,c,smoothstep(-k,k,edge)); }
   c=earthLate(c);
   float lost=fullNight(uHourAt)*smoothstep(.50,.66,gpNoise(p*1.25+83.)); if(lost>.01){ float reach=.02+.11*gpNoise(p*vec2(7.,8.3)+17.)+.05*gpNoise(p*23.+3.); c=mix(c,turf*.92,lost*(1.-smoothstep(.35*reach,reach,edge))*.86); }
