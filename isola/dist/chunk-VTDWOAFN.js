@@ -345,4 +345,4 @@ vec3 cooked(vec3 p, vec3 eye, vec3 n, vec4 m) {
   if (metal > .5) return gouacheMetal(c, p, n, look, key, pane, kind > .5 && kind < 1.5 ? (id < 19. ? .60 : .92) : 1.) + lit_;
   return gouache(c, p, n, look, key, pane, kind < 2.5 ? .2 : min(shine * 9., .7), 1.) + lit_;
 }
-`;export{de as a,ge as b,J0 as c,ke as d,G0 as e,we as f,j0 as g,Ee as h,N0 as i,ne as j,Be as k,Fe as l,me as m,he as n,_e as o,qe as p,te as q,ce as r,Ne as s,$ as t,Ge as u,Le as v};
+`;export{S0 as a,de as b,ge as c,J0 as d,ke as e,G0 as f,we as g,j0 as h,Ee as i,N0 as j,ne as k,Be as l,Fe as m,me as n,he as o,_e as p,qe as q,te as r,ce as s,Ne as t,$ as u,Ge as v,Le as w};
