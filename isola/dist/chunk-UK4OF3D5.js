@@ -1,4 +1,4 @@
-import{a as Re,b as Le,d as ne}from"./chunk-R55XCG5F.js";import{a as De}from"./chunk-W2ZQPU6R.js";import{Ba as Te,Ca as se,Fb as re,Y as ke,ea as be,f as me,ja as _e,na as Ee,ob as Me,r as ve,s as we,sb as Ae,wa as de,x as Se,ya as ae}from"./chunk-XK5EEZDS.js";var $e=`
+import{a as Re,b as Le,f as ne}from"./chunk-3U6JVE7L.js";import{a as De}from"./chunk-W2ZQPU6R.js";import{Ba as Te,Ca as se,Fb as re,Y as ke,ea as be,f as me,ja as _e,na as Ee,ob as Me,r as ve,s as we,sb as Ae,wa as de,x as Se,ya as ae}from"./chunk-XK5EEZDS.js";var $e=`
 uniform vec3 uVisibleSun;
 uniform float uVisibleSunOn;
 vec3 paintedSun(vec3 direction, vec3 sky, float shift) {
