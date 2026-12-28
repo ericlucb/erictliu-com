@@ -49,7 +49,10 @@ float gpNoise(vec2 p);
 float turfMassFrom(float here,vec2 p,float soft){
   vec2 q=vec2(.80*p.x+.60*p.y,.80*p.y-.60*p.x);
   float v=here+.15*(gpNoise(q*vec2(1.1,2.3))-.5)+.09*(gpNoise(q*vec2(4.1,8.3)+3.)-.5);
-  return 1.-(1.-smoothstep(.5-soft,.5+soft,v))*(1.-.62*uLateSun);
+
+
+  float crown_=1.-smoothstep(3.9,6.8,distance(p,vec2(25.7,-.95))), wide_=soft+.26*(1.-crown_);
+  return 1.-(1.-smoothstep(.5-wide_,.5+wide_,v))*mix(.26,.94,crown_)*(1.-.62*uLateSun);
 }
 float turfMass(vec2 p,float soft){ return turfMassFrom(texture2D(uTurf,(p-uGroundBox.xy)/uGroundBox.zw).a,p,soft); }
 
