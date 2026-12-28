@@ -1,1 +1,0 @@
-async function s(a,e="",o=1/0,r=i=>new Promise(t=>setTimeout(t,1e3*i))){for(let i=2,t=1;;t++,i=Math.min(60,2*i)){try{return await a()}catch(n){if(t>=o)throw n;t===1&&console.warn(`${e||"a file"} did not come, and is asked for again`,n)}await r(i)}}export{s as a};
