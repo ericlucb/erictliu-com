@@ -157,9 +157,9 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
 
 
-    float bow=abs(sin(round_*.86+1.7*gpNoise(q*.55+5.))), mark=.0150+.0100*bow+.0022*(gpNoise(q*7.)-.5), reached=1.-smoothstep(mark-rk,mark+rk,rise), before=1.-smoothstep(-rk,rk,rise-mark-.0040-.0060*abs(sin(round_*.61+2.+1.3*gpNoise(q*.4))));
-    shore=mix(shore,vec3(.640,.440,.232),.72*reached*stand*(1.-under_));
-    shore*=1.-(vec3(.07,.07,.06)*wet_+vec3(.04,.05,.06)*before+vec3(.42,.36,.27)*reached)*stand*(1.-under_);
+    float bow=abs(sin(round_*.86+1.7*gpNoise(q*.55+5.))), mark=.0075+.0075*bow+.0022*(gpNoise(q*7.)-.5), reached=1.-smoothstep(mark-rk,mark+rk,rise), before=1.-smoothstep(-rk,rk,rise-mark-.0040-.0060*abs(sin(round_*.61+2.+1.3*gpNoise(q*.4))));
+    shore=mix(shore,vec3(.640,.428,.236),.72*reached*stand*(1.-under_));
+    shore*=1.-(vec3(.07,.07,.06)*wet_+vec3(.04,.05,.06)*before+vec3(.24,.28,.31)*reached)*stand*(1.-under_);
 
     float some_=smoothstep(.50,.58,gpNoise(vec2(round_*.55,7.)))*(1.-smoothstep(.004,.010,px))*step(.05,inset)*step(inset,.36); if(some_>0.) for(int k=0;k<2;k++){ float f=float(k),at_=round_*(2.3+1.3*f)+.5*gpNoise(q*3.+f)+f*.4,has_=shoreHash(vec2(floor(at_),3.+f)),u_=abs(fract(at_)-.5)*2.; if(has_<.40)continue;
       float hw=.0052*max(0.,1.-u_*u_*1.6)*(.45+1.1*gpNoise(vec2(round_*29.,f))),off_=abs(inset-.17-.07*has_-.075*(gpNoise(vec2(round_*5.5,has_*9.))-.5)-.022*(gpNoise(vec2(round_*21.,has_*5.))-.5)),weed=some_*step(.0004,hw)*(1.-smoothstep(hw-.5*px,hw+.9*px,off_)); shore=mix(shore,mix(vec3(.150,.135,.055),vec3(.290,.225,.090),step(.5,gpNoise(vec2(round_*17.,has_)))),.88*weed*stand); }
