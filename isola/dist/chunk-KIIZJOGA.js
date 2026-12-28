@@ -1,4 +1,4 @@
-var w=e=>Math.min(1,Math.max(0,e));function s(e){let o=w(e);return o*o*(3-2*o)}function M(e,o,t,a,_=.02){let h=t-_;if(!e||h<-.05||h>.055)return t;let x=(o-e.x0)/e.cw-.5,d=(a-e.z0)/e.ch-.5,m=Math.floor(x),f=Math.floor(d),v=e.N;if(m<2||m>=v-3||f<2||f>=v-3)return t;let r=x-m,n=d-f,u=0;for(let i=0,c=m-2+v*(f-2);i<6;i++,c+=v){let y=i===0?1-n:i===1?4-3*n:i===2?6-2*n:i===3?4+2*n:i===4?1+3*n:n,p=e.h;u+=y*((1-r)*p[c]+(4-3*r)*p[c+1]+(6-2*r)*p[c+2]+(4+2*r)*p[c+3]+(1+3*r)*p[c+4]+r*p[c+5])}let b=u/256-t;return t+Math.max(-.011,Math.min(.011,b))*s((.054-h)/.035)*s((h+.05)/.031)*s((.036-Math.abs(b))/.02)}function P(e,o){let t=Math.sqrt(Math.min((e-10.75)**2+(o-15.08)**2,(e+8.9)**2+(o+18.1)**2)),a=.57*Math.sin(.63*e+.42*o)+.43*Math.sin(1.37*o-.89*e+1.6);return 1-s((t-1.16)/1.81)*(1-.68*s((a-.22)/.69))}function q(e,o){let t=s((o-13.55)/1.67),a=10.6-.29*s((o-11.45)/2.75)+.06*t;return Math.abs(e-a)-(.27+.13*t)}function T(e,o){return Math.max(11.85-o,o-15.66,q(e,o))}function k(e,o){let t=e<10.45?1.7:4.4,a=s((o-12.2)/.9);return q(e,o)+a*(.085*Math.sin(2.7*o+t)+.045*Math.sin(6.1*o+2.3*t))-.4*s((o-14.05)/1.05)}function E(e,o){return s((o-11.65)/1.3)*s((15.7-o)/.45)*(1-s(k(e,o)/.31))}function L(e){return .02+.0027*Math.sin(.89*e)+.00125*Math.sin(1.53*e+.52)+55e-5*Math.sin(.49*e+2.2)}var l={centre:[-7.8418,-19.7945],axis:[.537,-.84358],end:[2.516,.335],middle:.576,mooring:[2.54,.562]},N=`
+var w=e=>Math.min(1,Math.max(0,e));function s(e){let o=w(e);return o*o*(3-2*o)}function M(e,o,t,a,_=.02){let h=t-_;if(!e||h<-.05||h>.055)return t;let x=(o-e.x0)/e.cw-.5,d=(a-e.z0)/e.ch-.5,m=Math.floor(x),f=Math.floor(d),v=e.N;if(m<2||m>=v-3||f<2||f>=v-3)return t;let r=x-m,n=d-f,u=0;for(let i=0,c=m-2+v*(f-2);i<6;i++,c+=v){let y=i===0?1-n:i===1?4-3*n:i===2?6-2*n:i===3?4+2*n:i===4?1+3*n:n,p=e.h;u+=y*((1-r)*p[c]+(4-3*r)*p[c+1]+(6-2*r)*p[c+2]+(4+2*r)*p[c+3]+(1+3*r)*p[c+4]+r*p[c+5])}let b=u/256-t;return t+Math.max(-.011,Math.min(.011,b))*s((.054-h)/.035)*s((h+.05)/.031)*s((.036-Math.abs(b))/.02)}function P(e,o){let t=Math.sqrt(Math.min((e-10.75)**2+(o-15.08)**2,(e+8.9)**2+(o+18.1)**2)),a=.57*Math.sin(.63*e+.42*o)+.43*Math.sin(1.37*o-.89*e+1.6);return 1-s((t-1.16)/1.81)*(1-.68*s((a-.22)/.69))}function q(e,o){let t=s((o-13.55)/1.67),a=10.6-.29*s((o-11.45)/2.75)+.06*t;return Math.abs(e-a)-(.27+.13*t)}function L(e,o){return Math.max(11.85-o,o-15.66,q(e,o))}function k(e,o){let t=e<10.45?1.7:4.4,a=s((o-12.2)/.9);return q(e,o)+a*(.085*Math.sin(2.7*o+t)+.045*Math.sin(6.1*o+2.3*t))-.4*s((o-14.05)/1.05)}function T(e,o){return s((o-11.65)/1.3)*s((15.7-o)/.45)*(1-s(k(e,o)/.31))}function E(e){return .02+.0027*Math.sin(.89*e)+.00125*Math.sin(1.53*e+.52)+55e-5*Math.sin(.49*e+2.2)}var l={centre:[-7.8418,-19.7945],axis:[.537,-.84358],end:[2.516,.335],middle:.576,mooring:[2.54,.562]},N=`
 const vec2 pierCentre=vec2(${l.centre}), pierAxis=vec2(${l.axis});
 vec2 pierFrame(vec2 p){
   return vec2(dot(pierAxis,p),dot(vec2(-pierAxis.y,pierAxis.x),p));
@@ -35,15 +35,15 @@ float pierHollow(vec2 p){
   float bare=.57*sin(.63*q.x+.42*q.y)+.43*sin(1.37*q.y-.89*q.x+1.6);
   return 1.-smoothstep(1.16,2.97,radius)*(1.-.68*smoothstep(.22,.91,bare));
 }
-`,H=`${g}float turfRim(vec2 q,float y,float some){
+`,B=`${g}float turfRim(vec2 q,float y,float some){
   float h=y-.02; if(h>.115)return 1.;
   float d=max(0.,(.5-groundMask(coastPoint(q)).a)*16.); if(d>1.64&&h>.025)return 1.;
   float inset=mix(d,max(h*24.,0.),.36), lip=smoothstep(-.27,.27,inset-.10-.43*sandCove(q))*smoothstep(.10,.66,inset)+.26*(gpNoise(q*2.6+9.)-.5)+.12*(gpNoise(q*7.)-.5);
   return smoothstep(.46,.60,lip+.10*(some-.5));
 }
-`,A=`
+`,H={value:{x:0,y:0,z:0,w:0}},A=`
 ${S}
-uniform float uSea, uBankTime;
+uniform float uSea, uBankTime; uniform vec4 uBankLight;
 ${g}
 float shoreHash(vec2 p){ vec3 q=fract(p.xyx*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 
@@ -178,13 +178,13 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
   if(by>.0&&abs(above+.05)<.25){
     float way=atan(q.y+1.,q.x-10.)*25., swell_=.5+.5*sin(.66*uBankTime-.80*way+3.*gpNoise(vec2(way*.45,3.))), k_=.0010+.9*px*2., sway=.075*(gpNoise(q*2.6)-.5)+.030*(gpNoise(q*9.)-.5), tear=gpNoise(vec2(way*23.,above*21.))-.5, steep=clamp(length(vec2(dFdx(above),dFdy(above)))/max(px,.00001),.35,3.);
-    for(int k=0;k<2;k++){ float f=float(k), run=way*mix(1.55,2.3,f)+f*.43+.35*gpNoise(vec2(way*.9,f*7.)), cell=floor(run), has=shoreHash(vec2(cell,11.+f)), press=gpNoise(vec2(way*.62+f*5.,uBankTime*.09+f*3.)), want=smoothstep(.44,.62,press); if(has>want*.86)continue;
+    for(int k=0;k<2;k++){ float f=float(k), run=way*mix(1.55,2.3,f)+f*.43+.35*gpNoise(vec2(way*.9,f*7.)), cell=floor(run), has=shoreHash(vec2(cell,11.+f)), press=gpNoise(vec2(way*.62+f*5.,uBankTime*.09+f*3.)), want=smoothstep(.44-.12*uBankLight.w,.62-.12*uBankLight.w,press); if(has>want*.86)continue;
       float long_=.55+.45*fract(has*13.7), u=(fract(run)-.5)*2./long_, body=max(0.,1.-u*u), thick=steep*mix(.030,.016,f)*(.35+.65*fract(has*31.3))*(.55+.45*swell_)*body*(.62+.76*gpNoise(vec2(way*11.,has*9.)));
       float lie=above+.012-.040*swell_-sway+f*.105+(fract(has*57.1)-.5)*.030+.022*u*(fract(has*7.9)-.5)*2., in_=thick*(1.+1.3*tear)-abs(lie+.5*thick*tear);
-      c=mix(c,mix(vec3(.880,.875,.810),vec3(.700,.735,.690),f),by*mix(.88,.50,f)*smoothstep(-k_,k_,in_)*smoothstep(.0,.004+.5*px,thick)); }
+      c=mix(c,mix(mix(vec3(.880,.875,.810),vec3(.700,.735,.690),f),uBankLight.rgb*(1.-.25*f),uBankLight.w),by*mix(.88,.50,f)*smoothstep(-k_,k_,in_)*smoothstep(.0,.004+.5*px,thick)); }
 
     float at_=above+.012-.040*swell_-sway; c=mix(c,c*vec3(.90,.94,.98)+vec3(.030,.040,.040),by*smoothstep(-k_,k_,at_+.09)*step(at_,0.)*.8);
   }
   return c*(1.-vec3(.56,.52,.44)*pierHollow(q));
 }
-`;export{M as a,P as b,T as c,E as d,L as e,l as f,N as g,S as h,H as i,A as j};
+`;export{M as a,P as b,L as c,T as d,E as e,l as f,N as g,S as h,B as i,H as j,A as k};
