@@ -1,0 +1,16 @@
+import{b as x,d as y,e as h}from"./chunk-SNDUC6YV.js";import{ka as w,oa as m}from"./chunk-HVZF5DDO.js";import"./chunk-WOT6VMZA.js";function g(s){let o=s.geometry.attributes,a=o.position.array,d=o.flowerHead.array,n=o.flowerForm.array,f=new Map,p=new m,v=[];for(let e=0;e<n.length;e++){let i=n[e]&7;if(i!==y&&i!==x)continue;let t=[0,1,2].map(l=>a[3*e+l]-d[4*e+l]/127*h),r=`${o._flower_root.array[2*e]},${o._flower_root.array[2*e+1]},${d[4*e+3]},${Math.round(o._flower_flex.array[e])},${i}`,c=f.get(r),u=c?.find(l=>Math.hypot(l.j[0]-t[0],l.j[1]-t[1],l.j[2]-t[2])<.004)||{kind:i,i:e,j:t,at:[]};u.at.push(new m(a[3*e],a[3*e+1],a[3*e+2])),u.at.length===1&&(c||f.set(r,[]).get(r)).push(u)}for(let e of[...f.values()].flat()){if(e.at.length<5)continue;let i=e.at.reduce((l,F)=>l.add(F),new m).divideScalar(e.at.length),t=new m(...e.j),r=p.subVectors(i,t).clone();if(r.lengthSq()<1e-6)continue;r.normalize();let c=i.clone().addScaledVector(r,Math.max(...e.at.map(l=>p.subVectors(l,i).dot(r)))),u=e.i;v.push([c.x,c.y,c.z,e.kind===y?2:1,{n:r.toArray(),root:[o._flower_root.array[2*u],o._flower_root.array[2*u+1]],sway:o.flowerWind.array[u]/255,flex:o._flower_flex.array[u]/65535,from:c.clone().sub(t).toArray(),own:d[4*u+3]/127}])}return v}var b=s=>`uniform vec4 rideRoot[${s}], rideFrom[${s}]; uniform float rideOn[${s}]; uniform sampler2D uGrassTex; uniform vec2 uGrassMin, uGrassSize; uniform float uGrassLean, uGrassFlut, uWt;
+vec3 ride(int k) {
+  float on = rideOn[k]; if (on <= 0.) return vec3(0.);
+  vec4 r = rideRoot[k], f = rideFrom[k]; vec2 rootXZ=r.xy; vec4 rootField=texture2D(uGrassTex,(rootXZ-uGrassMin)/uGrassSize); vec2 lean=rootField.rg; float spd=rootField.b;
+  float seed=fract(sin(dot(rootXZ,vec2(12.9898,78.233)))*43758.5453), variation=fract(sin(seed*78.233+1.7)*43758.5453), phase=uWt * 6.2831853 * (1.30 + 0.90 * seed) + 6.2831853 * variation, ll=length(lean);
+  vec2 wd=ll>1e-5?lean/ll:vec2(1.,0.), wn=vec2(-wd.y,wd.x), bow=lean*uGrassLean*(.75+.5*variation);
+  bow*=inversesqrt(1.+dot(bow,bow)/(.085*.085));
+  vec2 rock=(wd*.55*sin(phase)+wn*sin(phase*.79+6.2831853*seed+1.3))*uGrassFlut*spd;
+  rock*=inversesqrt(1.+dot(rock,rock)/(.045*.045));
+  vec2 dspW=(bow+rock)*clamp(r.w,0.,1.)*r.z; vec3 dsp3=vec3(dspW.x,-.6*dot(dspW,dspW),dspW.y);
+  float late=phase-.9-1.9*f.w;
+  vec2 after=(wd*.7*sin(late)+wn*sin(late*.79+6.2831853*seed+1.3))*uGrassFlut*spd, q=(bow*1.1+after*1.8)*2.6*r.z;
+  q*=inversesqrt(1.+dot(q,q)/.10);
+  return on*(dsp3+vec3(q.x*f.y,-dot(q,f.xz),q.y*f.y));
+}
+`,G={main:"void main() {",at:"+ a.xyz; vFace"};function k(s,o){for(let a of Object.values(G))if(!s.includes(a))throw Error("insects.js has no "+a);return b(o)+s.replace(G.at,"+ a.xyz + ride(k); vFace")}function j(s,o,a,d){let n=s.insects,f=n.roll.length,p=n.roll.map(()=>new w),v=n.roll.map(()=>new w),e=new Float32Array(f),i={rideRoot:{value:p},rideFrom:{value:v},rideOn:{value:e},uGrassTex:a.uTex,uGrassMin:a.uMin,uGrassSize:a.uSize,uGrassLean:a.uLean,uGrassFlut:a.uFlut,uWt:d};for(let t of[n.mesh,n.wings])Object.assign(t.material.uniforms,i),t.material.vertexShader=k(t.material.vertexShader,f),t.material.needsUpdate=!0;return n.sit=(t,r,c)=>{e[t]=r?c:0,r&&(p[t].set(r.root[0],r.root[1],r.sway,r.flex),v[t].set(...r.from,r.own))},s.setPerches(o.flatMap(g)),n}export{G as ANCHOR,b as RIDE,j as flowersFor,g as perchesOf,k as ridden};
