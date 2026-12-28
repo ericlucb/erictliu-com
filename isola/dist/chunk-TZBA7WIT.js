@@ -97,7 +97,7 @@ vec3 lakeBed(vec2 p,float down,vec2 slant,float lit,float t,vec2 wobble,vec2 gx,
   vec3 sand=mix(vec3(.79,.68,.49),vec3(.71,.625,.455),wet)*(.84+.32*v), stone=mix(vec3(.42,.42,.38),vec3(.76,.69,.55),v)*mix(vec3(.88,.98,1.08),vec3(1.12,.97,.82),a.b);
   vec3 c=mix(mix(sand,stone,a.g*.30),mix(sand*vec3(.80,.84,.83),stone,a.g*.46),bank);
 
-  vec2 k=vec2(q.x*.82+q.y*.57,(q.y*.82-q.x*.57)*.42)/7.3+wobble*.05+vec2(.021,.013)*t; float web=lit*smoothstep(.10,.75,textureLod(uBedTile,k,log2(texels*max(.024,grain/7.3))).a)*smoothstep(.03,.40,down)*(1.-smoothstep(.8,1.9,down));
+  vec2 k=vec2(q.x*.82+q.y*.57,(q.y*.82-q.x*.57)*.42)/7.3+wobble*.05+vec2(.021,.013)*t; float web=lit*smoothstep(.10,.75,textureLod(uBedTile,k,log2(texels*max(.075,grain/7.3))).a)*smoothstep(.03,.40,down)*(1.-smoothstep(.8,1.9,down));
   c*=mix(vec3(.42,.52,.66),vec3(1.),lit)*(.93+.16*web);
 
 

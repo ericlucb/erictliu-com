@@ -1,4 +1,4 @@
-import{b as Be}from"./chunk-W2ZQPU6R.js";import{Aa as Le,Ba as Re,Xa as ke,na as Te,r as Ae,ra as Oe,x as Ee,z as Se}from"./chunk-XK5EEZDS.js";var et={value:null},tt=`
+import{b as Be}from"./chunk-TZBA7WIT.js";import{Aa as Le,Ba as Re,Xa as ke,na as Te,r as Ae,ra as Oe,x as Ee,z as Se}from"./chunk-XK5EEZDS.js";var et={value:null},tt=`
 float strokes(vec2 uv, vec2 N, float seed, float lean, vec2 big, float gaps) {
   vec2 at = uv + .026 * (vec2(n1(uv * 5., vec2(5.), seed + 1.), n1(uv * 5., vec2(5.), seed + 2.)) - .5) + .0085 * (vec2(n1(uv * 9., vec2(9.), seed + 3.), n1(uv * 9., vec2(9.), seed + 5.)) - .5) + .0042 * (vec2(n1(uv * 37., vec2(37.), seed + 7.), n1(uv * 37., vec2(37.), seed + 9.)) - .5), q = at * N, c = floor(q); float best = -1.;
   for (int j = -2; j <= 2; j++) for (int i = -1; i <= 1; i++) {
