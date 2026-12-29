@@ -1,4 +1,4 @@
-import"./chunk-GBPPVT34.js";import{Ha as v,Ia as r,Ma as p,ka as l,pb as m,ta as a}from"./chunk-R64ELLYF.js";import"./chunk-WOT6VMZA.js";var g=.034,f=15,k={full:40,light:26},w=`uniform float seconds,lens,all; uniform vec3 gust,sun; varying float vOn,vPx,vTilt,vLit;
+import"./chunk-M6LVNAAM.js";import{Ha as v,Ia as r,Ma as p,ka as l,pb as m,ta as a}from"./chunk-R64ELLYF.js";import"./chunk-WOT6VMZA.js";var g=.034,f=15,k={full:40,light:26},w=`uniform float seconds,lens,all; uniform vec3 gust,sun; varying float vOn,vPx,vTilt,vLit;
 void main(){
   float k=fract(position.x*7.13+position.z*3.71)*6.2831853, own=fract(k*5.17), age=fract(own+seconds/(12.+8.*fract(k*2.3)))*1.5;
   float up=age*age*(3.-2.*min(1.,age)); vec3 pos=position+vec3(gust.x*up*2.1+.16*sin(seconds*.7+k),up*(.75+.7*own)+.07*sin(seconds*1.1+k*2.),gust.y*up*2.1+.12*cos(seconds*.6+k*1.7));
