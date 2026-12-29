@@ -89,7 +89,7 @@ vec3 paintedWall(vec2 p,vec2 sun,float lit,float px,float rain,float worn,float 
   vec3 rim=smoothstep(vec3(.040),vec3(.0),abs(at-.522))-.9*smoothstep(vec3(.036),vec3(.0),abs(at-.480));
   o*=1.+dot(rim*found,vec3(.030,.022,.036))*fine;
 
-  o*=mix(vec3(1.),mix(vec3(.945,.955,1.0),vec3(.962,.952,.958),lit),pulls*(.25+.75*found.y)*coat(run.g+.10*(run.a-.5),px/.058,.34))*mix(vec3(1.),mix(vec3(1.05,1.06,1.07),vec3(1.022,1.026,1.030),lit),pulls*(.25+.75*found.x)*coat(run.b+.10*(run.a-.5),px/.058,.22));
+  o*=mix(vec3(1.),mix(vec3(.945,.955,1.0),vec3(.962,.952,.958),lit),pulls*mix(1.,.55,aslant)*(.25+.75*found.y)*coat(run.g+.10*(run.a-.5),px/.058,.34))*mix(vec3(1.),mix(vec3(1.05,1.06,1.07),vec3(1.022,1.026,1.030),lit),pulls*(.25+.75*found.x)*coat(run.b+.10*(run.a-.5),px/.058,.22));
 
   vec2 to=normalize(sun+vec2(.001,.22));
   float turn_=gx.x*gy.y-gx.y*gy.x;turn_=abs(turn_)<1e-12?1e-12:turn_;vec2 slant=vec2(to.x*gy.y-to.y*gy.x,gx.x*to.y-gx.y*to.x)/turn_;
@@ -101,7 +101,7 @@ vec3 paintedWall(vec2 p,vec2 sun,float lit,float px,float rain,float worn,float 
   o*=mix(vec3(1.),mix(mix(vec3(.925,.930,.940),vec3(.976,.966,.960),lit),mix(vec3(1.035,1.035,1.045),vec3(1.012,1.014,1.016),lit),da)*mix(vec3(1.),mix(vec3(.915,.925,1.020),vec3(.972,.966,.992),lit),db)
     *mix(vec3(1.),mix(vec3(1.095,1.105,1.115),vec3(1.026,1.031,1.028),lit),dc),busy*mix(.85,1.,lit));
 
-  o*=mix(vec3(1.),mix(vec3(.93,.89,1.02),vec3(1.035,1.020,1.0),da)*mix(vec3(1.),vec3(.86,.93,1.09),db)*mix(vec3(1.),vec3(1.10,1.06,1.04),dc),dim*mix(.50,.85,air.x)*smoothstep(.021,.009,px));
+  o*=mix(vec3(1.),mix(vec3(.93,.89,1.02),vec3(1.035,1.020,1.0),da)*mix(vec3(1.),vec3(.86,.93,1.09),db)*mix(vec3(1.),vec3(1.10,1.06,1.04),dc),dim*mix(.24,.70,air.x)*smoothstep(.021,.009,px));
   vec3 fell=dFdx(d)*slant.x+dFdy(d)*slant.y;
   if (px < .005) { float wide = max(.07, kk), up;
     if (few) up = dot((1. - smoothstep(vec3(0.), vec3(1.3 * wide), abs(d - .5))) * clamp(fell * -.035, -1., 1.), vec3(.6, .8, 1.));
