@@ -40,11 +40,13 @@ vec3 paintedWall(vec2 p,vec2 sun,float lit,float px,float rain,float worn,float 
   vec2 gx=clamp(dFdx(p),-px,px),gy=clamp(dFdy(p),-px,px),sx=turned(gx),sy=turned(gy);
 
 
+
+  float aslant=step(0.,p.x);
   bool few = textureSize(uWallTile, 0).x < 600; float pulls = few ? smoothstep(.0028, .0045, px) : 1.;
   vec4 skin=vec4(.5),dab=vec4(.694,.424,.22,.5),run=vec4(.694,.424,.22,.5),far_=textureGrad(uWallTile,p/8.64+vec2(.13,.37),gx/8.64,gy/8.64);
   if (px < .012) skin = textureGrad(uLimeTile, p / 1.6, gx / 1.6, gy / 1.6);
   if (px < .021) dab = textureGrad(uWallTile, turned(p) + .21, sx, sy);
-  if (rain > (few ? .08 : .01) || (pulls > .0 && px < .045)) run = textureLod(uWallTile, vec2(p.y / 9. + .3, p.x / 1.9636), log2(max(px * float(textureSize(uWallTile, 0).x) / 1.9636, 1.)));
+  if (rain > (few ? .08 : .01) || (pulls > .0 && px < .045)) run = textureLod(uWallTile, aslant > .5 ? vec2(p.y / 3.2 + .3, (p.x + .85 * p.y) / 1.9636) : vec2(p.y / 9. + .3, p.x / 1.9636), log2(max(px * float(textureSize(uWallTile, 0).x) / 1.9636, 1.)));
 
   float round_=p.x*.145444;vec3 broad=.46+.38*sin(vec3(11.,17.,23.)*round_+vec3(1.9,2.1,1.7)*sin(vec3(1.3,1.7,1.1)*p.y+vec3(7.,5.,-9.)*round_+vec3(0.,2.,1.))+vec3(0.,1.,4.));
   float fine=1.-smoothstep(.0035,.012,px),mid=1.-smoothstep(.004,.030,px),hair=dab.a-.5;
@@ -110,7 +112,7 @@ vec3 paintedWall(vec2 p,vec2 sun,float lit,float px,float rain,float worn,float 
   float close = smoothstep(.0028, .0011, px) * (few ? smoothstep(.08, .02, rain) : 1.);
 
   close *= 1. - back * (1. - .8 * smoothstep(.56, .74, broad.r) * smoothstep(1.9, .5, air.z + .8 * (far_.r - .5)));
-  if (close > 0.) { vec4 t = textureLod(uWallTile, vec2(5. * p.x + 12. * p.y, 5. * p.y - 12. * p.x) / 6.17143 + .4, log2(max(px * float(textureSize(uWallTile, 0).x) / .4747, 1.))); vec3 u = t.rgb + .16 * (t.a - .5); float q = px / .0139;
+  if (close > 0.) { vec4 t = textureLod(uWallTile, vec2(4. * p.x - 3. * p.y, 3. * p.x + 4. * p.y) / 2.4 + .4, log2(max(px * float(textureSize(uWallTile, 0).x) / .48, 1.))); vec3 u = t.rgb + .16 * (t.a - .5); float q = px / .0139;
     vec3 touch=mix(mix(vec3(.942,.936,.918),vec3(.958,.940,.930),lit),vec3(1.016,1.020,1.022),coat(u.r,q,.52))*mix(vec3(1.),mix(vec3(.940,.935,1.010),vec3(.955,.945,.972),lit),coat(u.g,q,.34))
       *mix(vec3(1.),mix(vec3(1.070,1.082,1.100),vec3(1.050,1.058,1.052),lit),coat(u.b,q,.22));o*=mix(vec3(1.),touch*(1.+.07*(t.a-.5)),close*mix(1.+.5*busy,1.,lit));}
 
