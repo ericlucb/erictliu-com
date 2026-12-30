@@ -1,4 +1,4 @@
-import{c as M0,f as Pe,g as Me,i as te}from"./chunk-7UBQTNJZ.js";import{f as bo,p as ko,r as wo}from"./chunk-67JL7QMW.js";import{Ca as X0,Ga as w0,Ha as ee,Ia as oe,g as J0,sa as f0}from"./chunk-JSTL4IB7.js";var Xe=[[2,.55,-1.98,3.355,.35,.535],[2,.55,-1.92,1.185,.35,.485],[2,.55,2.23,3.455,.35,.535],[2,.55,5.84,1.14,.35,.49],[2,.55,5.85,3.42,.35,.53],[2,-7.59,-1.63,3.45,.48,.6],[2,-7.59,4.665,1.45,.935,.48],[2,-7.59,4.67,3.45,.48,.6],[0,7.72,-3.52,5.57,.38,.55]],ve=r=>r.toFixed(3),b1=`
+import{c as M0,f as Pe,g as Me,i as te}from"./chunk-7UBQTNJZ.js";import{f as bo,p as ko,r as wo}from"./chunk-MSYZ473I.js";import{Ca as X0,Ga as w0,Ha as ee,Ia as oe,g as J0,sa as f0}from"./chunk-JSTL4IB7.js";var Xe=[[2,.55,-1.98,3.355,.35,.535],[2,.55,-1.92,1.185,.35,.485],[2,.55,2.23,3.455,.35,.535],[2,.55,5.84,1.14,.35,.49],[2,.55,5.85,3.42,.35,.53],[2,-7.59,-1.63,3.45,.48,.6],[2,-7.59,4.665,1.45,.935,.48],[2,-7.59,4.67,3.45,.48,.6],[0,7.72,-3.52,5.57,.38,.55]],ve=r=>r.toFixed(3),b1=`
 float sheenSpan(float x, float half_, float soft) { return smoothstep(-soft, soft, x + half_) - smoothstep(-soft, soft, x - half_); }
 
 
