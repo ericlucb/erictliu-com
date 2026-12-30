@@ -298,7 +298,11 @@ vec3 walkEarth(vec2 p,float in_,float px,vec2 out_){
 
 vec3 earthLate(vec3 e,vec2 p){ float patch_=gpNoise(p*.95+vec2(17.,5.))+.35*(gpNoise(p*2.7+33.)-.5);
   vec3 warm=vec3(.88,.71,.60)*mix(vec3(.86,.83,.84),vec3(1.08,1.07,1.04),smoothstep(.30,.72,patch_));
-  return e*mix(warm,vec3(1.),smoothstep(58.,86.,distance(cameraPosition.xz,p)))*mix(vec3(1.),vec3(.80,.60,.50),fullNight(uHourAt)); }
+
+  float low_=smoothstep(.04,.12,uHourAt)*(1.-smoothstep(.26,.32,uHourAt))+smoothstep(.70,.78,uHourAt)*(1.-smoothstep(.90,.96,uHourAt));
+  vec3 own=e*mix(warm,vec3(1.),smoothstep(58.,86.,distance(cameraPosition.xz,p)));
+  own=mix(own,vec3(dot(own,vec3(.30,.55,.15)))*vec3(1.04,.96,1.02),.48*low_)*(1.-low_*(.12+.10*(1.-smoothstep(.30,.72,patch_))));
+  return own*mix(vec3(1.),vec3(.80,.60,.50),fullNight(uHourAt)); }
 
 
 
