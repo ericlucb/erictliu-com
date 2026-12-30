@@ -174,7 +174,7 @@ vec3 joined(vec2 g, float kind, float foot) {
     c *= 1. - .30 * smoothstep(.62, .95, jNoise(vec2(a * 46., x * 900.))) * (1. - smoothstep(.0006, .0018, foot));
 
 
-    float lies = a * .50 + x * .87, along = a * .87 - x * .50, edge = .150 - abs(lies - .02) + .050 * slow + (.012 + .050 * smoothstep(-.05, .40, along)) * (jNoise(vec2(along * 5., lies * 190.)) - .5); c *= mix(vec3(.90, .885, .885), vec3(1.15, 1.15, 1.13), smoothstep(-.006 - foot, .006 + foot, edge));
+    c *= vec3(1.03, 1.02, 1.01);
     return c * knot(vec2(a, x) - vec2(.36, .15), .0105, foot) * knot(vec2(a, x) - vec2(-.41, -.19), .0085, foot);
   }
   if (kind > 2.5) {
