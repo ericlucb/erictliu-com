@@ -103,6 +103,8 @@ vec3 paintedWall(vec2 p,vec2 sun,float lit,float px,float rain,float worn,float 
     *mix(vec3(1.),mix(vec3(1.095,1.105,1.115),vec3(1.026,1.031,1.028),lit),dc),busy*mix(.85,1.,lit));
 
   o*=mix(vec3(1.),mix(vec3(.93,.89,1.02),vec3(1.035,1.020,1.0),da)*mix(vec3(1.),vec3(.86,.93,1.09),db)*mix(vec3(1.),vec3(1.10,1.06,1.04),dc),dim*mix(.24,.70,air.x)*smoothstep(.021,.009,px));
+
+  o=mix(o,vec3(.948,.953,.975),.5*uCleanDay*lit);
   vec3 fell=dFdx(d)*slant.x+dFdy(d)*slant.y;
   if (px < .005) { float wide = max(.07, kk), up;
     if (few) up = dot((1. - smoothstep(vec3(0.), vec3(1.3 * wide), abs(d - .5))) * clamp(fell * -.035, -1., 1.), vec3(.6, .8, 1.));
