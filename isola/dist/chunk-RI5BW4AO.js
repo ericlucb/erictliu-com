@@ -1,4 +1,4 @@
-var k=e=>Math.min(1,Math.max(0,e));function s(e){let o=k(e);return o*o*(3-2*o)}function M(e,o,t,a,g=.02){let h=t-g;if(!e||h<-.05||h>.055)return t;let x=(o-e.x0)/e.cw-.5,d=(a-e.z0)/e.ch-.5,f=Math.floor(x),m=Math.floor(d),v=e.N;if(f<2||f>=v-3||m<2||m>=v-3)return t;let r=x-f,n=d-m,u=0;for(let i=0,c=f-2+v*(m-2);i<6;i++,c+=v){let _=i===0?1-n:i===1?4-3*n:i===2?6-2*n:i===3?4+2*n:i===4?1+3*n:n,p=e.h;u+=_*((1-r)*p[c]+(4-3*r)*p[c+1]+(6-2*r)*p[c+2]+(4+2*r)*p[c+3]+(1+3*r)*p[c+4]+r*p[c+5])}let b=u/256-t;return t+Math.max(-.011,Math.min(.011,b))*s((.054-h)/.035)*s((h+.05)/.031)*s((.036-Math.abs(b))/.02)}function F(e,o){let t=Math.sqrt(Math.min((e-10.75)**2+(o-15.08)**2,(e+8.9)**2+(o+18.1)**2)),a=.57*Math.sin(.63*e+.42*o)+.43*Math.sin(1.37*o-.89*e+1.6);return 1-s((t-1.16)/1.81)*(1-.68*s((a-.22)/.69))}function q(e,o){let t=s((o-13.55)/1.67),a=10.6-.29*s((o-11.45)/2.75)+.06*t;return Math.abs(e-a)-(.27+.13*t)}function P(e,o){return Math.max(11.85-o,o-15.66,q(e,o))}function w(e,o){let t=e<10.45?1.7:4.4,a=s((o-12.2)/.9);return q(e,o)+a*(.085*Math.sin(2.7*o+t)+.045*Math.sin(6.1*o+2.3*t))-.4*s((o-14.05)/1.05)}function L(e,o){return s((o-11.65)/1.3)*s((15.7-o)/.45)*(1-s(w(e,o)/.31))}function z(e){return .02+.0027*Math.sin(.89*e)+.00125*Math.sin(1.53*e+.52)+55e-5*Math.sin(.49*e+2.2)}var l={centre:[-7.8418,-19.7945],axis:[.537,-.84358],end:[2.516,.335],middle:.576,mooring:[2.54,.562]},N=`
+var k=e=>Math.min(1,Math.max(0,e));function s(e){let o=k(e);return o*o*(3-2*o)}function M(e,o,t,a,g=.02){let h=t-g;if(!e||h<-.05||h>.055)return t;let x=(o-e.x0)/e.cw-.5,d=(a-e.z0)/e.ch-.5,f=Math.floor(x),m=Math.floor(d),v=e.N;if(f<2||f>=v-3||m<2||m>=v-3)return t;let r=x-f,n=d-m,u=0;for(let i=0,c=f-2+v*(m-2);i<6;i++,c+=v){let _=i===0?1-n:i===1?4-3*n:i===2?6-2*n:i===3?4+2*n:i===4?1+3*n:n,p=e.h;u+=_*((1-r)*p[c]+(4-3*r)*p[c+1]+(6-2*r)*p[c+2]+(4+2*r)*p[c+3]+(1+3*r)*p[c+4]+r*p[c+5])}let b=u/256-t;return t+Math.max(-.011,Math.min(.011,b))*s((.054-h)/.035)*s((h+.05)/.031)*s((.036-Math.abs(b))/.02)}function F(e,o){let t=Math.sqrt(Math.min((e-10.75)**2+(o-15.08)**2,(e+8.9)**2+(o+18.1)**2)),a=.57*Math.sin(.63*e+.42*o)+.43*Math.sin(1.37*o-.89*e+1.6);return 1-s((t-1.16)/1.81)*(1-.68*s((a-.22)/.69))}function q(e,o){let t=s((o-13.55)/1.67),a=10.6-.29*s((o-11.45)/2.75)+.06*t;return Math.abs(e-a)-(.27+.13*t)}function L(e,o){return Math.max(11.85-o,o-15.66,q(e,o))}function w(e,o){let t=e<10.45?1.7:4.4,a=s((o-12.2)/.9);return q(e,o)+a*(.085*Math.sin(2.7*o+t)+.045*Math.sin(6.1*o+2.3*t))-.4*s((o-14.05)/1.05)}function P(e,o){return s((o-11.65)/1.3)*s((15.7-o)/.45)*(1-s(w(e,o)/.31))}function z(e){return .02+.0027*Math.sin(.89*e)+.00125*Math.sin(1.53*e+.52)+55e-5*Math.sin(.49*e+2.2)}var l={centre:[-7.8418,-19.7945],axis:[.537,-.84358],end:[2.516,.335],middle:.576,mooring:[2.54,.562]},N=`
 const vec2 pierCentre=vec2(${l.centre}), pierAxis=vec2(${l.axis});
 vec2 pierFrame(vec2 p){
   return vec2(dot(pierAxis,p),dot(vec2(-pierAxis.y,pierAxis.x),p));
@@ -52,12 +52,13 @@ float pierHollow(vec2 p){
   float bare=.57*sin(.63*q.x+.42*q.y)+.43*sin(1.37*q.y-.89*q.x+1.6);
   return 1.-smoothstep(1.16,2.97,radius)*(1.-.68*smoothstep(.22,.91,bare));
 }
-`,H=`${y}float turfRim(vec2 q,float y,float some){
-  float h=y-.02; if(h>.115)return 1.;
-  float d=max(0.,(.5-groundMask(coastPoint(q)).a)*16.); if(d>1.64&&h>.025)return 1.;
-  float inset=mix(d,max(h*24.,0.),.36), lip=smoothstep(-.27,.27,inset-.10-.43*sandCove(q))*smoothstep(.10,.66,inset)+.26*(gpNoise(q*2.6+9.)-.5)+.12*(gpNoise(q*7.)-.5);
-  return smoothstep(.46,.60,lip+.10*(some-.5));
+`,H=`${y}float turfLip(vec2 q,float y){
+  float h=y-.02; if(h>.115)return 9.;
+  float d=max(0.,(.5-groundMask(coastPoint(q)).a)*16.); if(d>1.64&&h>.025)return 9.;
+  float inset=mix(d,max(h*24.,0.),.36);
+  return smoothstep(-.27,.27,inset-.10-.43*sandCove(q))*smoothstep(.10,.66,inset)+.26*(gpNoise(q*2.6+9.)-.5)+.12*(gpNoise(q*7.)-.5);
 }
+float turfRim(vec2 q,float y,float some){ return smoothstep(.46,.60,turfLip(q,y)+.10*(some-.5)); }
 `,T={value:{x:0,y:0,z:0,w:0}},E=`
 ${S}
 uniform float uSea, uBankTime; uniform vec4 uBankLight;
@@ -220,4 +221,4 @@ vec3 paintBank(vec3 c,vec3 p,float px){
   }
   return c*(1.-vec3(.56,.52,.44)*pierHollow(q));
 }
-`;export{M as a,F as b,P as c,L as d,z as e,l as f,N as g,S as h,H as i,T as j,E as k};
+`;export{M as a,F as b,L as c,P as d,z as e,l as f,N as g,S as h,H as i,T as j,E as k};
