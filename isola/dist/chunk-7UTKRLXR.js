@@ -1,0 +1,14 @@
+import{w as o}from"./chunk-KXDOUYHQ.js";import{l as c}from"./chunk-6RH3W3SI.js";var[,v,s,d,m]=c,t=e=>e.toFixed(3),r={day:[.215,.215,.205],gleam:.115,night:.75};function u(e,i){let n=new e.MeshBasicMaterial({color:16777215,transparent:!0,depthWrite:!1,toneMapped:!1,blending:e.CustomBlending,blendEquation:e.AddEquation,blendSrc:e.DstColorFactor,blendDst:e.OneFactor,blendSrcAlpha:e.ZeroFactor,blendDstAlpha:e.OneFactor});return n.userData.noTone=!0,n.userData.finish="window-glass",n.customProgramCacheKey=()=>n.userData.finish,n.onBeforeCompile=a=>{a.uniforms.paneRoom=i,a.vertexShader=`uniform mat4 paneRoom; varying vec3 vPaneAt; varying vec3 vPaneEye;
+`+a.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
+ vPaneAt = (paneRoom * modelMatrix * vec4(transformed, 1.)).xyz; vPaneEye = (paneRoom * vec4(cameraPosition, 1.)).xyz;`),a.fragmentShader=`varying vec3 vPaneAt; varying vec3 vPaneEye;
+`+a.fragmentShader.replace("#include <opaque_fragment>",`
+      { float slant = dot(vPaneAt, vec3(.62, .84, .62)) * 4.6 - dot(vPaneEye, vec3(.62, 0., .62)) * 1.7, lie = sin(slant) + .45 * sin(slant * 2.3 + 1.1);
+        outgoingLight = vec3(${r.day.map(l=>l.toFixed(3)).join(", ")}) + ${r.gleam.toFixed(3)} * smoothstep(.55, 1.25, lie) * (1. - step(vPaneAt.z, -7.45) * step(${t(v)}, vPaneAt.x) * step(vPaneAt.x, ${t(s)}) * step(${t(d)}, vPaneAt.y) * step(vPaneAt.y, ${t(m)})) * vec3(.94, 1., 1.05); }
+      #include <opaque_fragment>`)},n}var p={value:0},P={material:null};function A(e,i){let n=o.map(a=>`vec4(${a.slice(0,3).map(t).join(",")},${t(a[4])})`).join(",");return new e.ShaderMaterial({name:"the glass by night",visible:!1,transparent:!0,depthWrite:!1,toneMapped:!1,blending:e.CustomBlending,blendEquation:e.AddEquation,blendSrc:e.OneFactor,blendDst:e.OneMinusSrcAlphaFactor,blendSrcAlpha:e.ZeroFactor,blendDstAlpha:e.OneFactor,uniforms:{paneRoom:i,uNight:p},vertexShader:`uniform mat4 paneRoom; varying vec3 vPaneAt; varying vec3 vPaneEye;
+      void main(){ vec4 w=modelMatrix*vec4(position,1.); vPaneAt=(paneRoom*w).xyz; vPaneEye=(paneRoom*vec4(cameraPosition,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,fragmentShader:`uniform float uNight; const float HELD=${r.night.toFixed(3)}; varying vec3 vPaneAt; varying vec3 vPaneEye;
+      const vec4 LAMP_[${o.length}]=vec4[${o.length}](${n});
+      void main(){ vec3 V=normalize(vPaneAt-vPaneEye), n=normalize(cross(dFdx(vPaneAt),dFdy(vPaneAt))); float side=dot(vPaneEye-vPaneAt,n); vec3 R=reflect(V,n);
+        float F=.04+.96*pow(1.-abs(dot(V,n)),5.), acc=0.;
+        for(int i=0;i<${o.length};i++){ vec3 d=LAMP_[i].xyz-vPaneAt; float r=length(d); if(dot(d,n)*side<=0.) continue; float c=dot(R,d/r), a2=2.*max(1.-c,0.), s=.04/r+.003;
+          acc+=LAMP_[i].w*exp(-r/5.)*(1.3*exp(-a2/(s*s))+.22*exp(-a2/(36.*s*s))); }
+        gl_FragColor=vec4(uNight*(F*9.*acc*vec3(1.,.74,.42)),uNight*HELD); }`})}export{u as a,p as b,P as c,A as d};
