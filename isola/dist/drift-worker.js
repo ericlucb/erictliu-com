@@ -3690,12 +3690,15 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
     float lip=smoothstep(-.27,.27,inset-reach+.16*(pool.r-.5))*smoothstep(.10,.66,inset)+.26*(gpNoise(q*2.6+9.)-.5)+.12*(gpNoise(q*7.)-.5)+.045*(pebble.g-.5)+min(0.,.30*(gpNoise(q*11.+3.)-.5)+.16*(gpNoise(q*29.+11.)-.5))*(1.-smoothstep(.008,.03,px));
 
+
+    float wave_=gpNoise(q*.42+63.)+.25*(gpNoise(q*1.3+2.)-.5), bk_=1.-smoothstep(.22,.42,wave_), wn_=smoothstep(.30,.75,wave_), lipT_=lip; lip-=.42*bk_*(1.-smoothstep(.92,1.25,lip));
+
     if(stand>.0&&q.y>11.65&&q.y<15.7&&q.x>9.&&q.x<12.)lip-=stand*(1.-smoothstep(.75,1.45,d))*1.1*smoothstep(-.01,.07,walkEdge(q));
     lip+=stand*(.10*(gpNoise(q*23.+4.)-.5)+.06*(gpNoise(q*57.+9.)-.5));
     float bare=lip;
 
     if(stand>.0&&lip>.14&&lip<.86)lip-=stand*(.19*max(sodLay(vec2(.81*q.x-.59*q.y,.59*q.x+.81*q.y)/.038+5.7,.05+px/.038),.8*sodLay(vec2(.45*q.x+.89*q.y,-.89*q.x+.45*q.y)/.029+2.9,.05+px/.029))-.085);
-    float lw=mix(2.*line,max(.010,2.2*px),stand), sward=smoothstep(.50-max(lw,.03*stand),.50+max(lw,.03*stand),lip), under=smoothstep(.22,.50,mix(bare,lip,.25))*(1.-sward);
+    float lw=mix(2.*line,max(.010,2.2*px),stand), sw_=max(lw,.03*stand)+.025*stand, sward=smoothstep(.50-sw_,.50+sw_,lip), under=smoothstep(.22,.50,mix(bare,lip,.25))*(1.-sward);
 
     float reach_=.36-.16*gpNoise(q*1.7+3.)+.05*(gpNoise(q*11.)-.5); under=mix(under,smoothstep(reach_-lw,reach_+lw,mix(bare,lip,.10))*(1.-sward)*1.15,stand);
 
@@ -3716,13 +3719,20 @@ vec3 paintBank(vec3 c,vec3 p,float px){
       beach=mix(beach,c*mix(vec3(.66,.74,.60),vec3(.86,.90,.72),1.-hd_)*vec3(1.,1.,.96),stand*.92*tf_); }
 
 
+    if(stand>.0&&lipT_<.62&&p.y>.024){ vec2 g_=mat2(.83,-.56,.56,.83)*(q+.30*vec2(gpNoise(q*1.3+5.),gpNoise(q*1.3+19.)))*4.76, c_=floor(g_); float hs_=fract(sin(dot(c_,vec2(27.13,61.71)))*43758.55);
+      vec2 o_=fract(g_)-.5-.45*(fract(hs_*vec2(13.7,29.3))-.5); float on_=step(hs_,.80*smoothstep(-.34-.50*wn_,.40,lipT_+.12*(gpNoise(q*1.9+7.)-.5))*smoothstep(mix(.050,.024,wn_),mix(.075,.040,wn_),p.y)), r_=.25+.06*fract(hs_*7.1), l_=length(o_)+.10*(gpNoise(q*31.)-.5), k_=.02+1.2*px*4.76;
+      float earth_=on_*(1.-smoothstep(r_+.02-k_,r_+.10+k_,l_)), heart_=on_*(1.-smoothstep(.0,r_,l_)), foot_=on_*(1.-smoothstep(r_,r_+.24,length(o_-vec2(-.06,.05))));
+      beach*=1.-.22*stand*foot_*(1.-earth_);
+      beach=mix(beach,mix(vec3(.300,.262,.178),vec3(.205,.176,.118),heart_)*(.92+.16*pool.r),.85*stand*earth_); }
+
+
     float wb_=(1.-smoothstep(.004+px,.010+px,abs(rise-.024-.008*(gpNoise(vec2(round_*.9,11.))-.5))))*smoothstep(.40,.56,gpNoise(vec2(round_*.32,29.)))*(1.-smoothstep(.005,.010,px));
     if(wb_>.01){ vec2 al_=normalize(vec2(-(q.y+1.),q.x-10.)),ac_=vec2(-al_.y,al_.x); vec2 l_=vec2(dot(q,al_),dot(q,ac_)); for(int k=0;k<2;k++){ float f=float(k),sz=.028+.016*f; vec2 g=l_/vec2(sz*1.6,sz)+f*5.3,cl=floor(g); float hs=shoreHash(cl+19.+f*4.); if(hs>wb_*(k==0?.62:.40))continue;
       vec2 o=(fract(g)-.5-.4*(vec2(shoreHash(cl+2.3),shoreHash(cl+6.1))-.5))*vec2(1.6,1.); float ln=.30+.40*fract(hs*23.1),tw=.5*(fract(hs*7.7)-.5); o=vec2(o.x+tw*o.y,o.y-tw*o.x); float wd=mix(.035,.09,fract(hs*41.3))*max(0.,1.-pow(o.x/ln,2.)),k_=.7*px/sz+.01,on_=(1.-smoothstep(wd-k_,wd+k_,abs(o.y+.05*sin(o.x*9.+hs*30.))))*step(abs(o.x),ln)*step(.004,wd);
       float kd=fract(hs*13.1); vec3 wc=kd<.55?vec3(.360,.315,.225):kd<.82?vec3(.215,.180,.120):vec3(.860,.840,.790); beach=mix(beach,wc*(.92+.16*gpNoise(q*40.)),.90*on_*stand); } }
 
 
-    vec3 young=mix(mix(beach,c*vec3(.62,.66,.48),.42),c,smoothstep(.58,1.02,lip+.10*(gpNoise(q*6.1+13.)-.5)));
+    vec3 young=mix(mix(beach,c*vec3(.62,.66,.48),.42),c,smoothstep(.58,1.02,lipT_+.10*(gpNoise(q*6.1+13.)-.5)));
 
     young*=mix(vec3(1.),vec3(1.30,1.20,.92),stand*(1.-smoothstep(.575-lw,.575+lw,lip+.06*(gpNoise(q*13.)-.5)))*smoothstep(.46,.50+3.*px,gpNoise(q*1.3+27.)));
     beach=mix(beach,vec3(dot(beach,vec3(.30,.55,.15)))*vec3(1.04,.98,1.00),.80*lowSun_)*(1.-.12*lowSun_);
