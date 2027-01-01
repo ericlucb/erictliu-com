@@ -3700,7 +3700,8 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
   vec3 beach=c; float calm=(1.-smoothstep(.022,.075,px))*mix(.62,.94,cove);
 
-  float stand=1.-smoothstep(9.,20.,distance(cameraPosition.xz,q)), rise=p.y-uSea, round_=atan(q.y+1.,q.x-10.)*25.; calm=mix(calm,.97,stand*step(.01,calm));
+
+  float stand=(1.-smoothstep(9.,20.,distance(cameraPosition.xz,q)))*(1.-smoothstep(2.6,4.6,cameraPosition.y-p.y)), rise=p.y-uSea, round_=atan(q.y+1.,q.x-10.)*25.; calm=mix(calm,.97,stand*step(.01,calm));
   if(calm>.01){
     float line=max(.022,px*2.2), skin=dirtSkin(q+.10*vec2(gpNoise(q*4.3),gpNoise(q*4.3+17.)))+.09*(pebble.r-.5);
     beach=ashSand(mix(vec3(.600,.565,.495),vec3(.760,.728,.660),smoothstep(.50-line,.50+line,skin)))*(.93+.14*pool.r);
@@ -4067,6 +4068,7 @@ vec3 turfAir(vec2 p,float m){ float rim=smoothstep(.42,.92,length((p-vec2(14.,-1
 #endif
 
 vec2 bankLie(vec2 p){ vec2 e=(p-vec2(14.,-1.))*vec2(.0357,.0588); vec2 q=vec2(atan(e.y,e.x),length(e))*22.; q=vec2(q.x-.35*q.y,1.45*q.y); return vec2(${Math.sin(Ut).toFixed(4)}*q.x+(${Math.cos(Ut).toFixed(4)})*q.y,${Math.sin(Ut).toFixed(4)}*q.y-(${Math.cos(Ut).toFixed(4)})*q.x); }
+float walkEdge(vec2 p);
 vec3 turfMasses(vec3 c,vec2 p,float worn,float w,vec4 lawn){
   float k=(1.-smoothstep(.55,.90,worn))*(1.-smoothstep(.55,1.9,w))*(1.-smoothstep(58.,86.,distance(cameraPosition.xz,p))); if(k<.01)return c;
   float m=turfMassFrom(lawn.a,p,.045+.16*min(w,1.)); float day_=greenSun(p); m=mix(m,1.,.82*day_);
@@ -4078,12 +4080,14 @@ vec3 turfMasses(vec3 c,vec2 p,float worn,float w,vec4 lawn){
 
   leaf.x*=1.+mix(1.25,.62,close_)*day_;
   leaf.x*=1.-.72*standing(p)*smoothstep(.10,.50,lawn.g)*(1.-smoothstep(.45,.80,worn))*(1.-smoothstep(.10,.34,w));
+  leaf.x*=1.-.50*smoothstep(-.80,-.30,walkEdge(p)+.10*(gpNoise(p*3.1+41.)-.5));
   vec3 brush=1.+leaf.x*mix(vec3(1.55,1.30,.92),vec3(1.75,1.35,.70),m)+leaf.y*vec3(.10,.02,-.10);
   return c*mix(vec3(1.),mix(vec3(.33,.53,.50),vec3(1.33,1.39,.88)*mix(1.,.77,day_),m)*turfSecond(p,m)*turfAir(p,m)*max(brush,.12),k);
 }
 vec3 turfDepth(vec3 c,vec2 p,float worn,float pixel){
   vec4 lawn=texture2D(uTurf,(p-uGroundBox.xy)/uGroundBox.zw);
   float aloft_=turfAloft(p,lawn.r);
+  float sod_=smoothstep(-.34,-.06,walkEdge(p)); worn*=sod_;
   c=poolSun(c,greenSun(p)*(1.-smoothstep(.10,.40,worn)));
   c=turfMasses(c,p,worn,pixel,lawn);
   float under=.90*smoothstep(-.45,.25,lawn.g)*smoothstep(.045,.20,lawn.r)*mix(1.-smoothstep(3.,13.,distance(cameraPosition.xz,p)),1.,.84*(1.-smoothstep(.045,.160,pixel)))*(1.-.72*smoothstep(.06,.34,worn))*(1.-.65*aloft_);
