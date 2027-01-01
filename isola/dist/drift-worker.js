@@ -3756,8 +3756,11 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
 
 
-  { float gold_=smoothstep(.04,.12,uHourAt)*(1.-smoothstep(.19,.25,uHourAt)), sandy_=smoothstep(.005,.040,shore.r-shore.g)*smoothstep(.02,.09,shore.r-shore.b);
-    shore*=mix(vec3(1.),vec3(.86,.95,1.34),gold_*sandy_); }
+  { float gold_=smoothstep(.04,.12,uHourAt)*(1.-smoothstep(.19,.25,uHourAt)), sandy_=1.-smoothstep(.030,.080,shore.g-shore.r);      /* (all of it but the turf's green: the pale bands are near neutral, and lay peach) */
+    shore*=mix(vec3(1.),vec3(.86,.95,1.34),gold_*sandy_);
+
+
+    shore*=1.-.28*gold_*sandy_*smoothstep(.36,.62,dot(shore,vec3(.30,.55,.15))); }
   c=shore*(1.-vec3(.48,.42,.34)*pierContact(q,px));
   float above=(p.y-uSea)*25.;
   float crest=sin(1.53*uBankTime+.52+.82*sin(.74*q.x-.57*q.y)+1.08*(pool.g-.5));
