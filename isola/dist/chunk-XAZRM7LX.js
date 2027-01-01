@@ -1,0 +1,1 @@
+var l={front:{a:.546,y:1.332,w:.104,tall:0},rear:{a:.55,y:1.332,w:.118,tall:.15}},o=(a,t=l[a.id])=>({at:[a.x[0]+t.a,a.y[0]+t.y+(t.tall?.04:0)],r:t.w,...t.tall?{foot:a.y[0]+t.y-t.tall}:{}});export{l as a,o as b};
