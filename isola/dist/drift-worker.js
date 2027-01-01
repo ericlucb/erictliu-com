@@ -3677,8 +3677,8 @@ vec3 paintBank(vec3 c,vec3 p,float px){
   float reach=.10+.43*cove;
   float grass=smoothstep(-.27,.27,inset-reach+.69*erosion+.26*(pool.r-.5));
   float light=1.+.25*(pool.g-.5)+.18*(grit-.5)+.21*(pebble.g-.5);
-  vec3 wet=mix(vec3(.102,.099,.062),vec3(.28,.248,.115),silt);
-  vec3 sand=mix(vec3(.41,.299,.147),vec3(.626,.485,.243),silt);
+  vec3 wet=mix(vec3(.108,.106,.094),vec3(.280,.268,.232),silt);
+  vec3 sand=mix(vec3(.455,.428,.370),vec3(.655,.626,.556),silt);
   vec3 moss=mix(vec3(.067,.129,.058),vec3(.275,.319,.085),silt);
   vec3 clay=mix(wet,sand,dry*(.30+.70*cove));
 
@@ -3694,8 +3694,8 @@ vec3 paintBank(vec3 c,vec3 p,float px){
   float stand=1.-smoothstep(9.,20.,distance(cameraPosition.xz,q)), rise=p.y-uSea, round_=atan(q.y+1.,q.x-10.)*25.; calm=mix(calm,.97,stand*step(.01,calm));
   if(calm>.01){
     float line=max(.022,px*2.2), skin=dirtSkin(q+.10*vec2(gpNoise(q*4.3),gpNoise(q*4.3+17.)))+.09*(pebble.r-.5);
-    beach=ashSand(mix(vec3(.590,.390,.196),vec3(.770,.540,.276),smoothstep(.50-line,.50+line,skin)))*(.93+.14*pool.r);
-    beach=mix(mix(vec3(.262,.214,.106),vec3(.352,.284,.140),smoothstep(.46-line,.46+line,skin)),beach,max(smoothstep(.10,.62,cove),.62*stand));
+    beach=ashSand(mix(vec3(.600,.565,.495),vec3(.760,.728,.660),smoothstep(.50-line,.50+line,skin)))*(.93+.14*pool.r);
+    beach=mix(mix(vec3(.285,.268,.232),vec3(.372,.352,.308),smoothstep(.46-line,.46+line,skin)),beach,max(smoothstep(.10,.62,cove),.62*stand));
     float tide=.21+.10*(gpNoise(q*1.9)-.5)+.05*(pool.g-.5), damp_=1.-smoothstep(tide-.05-px,tide+.05+px,inset);
     damp_*=1.-stand; beach*=mix(vec3(1.),vec3(.64,.65,.66),damp_);
     if(stand>.0){ vec4 lies=beachStones(q,px,rise); lies.a*=smoothstep(.003,.007,rise); vec4 bits_=sandBits(q,px); bits_.a*=smoothstep(.002,.005,rise); beach=mix(beach,mix(mix(laidSand(q,round_,inset,px)*trodden(q,px),bits_.rgb,bits_.a),lies.rgb,lies.a),stand); }
@@ -3780,7 +3780,7 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
 
   { float gold_=smoothstep(.04,.12,uHourAt)*(1.-smoothstep(.19,.25,uHourAt)), sandy_=1.-smoothstep(.030,.080,shore.g-shore.r);      /* (all of it but the turf's green: the pale bands are near neutral, and lay peach) */
-    shore*=mix(vec3(1.),mix(vec3(.86,.95,1.34),vec3(.90,.96,1.24),stand),gold_*sandy_);
+    shore*=mix(vec3(1.),vec3(.90,.96,1.24),gold_*sandy_);
 
 
     shore*=1.-.28*gold_*sandy_*smoothstep(.36,.62,dot(shore,vec3(.30,.55,.15))); }
