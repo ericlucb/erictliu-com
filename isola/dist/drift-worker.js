@@ -3805,12 +3805,14 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
     float dryUp_=mark*(1.15+.50*gpNoise(q*1.7+3.))+.0025*(gpNoise(q*6.3)-.5), wetS_=(1.-smoothstep(.0,dryUp_,rise))*(1.-under_)*stand;
     shore=mix(shore,mix(ashSand(vec3(.590,.556,.490)),vec3(.470,.445,.400),.80*lowSun_),.30*wetS_);
-    shore*=1.-(vec3(.04,.04,.035)*wet_+vec3(.30,.29,.25)*wetS_*(.55+.45*(1.-smoothstep(.0,mark,rise))))*stand*(1.-under_);
+    shore*=1.-(vec3(.04,.04,.035)*wet_+vec3(.22,.26,.32)*wetS_*(.55+.45*(1.-smoothstep(.0,mark,rise))))*stand*(1.-under_);
     { float damp_=(1.-smoothstep(.035,.115+.05*(roundN(round_*.7,5.,109.956)-.5),inset+.020*(gpNoise(q*4.7)-.5)))*step(.0,rise); shore*=1.-vec3(.15,.15,.14)*damp_*(1.-reached)*stand*(1.-under_); }
 
     if(rise>-.006){ vec4 let_=letFall(q,round_,inset,px); shore=mix(shore,let_.rgb,let_.a*stand); }
     float slant=1.-abs(normalize(cameraPosition-p).y), shine=reached*(1.-smoothstep(.001,mark,rise))*(1.-under_)*stand;
-    shore=mix(shore,vec3(.350,.390,.375),shine*(.02+.26*slant*slant*slant)); shore=mix(shore,vec3(.400,.352,.222)*(.90+.20*pool.r),stand*.92*under_); }
+    shore=mix(shore,vec3(.350,.390,.375),shine*(.02+.26*slant*slant*slant));
+    shore=mix(shore,shore*vec3(1.03,1.05,1.08)+vec3(.022,.026,.030)*(1.-uBankLight.w),wetS_*(1.-smoothstep(.0,mark*1.4,rise))*(.18+.42*slant*slant));
+    shore=mix(shore,vec3(.400,.352,.222)*(.90+.20*pool.r),stand*.92*under_); }
 
 
 
@@ -3826,7 +3828,7 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
 
 
-  float line=.028+.030*crest+.010*(gpNoise(q*.9+3.)-.5);
+  float line=.040+.060*crest+.010*(gpNoise(q*.9+3.)-.5);
   float aA=max(fwidth(above),1e-4), half_=.026, hw=max(half_,.55*aA);
   float film=(1.-smoothstep(hw-.5*aA,hw+.5*aA,abs(above-line)))*min(1.,2.*half_/aA);
   float gaps=smoothstep(.30,.52,gpNoise(q*vec2(1.1,1.1)+vec2(.11,-.07)*uBankTime+5.)+.18*crest);
@@ -3842,14 +3844,14 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
   if(by>.0&&abs(above+.04)<.34&&px<.05){
     float way=atan(q.y+1.,q.x-10.)*25., beat=(1.53*uBankTime+.52+.82*sin(.74*q.x-.57*q.y))/6.2832+.10, id=floor(beat), g=fract(beat);      /* (on the lake's own lap, water.js's swash, so the front rides the water's edge: on a clock of its own it lay a few centimetres up the sand, still, a chalk line) */
-    float reach=.030+.060*lapN(way*.33,id*1.7+.3,51.8363), was=.030+.060*lapN(way*.33,(id-1.)*1.7+.3,51.8363);      /* (lapN: the way turns over on the west beach, z -1, and the swash was cut there on a line) */
+    float reach=.070+.130*lapN(way*.33,id*1.7+.3,51.8363), was=.070+.130*lapN(way*.33,(id-1.)*1.7+.3,51.8363);      /* (2 Jan, the lead: the front runs in and out where one sees it, a hand and more up the sand and back, slow and calm) */      /* (lapN: the way turns over on the west beach, z -1, and the swash was cut there on a line) */
     float run_=smoothstep(0.,.22,g)*(1.-smoothstep(.22,1.,g)), front=-.015+(reach+.015)*run_+.012*(lapN(way*6.,id,942.478)-.5);
 
     float top_=max(reach*smoothstep(0.,.22,g),was*(1.-smoothstep(.30,1.,g)))+.012+.05*(lapN(way*.8,7.,125.664)-.5)+.025*(gpNoise(q*7.3)-.5)+.012*(gpNoise(q*23.)-.5), wet=1.-smoothstep(top_-.022-.6*px,top_+.010+.6*px,above);      /* (and wet all the way under: the lake is clear there, and dry-looking sand under it put the edge out on the water) */
-    c*=mix(vec3(1.),vec3(.80,.79,.79),wet*by);      /* (wide here and narrow there, its top let go softly: of one width it was a ribbon) */
+    c*=mix(vec3(1.),vec3(.86,.82,.77),wet*by);      /* (wet sand goes deeper and richer, not grey: neutral, beside the dry it read lilac) */      /* (wide here and narrow there, its top let go softly: of one width it was a ribbon) */
 
     float sheet=1.-smoothstep(front-.010-.6*px,front+.002+.6*px,above), deep_=clamp((front-above)/max(front+.06,.06),0.,1.);      /* (thicker toward the lake, as far as the lake: stopped short of it, the sand between read dry and the lace stood apart from the water) */
-    c=mix(c,c*mix(vec3(.60,.74,.84),vec3(.80,.78,.78),uBankLight.w)+mix(.05*vec3(.45,.62,.72),.10*uBankLight.rgb,uBankLight.w),      /* (at the hours the grade warms the sand after this: blue under it came out a grey ribbon) */ by*sheet*mix(.12,.55,deep_*(2.-deep_))*(1.-.50*uBankLight.w));      /* (2 Jan, Eric: the lip was dirty: the skin clear, the sand through it a little deeper and cooler, not a blue-grey strip) */      /* (water, running on into the lake's own colour: as a shade of the sand it read as sand, and the lace on it as a chalk line up the beach) */      /* (a skin, no more: blue and dark, at the warm hour it was a grey ribbon drawn along the shore) */
+    c=mix(c,c*mix(vec3(.90,.91,.89),vec3(.80,.78,.78),uBankLight.w)+mix(.05*vec3(.45,.62,.72),.10*uBankLight.rgb,uBankLight.w),      /* (at the hours the grade warms the sand after this: blue under it came out a grey ribbon) */ by*sheet*mix(.12,.55,deep_*(2.-deep_))*(1.-.50*uBankLight.w));      /* (2 Jan, Eric: the lip was dirty: the skin clear, the sand through it a little deeper and cooler, not a blue-grey strip) */      /* (water, running on into the lake's own colour: as a shade of the sand it read as sand, and the lace on it as a chalk line up the beach) */      /* (a skin, no more: blue and dark, at the warm hour it was a grey ribbon drawn along the shore) */
     float fresh=smoothstep(front-.004,front+.012,above)*(1.-smoothstep(reach*smoothstep(0.,.22,g)-.01,reach*smoothstep(0.,.22,g)+.01,above))*smoothstep(.20,.32,g)*(1.-smoothstep(.45,1.,g));
     c=mix(c,c*vec3(.92,.95,.99)+vec3(.026,.034,.040),by*.75*fresh);
 
@@ -3868,7 +3870,7 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
 
       float gap_=smoothstep(.34,.56,lapN(way*2.3,id*2.9,361.283)+.30*(lapN(way*7.9,id*1.3+4.,1241.24)-.5)), rim_=1.-smoothstep(.0,.0022+.7*px,back_);
-      float foam=max(thread*mix(.86,.22,x)*mix(.55,1.,gap_),.90*rim_*gap_*(.75+.25*holed));
+      float foam=max(thread*mix(.86,.0,x)*(1.-smoothstep(.45,.85,x))*mix(.55,1.,gap_),.90*rim_*gap_*(.75+.25*holed));
       c=mix(c,mix(vec3(.905,.900,.850),uBankLight.rgb,.45*uBankLight.w),by*alive*foam*(1.-smoothstep(.022,.045,px)));
     }
   }
