@@ -3858,21 +3858,17 @@ vec3 paintBank(vec3 c,vec3 p,float px){
     float back_=front-above, dep=clamp(front+.008,.012,.10),      /* (as deep as the run is high, down to the lake's edge: below it the water hides it; shorter, the lace stood apart up the sand) */ x=clamp(back_/dep,0.,1.), alive=(1.-.75*smoothstep(.35,1.,g))*smoothstep(-.006,.0,back_)*(1.-smoothstep(.75*dep,dep,back_));      /* (as deep as it likes: of one depth all along, its back was a ruled line) */
     if(alive>.0&&px<.045){
 
-      vec2 cg=vec2(way*37.9998,back_*88.+id*5.3+.05*uBankTime); cg+=.65*vec2(lapNo(cg.x*.45,3.,cg.y*.45+3.,2686.05),lapNo(cg.x*.45,11.,cg.y*.45+11.,2686.05))-.27; vec2 ci=floor(cg), fc=fract(cg);      /* (5969 cells to a turn, named round it (mod), so the lace goes on over the turn) */      /* (bent: straight, the borders were paving) */ float f1=8., f2=8., h1=0.;
-      for(int yy=-1;yy<=1;yy++) for(int xx=-1;xx<=1;xx++){ vec2 o=vec2(float(xx),float(yy)), w_=vec2(mod(ci.x+o.x,5969.),ci.y+o.y), r=o+vec2(shoreHash(w_),shoreHash(w_+vec2(19.,7.)))*.86+.07-fc; float sk=shoreHash(w_+vec2(5.,29.)); r*=vec2(.70+.60*sk,1.30-.60*sk); float d=dot(r,r);      /* (each hole drawn out its own way: all round and of a size they were bubble-wrap) */
-        if(d<f1){ f2=f1; f1=d; h1=shoreHash(w_+vec2(id*3.,41.)); } else if(d<f2) f2=d; }
-
-
-      f1=sqrt(f1); float rh=mix(.20,.56,h1*h1*h1)+.36*x*x+.24*(lapNo(cg.x*.16,5.,cg.y*.30+5.,955.04)-.45), aa=fwidth(f1)*1.2+.004, holed=smoothstep(rh-aa,rh+aa,f1);
+      vec2 cg=vec2(way*37.9998,back_*88.+id*5.3+.05*uBankTime); cg+=.65*vec2(lapNo(cg.x*.45,3.,cg.y*.45+3.,2686.05),lapNo(cg.x*.45,11.,cg.y*.45+11.,2686.05))-.27;
+      float aa=.004+fwidth(back_*88.)*.02;
       float mass=lapNo(cg.x*.22,id*2.1,cg.y*.38+id*2.1,1313.18)+.6*lapNo(cg.x*.9,7.,cg.y*.9+7.,5372.1)-.30, keep=smoothstep(.20+.30*x+.12*smoothstep(.006,.02,px)-aa,.28+.30*x+.12*smoothstep(.006,.02,px)+aa,mass);      /* (where the pixels are coarse, as on a phone, less of the mass: thick there, it was a sheet of bubbles) */
 
 
       vec2 tg=cg; tg.y+=1.4*(lapNo(tg.x*.10,17.,tg.y*.10+17.,596.9)-.5);
       float n1=lapNo(tg.x*.16,23.,tg.y*.42+23.,955.04), n2=lapNo(tg.x*.34,31.,tg.y*.80+31.,2029.5);
-      float n3=lapNo(tg.x*.70,41.,tg.y*1.6+41.,4178.3), ft=max(fwidth(tg.x)+fwidth(tg.y),1e-5);
+      float n4=lapNo(tg.x*.19,53.,tg.y*.47+53.,1134.1), n3=lapNo(tg.x*.70,41.,tg.y*1.6+41.,4178.3), ft=max(fwidth(tg.x)+fwidth(tg.y),1e-5);
 
-      float s1=max(fwidth(n1)/(ft*.42),.55), s2=max(fwidth(n2)/(ft*.80),.55), s3=max(fwidth(n3)/(ft*1.6),.55);
-      float r1=abs(n1-.5)/s1, r2=abs(n2-.5)/s2, r3=abs(n3-.5)/s3, a1=fwidth(r1)+.002, a2=fwidth(r2)+.002, a3=fwidth(r3)+.002, w1=mix(.040,.016,x), w2=mix(.026,.010,x), w3=mix(.016,.007,x);
+      float s1=max(fwidth(n1)/(ft*.42),.55), s4=max(fwidth(n4)/(ft*.47),.55), s2=max(fwidth(n2)/(ft*.80),.55), s3=max(fwidth(n3)/(ft*1.6),.55);
+      float r1=min(abs(n1-.5)/s1,abs(n4-.5)/s4), r2=abs(n2-.5)/s2, r3=abs(n3-.5)/s3, a1=fwidth(r1)+.002, a2=fwidth(r2)+.002, a3=fwidth(r3)+.002, w1=mix(.040,.016,x), w2=mix(.026,.010,x), w3=mix(.016,.007,x);
       w1=max(w1,.85*a1); float c2=min(1.,w2/(.6*a2)), c3=min(1.,w3/(.6*a3)); w2=max(w2,.6*a2); w3=max(w3,.6*a3);
       float line1=1.-smoothstep(w1-a1,w1+a1,r1), line2=c2*(1.-smoothstep(w2-a2,w2+a2,r2))*smoothstep(.40,.15,r1), line3=c3*(1.-smoothstep(w3-a3,w3+a3,r3))*smoothstep(.36,.12,min(r1,r2));
       float thread=max(max(line1,.78*line2),.50*line3)*smoothstep(.10+.25*x,.30+.25*x,mass+.20), dot_=0.;
@@ -3880,7 +3876,7 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
 
       float gap_=smoothstep(.34,.56,lapN(way*2.3,id*2.9,361.283)+.30*(lapN(way*7.9,id*1.3+4.,1241.24)-.5)), rim_=1.-smoothstep(.0,.0022+.7*px,back_);
-      float foam=max(thread*mix(.86,.0,x)*(1.-smoothstep(.45,.85,x))*mix(.55,1.,gap_),.90*rim_*gap_*(.75+.25*holed));
+      float foam=max(thread*mix(.86,.0,x)*(1.-smoothstep(.45,.85,x))*mix(.55,1.,gap_),.90*rim_*gap_*(.75+.25*smoothstep(.35,.60,lapNo(cg.x*.5,9.,cg.y*.2+9.,2984.5))));
       c=mix(c,mix(vec3(.905,.900,.850),uBankLight.rgb,.45*uBankLight.w),by*alive*foam*(1.-smoothstep(.022,.045,px)));
     }
   }
