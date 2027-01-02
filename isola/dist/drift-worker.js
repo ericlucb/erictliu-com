@@ -3851,7 +3851,7 @@ vec3 paintBank(vec3 c,vec3 p,float px){
     c*=mix(vec3(1.),vec3(.86,.82,.77),wet*by);      /* (wet sand goes deeper and richer, not grey: neutral, beside the dry it read lilac) */      /* (wide here and narrow there, its top let go softly: of one width it was a ribbon) */
 
     float sheet=1.-smoothstep(front-.010-.6*px,front+.002+.6*px,above), deep_=clamp((front-above)/max(front+.06,.06),0.,1.);      /* (thicker toward the lake, as far as the lake: stopped short of it, the sand between read dry and the lace stood apart from the water) */
-    c=mix(c,c*mix(vec3(.90,.91,.89),vec3(.80,.78,.78),uBankLight.w)+mix(.05*vec3(.45,.62,.72),.10*uBankLight.rgb,uBankLight.w),      /* (at the hours the grade warms the sand after this: blue under it came out a grey ribbon) */ by*sheet*mix(.12,.55,deep_*(2.-deep_))*(1.-.50*uBankLight.w));      /* (2 Jan, Eric: the lip was dirty: the skin clear, the sand through it a little deeper and cooler, not a blue-grey strip) */      /* (water, running on into the lake's own colour: as a shade of the sand it read as sand, and the lace on it as a chalk line up the beach) */      /* (a skin, no more: blue and dark, at the warm hour it was a grey ribbon drawn along the shore) */
+    c=mix(c,c*mix(vec3(.88,.92,.95),vec3(.80,.78,.78),uBankLight.w)+mix(.05*vec3(.45,.62,.72),.10*uBankLight.rgb,uBankLight.w),      /* (at the hours the grade warms the sand after this: blue under it came out a grey ribbon) */ by*sheet*mix(.12,.55,deep_*(2.-deep_))*(1.-.50*uBankLight.w));      /* (2 Jan, Eric: the lip was dirty: the skin clear, the sand through it a little deeper and cooler, not a blue-grey strip) */      /* (water, running on into the lake's own colour: as a shade of the sand it read as sand, and the lace on it as a chalk line up the beach) */      /* (a skin, no more: blue and dark, at the warm hour it was a grey ribbon drawn along the shore) */
     float fresh=smoothstep(front-.004,front+.012,above)*(1.-smoothstep(reach*smoothstep(0.,.22,g)-.01,reach*smoothstep(0.,.22,g)+.01,above))*smoothstep(.20,.32,g)*(1.-smoothstep(.45,1.,g));
     c=mix(c,c*vec3(.92,.95,.99)+vec3(.026,.034,.040),by*.75*fresh);
 
@@ -3865,7 +3865,17 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
       f1=sqrt(f1); float rh=mix(.20,.56,h1*h1*h1)+.36*x*x+.24*(lapNo(cg.x*.16,5.,cg.y*.30+5.,955.04)-.45), aa=fwidth(f1)*1.2+.004, holed=smoothstep(rh-aa,rh+aa,f1);
       float mass=lapNo(cg.x*.22,id*2.1,cg.y*.38+id*2.1,1313.18)+.6*lapNo(cg.x*.9,7.,cg.y*.9+7.,5372.1)-.30, keep=smoothstep(.20+.30*x+.12*smoothstep(.006,.02,px)-aa,.28+.30*x+.12*smoothstep(.006,.02,px)+aa,mass);      /* (where the pixels are coarse, as on a phone, less of the mass: thick there, it was a sheet of bubbles) */
-      float thread=holed*keep, dot_=0.;
+
+
+      vec2 tg=cg; tg.y+=1.4*(lapNo(tg.x*.10,17.,tg.y*.10+17.,596.9)-.5);
+      float n1=lapNo(tg.x*.16,23.,tg.y*.42+23.,955.04), n2=lapNo(tg.x*.34,31.,tg.y*.80+31.,2029.5);
+      float n3=lapNo(tg.x*.70,41.,tg.y*1.6+41.,4178.3), ft=max(fwidth(tg.x)+fwidth(tg.y),1e-5);
+
+      float s1=max(fwidth(n1)/(ft*.42),.55), s2=max(fwidth(n2)/(ft*.80),.55), s3=max(fwidth(n3)/(ft*1.6),.55);
+      float r1=abs(n1-.5)/s1, r2=abs(n2-.5)/s2, r3=abs(n3-.5)/s3, a1=fwidth(r1)+.002, a2=fwidth(r2)+.002, a3=fwidth(r3)+.002, w1=mix(.040,.016,x), w2=mix(.026,.010,x), w3=mix(.016,.007,x);
+      w1=max(w1,.85*a1); float c2=min(1.,w2/(.6*a2)), c3=min(1.,w3/(.6*a3)); w2=max(w2,.6*a2); w3=max(w3,.6*a3);
+      float line1=1.-smoothstep(w1-a1,w1+a1,r1), line2=c2*(1.-smoothstep(w2-a2,w2+a2,r2))*smoothstep(.40,.15,r1), line3=c3*(1.-smoothstep(w3-a3,w3+a3,r3))*smoothstep(.36,.12,min(r1,r2));
+      float thread=max(max(line1,.78*line2),.50*line3)*smoothstep(.10+.25*x,.30+.25*x,mass+.20), dot_=0.;
       float edge_=1.-smoothstep(.0,.004+px,back_);
 
 
