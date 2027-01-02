@@ -3680,8 +3680,7 @@ vec4 letFall(vec2 q,float along,float off,float px){
      a=atan(e.y*1.5,e.x),r=length(e*vec2(.80,1.35))-size*(1.+.10*sin(2.*a+7.*t)+.06*sin(3.*a+19.*h)),body=1.-smoothstep(-k,k,r),shade_=1.-smoothstep(-2.5*k-.0015,2.5*k+.0015,length((e+vec2(.34,-.24)*size)*vec2(.80,1.25))-1.10*size),lit=smoothstep(-.55*size-k,.45*size+k,dot(e,vec2(.8,-.6))+.30*size+.12*size*sin(5.*a));
       if(shade_*.45*(1.-body)>o.a)o=vec4(vec3(.330,.215,.150),shade_*.45); float kd_=fract(t*7.3+h*3.1); vec3 st_=kd_<.40?mix(vec3(.470,.395,.300),vec3(.590,.465,.320),t):kd_<.70?vec3(.500,.495,.480):kd_<.88?vec3(.400,.405,.420):vec3(.640,.560,.450); o=mix(o,vec4(st_*mix(vec3(.62,.60,.68),vec3(1.08),lit),1.),body); }
 
-    else{ float rx=.026+.022*t,ry=rx*(.55+.25*h),m_=length(e/vec2(rx,ry))+.30*(gpNoise(e*90.+t*7.)-.5)+.14*(gpNoise(e*230.+h*5.)-.5),kk=1.2*k/ry+.05,body=1.-smoothstep(1.-kk,1.+kk,m_);
-      o=mix(o,vec4(mix(vec3(.400,.355,.270),vec3(.240,.205,.140),smoothstep(.40,.75,gpNoise(e*160.+h*3.))),1.),.88*body); } }
+  }
   return vec4(o.rgb,o.a*fade);
 }
 vec3 paintBank(vec3 c,vec3 p,float px){
@@ -3704,8 +3703,8 @@ vec3 paintBank(vec3 c,vec3 p,float px){
   float light=1.+.25*(pool.g-.5)+.18*(grit-.5)+.21*(pebble.g-.5);
   vec3 wet=mix(vec3(.108,.106,.094),vec3(.280,.268,.232),silt);
   vec3 sand=mix(vec3(.455,.428,.370),vec3(.655,.626,.556),silt);
-  vec3 moss=mix(vec3(.067,.129,.058),vec3(.275,.319,.085),silt);
-  vec3 clay=mix(wet,sand,dry*(.30+.70*cove));
+  vec3 moss=mix(c*vec3(.74,.80,.66),c*vec3(.90,.94,.80),silt);
+  vec3 clay=mix(mix(wet,sand,.78),sand,dry*(.30+.70*cove));
 
   float lowSun_=smoothstep(.04,.12,uHourAt)*(1.-smoothstep(.19,.25,uHourAt))+smoothstep(.70,.78,uHourAt)*(1.-smoothstep(.90,.96,uHourAt));
   clay=mix(clay,vec3(dot(clay,vec3(.30,.55,.15)))*vec3(1.04,.98,1.00),.80*lowSun_)*(1.-.12*lowSun_);
@@ -3767,16 +3766,16 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
 
     vec2 ring_=normalize(q-vec2(10.,-1.)+1e-6);
-    float wb_=(1.-smoothstep(.030,.075+.5*px,abs(inset-.25-.07*(gpNoise(ring_*22.5+11.)-.5))))*smoothstep(.40,.56,gpNoise(ring_*8.+29.))*(1.-smoothstep(.016,.028,px));
+    float wb_=(1.-smoothstep(.030,.075+.5*px,abs(inset-.25-.07*(gpNoise(ring_*22.5+11.)-.5))))*smoothstep(.60,.74,gpNoise(ring_*8.+29.))*(1.-smoothstep(.016,.028,px));
     if(wb_>.01){ vec2 l_=vec2(atan(q.y+1.,q.x-10.)*29.937045,1.6*inset);
-      beach*=mix(vec3(1.),vec3(.90,.87,.82),.70*wb_*stand*smoothstep(.30,.62,gpNoise(q*4.+3.)));
-      for(int k=0;k<8;k++){ int m_=k-4*(k/4); float f=float(k/4); vec2 ij_=vec2(float(m_-2*(m_/2)),float(m_/2)), cz=vec2(.15+.07*f,.10+.03*f), g=l_/cz+f*5.3, cl=floor(g)-step(fract(g),vec2(.5))+ij_; vec2 nm_=vec2(mod(cl.x,f<.5?1254.:855.),cl.y); float hs=shoreHash(nm_+19.+f*4.); if(hs>wb_*(f<.5?.62:.42))continue;
+      beach*=mix(vec3(1.),vec3(.90,.87,.82),.30*wb_*stand*smoothstep(.30,.62,gpNoise(q*4.+3.)));
+      for(int k=0;k<8;k++){ int m_=k-4*(k/4); float f=float(k/4); vec2 ij_=vec2(float(m_-2*(m_/2)),float(m_/2)), cz=vec2(.15+.07*f,.10+.03*f), g=l_/cz+f*5.3, cl=floor(g)-step(fract(g),vec2(.5))+ij_; vec2 nm_=vec2(mod(cl.x,f<.5?1254.:855.),cl.y); float hs=shoreHash(nm_+19.+f*4.); if(hs>wb_*(f<.5?.24:.14))continue;
         vec2 o=(g-cl-.5-.5*(vec2(shoreHash(nm_+2.3),shoreHash(nm_+6.1))-.5))*cz; float rx=mix(.040,.075,fract(hs*23.1))*(1.+.35*f), ry=rx*mix(.50,.78,fract(hs*7.7));
         float e_=length(o/vec2(rx,ry))+.34*(gpNoise(q*31.+hs*9.)-.5)+.16*(gpNoise(q*73.+hs*3.)-.5), k_=1.2*px/ry+.06;
         float on_=1.-smoothstep(1.-k_,1.+k_,e_), foot_=(1.-smoothstep(1.,1.45+k_,e_))*(1.-on_);
         float mt_=gpNoise(q*57.+hs*5.), kd=fract(hs*13.1); vec3 wc=mix(kd<.6?vec3(.430,.385,.300):vec3(.375,.335,.250),vec3(.250,.215,.150),.75*smoothstep(.40,.80,mt_)); wc*=.90+.22*smoothstep(.35,.75,gpNoise(q*110.+hs*2.))*(1.-smoothstep(.004,.012,px));      /* (matted: the weed's own light and dark in it, seen near to) */
         wc=mix(wc,vec3(.780,.760,.700),step(.86,gpNoise(q*168.+hs*11.))*(1.-smoothstep(.004,.010,px))*.8);
-        beach*=1.-.16*foot_*stand; beach=mix(beach,wc*(.94+.12*gpNoise(q*23.)),.86*on_*stand); } }
+        beach*=1.-.06*foot_*stand; beach=mix(beach,mix(beach,wc*(.94+.12*gpNoise(q*23.)),.70),.80*on_*stand); } }
 
 
     vec3 young=mix(mix(beach,c*vec3(.62,.66,.48),.42),c,smoothstep(.58,1.02,lipT_+.10*(gpNoise(q*6.1+13.)-.5)));
@@ -3802,8 +3801,11 @@ vec3 paintBank(vec3 c,vec3 p,float px){
 
 
     float bow=abs(roundS(round_*.86,1.7*gpNoise(q*.55+5.),135.088)), mark=.0040+.0045*bow+.0018*(gpNoise(q*7.)-.5), reached=1.-smoothstep(mark-rk,mark+rk,rise), before=1.-smoothstep(-rk,rk,rise-mark-.0040-.0060*abs(sin(round_*.61+2.+1.3*gpNoise(q*.4))));
-    shore=mix(shore,mix(ashSand(vec3(.590,.556,.490)),vec3(.470,.445,.400),.80*lowSun_),.72*reached*stand*(1.-under_));
-    shore*=1.-(vec3(.07,.07,.06)*wet_+vec3(.04,.05,.06)*before+vec3(.24,.28,.31)*reached)*stand*(1.-under_);
+
+
+    float dryUp_=mark*(1.15+.50*gpNoise(q*1.7+3.))+.0025*(gpNoise(q*6.3)-.5), wetS_=(1.-smoothstep(.0,dryUp_,rise))*(1.-under_)*stand;
+    shore=mix(shore,mix(ashSand(vec3(.590,.556,.490)),vec3(.470,.445,.400),.80*lowSun_),.30*wetS_);
+    shore*=1.-(vec3(.04,.04,.035)*wet_+vec3(.30,.29,.25)*wetS_*(.55+.45*(1.-smoothstep(.0,mark,rise))))*stand*(1.-under_);
     { float damp_=(1.-smoothstep(.035,.115+.05*(roundN(round_*.7,5.,109.956)-.5),inset+.020*(gpNoise(q*4.7)-.5)))*step(.0,rise); shore*=1.-vec3(.15,.15,.14)*damp_*(1.-reached)*stand*(1.-under_); }
 
     if(rise>-.006){ vec4 let_=letFall(q,round_,inset,px); shore=mix(shore,let_.rgb,let_.a*stand); }
@@ -3820,12 +3822,21 @@ vec3 paintBank(vec3 c,vec3 p,float px){
   c=shore*(1.-vec3(.48,.42,.34)*pierContact(q,px));
   float above=(p.y-uSea)*25.;
   float crest=sin(1.53*uBankTime+.52+.82*sin(.74*q.x-.57*q.y)+1.08*(pool.g-.5));
-  float line=.021+.034*crest+.043*(pebble.r-.5);
-  float film=1.-smoothstep(.0,.053+.50*px,abs(above-line));
-  float flakes=smoothstep(.48,.84,pool.r+.34*crest+.47*(pebble.r-.5));
-  float lap=1.-smoothstep(.0,.19,above), by=1.-smoothstep(9.,20.,distance(cameraPosition.xz,q));
-  c=mix(c,vec3(.195,.241,.197),lap*.37*(1.-.86*by));
-  c=mix(c,vec3(.81,.802,.697),(1.-by)*film*(.012+.28*flakes)/(1.+px*5.));
+
+
+
+
+  float line=.028+.030*crest+.010*(gpNoise(q*.9+3.)-.5);
+  float aA=max(fwidth(above),1e-4), half_=.026, hw=max(half_,.55*aA);
+  float film=(1.-smoothstep(hw-.5*aA,hw+.5*aA,abs(above-line)))*min(1.,2.*half_/aA);
+  float gaps=smoothstep(.30,.52,gpNoise(q*vec2(1.1,1.1)+vec2(.11,-.07)*uBankTime+5.)+.18*crest);
+  float lap=1.-smoothstep(line-.02,line+1.60+.60*(gpNoise(q*.7+8.)-.5),above), by=1.-smoothstep(9.,20.,distance(cameraPosition.xz,q));
+  float slantF=1.-abs(normalize(cameraPosition-p).y);
+  vec3 dryC=c;
+  c=mix(c,c*vec3(.78,.78,.80),lap*smoothstep(-.02,.0,above)*(1.-by));
+  c=mix(c,mix(c,uBankLight.w>.5?uBankLight.rgb*.6:vec3(.62,.70,.74),.5),lap*(1.-by)*(.05+.20*slantF*slantF)*(1.-smoothstep(.0,.35,above-line)));
+  vec3 foamC=min(vec3(1.),dryC*vec3(1.42,1.44,1.46)+.02);
+  c=mix(c,foamC,(1.-by)*film*.90*gaps);
 
 
 
@@ -3838,7 +3849,7 @@ vec3 paintBank(vec3 c,vec3 p,float px){
     c*=mix(vec3(1.),vec3(.80,.79,.79),wet*by);      /* (wide here and narrow there, its top let go softly: of one width it was a ribbon) */
 
     float sheet=1.-smoothstep(front-.010-.6*px,front+.002+.6*px,above), deep_=clamp((front-above)/max(front+.06,.06),0.,1.);      /* (thicker toward the lake, as far as the lake: stopped short of it, the sand between read dry and the lace stood apart from the water) */
-    c=mix(c,c*mix(vec3(.60,.74,.84),vec3(.80,.78,.78),uBankLight.w)+mix(.05*vec3(.45,.62,.72),.10*uBankLight.rgb,uBankLight.w),      /* (at the hours the grade warms the sand after this: blue under it came out a grey ribbon) */ by*sheet*mix(.30,.92,deep_*(2.-deep_))*(1.-.50*uBankLight.w));      /* (water, running on into the lake's own colour: as a shade of the sand it read as sand, and the lace on it as a chalk line up the beach) */      /* (a skin, no more: blue and dark, at the warm hour it was a grey ribbon drawn along the shore) */
+    c=mix(c,c*mix(vec3(.60,.74,.84),vec3(.80,.78,.78),uBankLight.w)+mix(.05*vec3(.45,.62,.72),.10*uBankLight.rgb,uBankLight.w),      /* (at the hours the grade warms the sand after this: blue under it came out a grey ribbon) */ by*sheet*mix(.12,.55,deep_*(2.-deep_))*(1.-.50*uBankLight.w));      /* (2 Jan, Eric: the lip was dirty: the skin clear, the sand through it a little deeper and cooler, not a blue-grey strip) */      /* (water, running on into the lake's own colour: as a shade of the sand it read as sand, and the lace on it as a chalk line up the beach) */      /* (a skin, no more: blue and dark, at the warm hour it was a grey ribbon drawn along the shore) */
     float fresh=smoothstep(front-.004,front+.012,above)*(1.-smoothstep(reach*smoothstep(0.,.22,g)-.01,reach*smoothstep(0.,.22,g)+.01,above))*smoothstep(.20,.32,g)*(1.-smoothstep(.45,1.,g));
     c=mix(c,c*vec3(.92,.95,.99)+vec3(.026,.034,.040),by*.75*fresh);
 
@@ -3854,7 +3865,10 @@ vec3 paintBank(vec3 c,vec3 p,float px){
       float mass=lapNo(cg.x*.22,id*2.1,cg.y*.38+id*2.1,1313.18)+.6*lapNo(cg.x*.9,7.,cg.y*.9+7.,5372.1)-.30, keep=smoothstep(.20+.30*x+.12*smoothstep(.006,.02,px)-aa,.28+.30*x+.12*smoothstep(.006,.02,px)+aa,mass);      /* (where the pixels are coarse, as on a phone, less of the mass: thick there, it was a sheet of bubbles) */
       float thread=holed*keep, dot_=0.;
       float edge_=1.-smoothstep(.0,.004+px,back_);
-      float foam=max(max(thread*mix(.60,.34,x),dot_*.50),edge_*.55*smoothstep(.35,.65,lapN(way*3.4,id*2.9,534.071)));
+
+
+      float gap_=smoothstep(.34,.56,lapN(way*2.3,id*2.9,361.283)+.30*(lapN(way*7.9,id*1.3+4.,1241.24)-.5)), rim_=1.-smoothstep(.0,.0022+.7*px,back_);
+      float foam=max(thread*mix(.86,.22,x)*mix(.55,1.,gap_),.90*rim_*gap_*(.75+.25*holed));
       c=mix(c,mix(vec3(.905,.900,.850),uBankLight.rgb,.45*uBankLight.w),by*alive*foam*(1.-smoothstep(.022,.045,px)));
     }
   }
@@ -4730,7 +4744,7 @@ vec3 cutPaper(float form,float tint,float u,float t,float side,float own,float u
 
   float brush=sin(side*23.+tint*5.+own*6.3)*.5+sin(t*7.+side*11.+own*9.)*.5;
   if(form<.5){
-    c=mix(mix(${X(5208636)},${X(8232006)},cutAt(.52,side)),mix(${X(5201972)},${X(8557134)},cutAt(.52,side)),min(tint,1.));
+    c=mix(mix(${X(6719818)},${X(10007142)},cutAt(.52,side)),mix(${X(6978124)},${X(10398572)},cutAt(.52,side)),min(tint,1.));
     if(tint>1.5)c=mix(${X(2112034)},${X(4153132)},cutAt(.52,side));
     if(tint>2.5)c=mix(${X(5599327)},${X(9085840)},cutAt(.52,side));
   }else if(form>.5&&form<1.5&&tint>16.5){
